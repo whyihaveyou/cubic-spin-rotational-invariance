@@ -1,0 +1,88 @@
+\section{One unweighted box at the observed scales}\label{sec:endpoint}
+
+This section and the next two formulate several sufficient or equivalent moment criteria for sphere spins of arbitrary dimension $N$ and for free Potts states. Table~\ref{tab:criteria} shows how they are related to each other and to the block criteria of Sections~\ref{sec:transfer} and~\ref{sec:potts}.
+
+\input{figures/tab_criteria}
+
+Let $\mathcal N$ be any unbounded set of positive integers. Use $Q_n$, $g$ and $\chi_n$ from \eqref{eq:norm} and set $B_n=(n^3\chi_n)^{1/2}$. For a zero-field ferromagnetic sphere limit as defined in Section~\ref{sec:oblique}, in any finite spin dimension, take $Z_x=S_x^1$. For the free integer Potts state with $q\ge2$ take $Z_x=Y(1)\cdot S_x$, with values $1$ and $-1/(q-1)$. The variance-one mark in the proof of Proposition~\ref{prop:largest} is $\sqrt{q-1}\,Z_x$. Write $U_n=\sum_{x\in Q_n} Z_x$.
+
+\begin{theorem}[One-box criterion]\label{thm:endpoint}
+For either class of states above, suppose there is a finite $C$ such that for each even integer $p\ge2$,
+\begin{equation}\label{eq:endpointbox}
+ \limsup_{n\to\infty,\ n\in\mathcal N}
+ \left\| B_n^{-1}\sum_{x\in Q_n}Z_x\right\|_p\le Cp .
+\end{equation}
+The fields $\Phi_n$, $n\in\mathcal N$, are tight. Every weak limit is nonzero and invariant in law and in all mixed moments under spatial $\OO(3)$. This includes diagonals and odd moments. All mixed test moments converge along every weakly convergent subsequence. The separated lattice conclusions \eqref{eq:defect} and \eqref{eq:rawdiff} hold on $\mathcal N$.
+
+For free Potts let $M_n=B_n^{-1}\max_C|C\cap Q_n|$ with clusters taken in the whole lattice. Condition \eqref{eq:endpointbox} is equivalent, up to constants, to
+\begin{equation}\label{eq:maxlimsup}
+ \limsup_{n\to\infty,\ n\in\mathcal N}\|M_n\|_p\le C' p
+ \quad\text{for every even integer }p\ge2 .
+\end{equation}
+When both upper limits are replaced by suprema over $\mathcal N$, the two resulting conditions are equivalent to
+\begin{equation}\label{eq:potts-expmax}
+ \sup_{n\in\mathcal N}\E\exp(aM_n)<\infty\quad\text{for some }a>0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Every monomial in the specified mark has nonnegative expectation, allowing repeated sites. For sphere spins this follows from the finite ferromagnetic expansion in Section~\ref{sec:gnsummable} and passage to the limit. For Potts a block of size $j\ge1$ in \eqref{eq:colour} contributes
+\[
+ \nu_j=\frac{1+(-1)^j(q-1)^{1-j}}{q}\ge0 .
+\]
+In particular $\nu_1=0$, but $\nu_3>0$ for $q>2$. For $|c_x|\le1$ on $Q_n$, expand the $m$th power of the sum times the $m$th power of its conjugate. Termwise absolute values give
+\[
+ \E\Big|\sum_{x\in Q_n} c_x Z_x\Big|^{2m}\le\E\Big(\sum_{x\in Q_n} Z_x\Big)^{2m} .
+\]
+All sphere components have the same law by internal symmetry. For Potts each process $Y(a)\cdot S_x$ has the law of the chosen mark and
+\[
+ S_x^j=\frac{q-1}{q}\sum_{a=1}^q Y(a)^j\big(Y(a)\cdot S_x\big).
+\]
+Thus the triangle inequality suffices for each component. For fixed $A\ge1$, partition $Q_{\lceil An\rceil}$ into a bounded number of pieces contained in translates of $Q_n$, extending the coefficients of each piece by zero. Stationarity and \eqref{eq:endpointbox} give, with $C_A$ independent of the even order $p$,
+\begin{equation}\label{eq:endpointweighted}
+ \limsup_{n\to\infty,\ n\in\mathcal N}
+ \sup_{\substack{\|c\|_\infty\le1\\\supp c\subset Q_{\lceil An\rceil}}}
+ \left\| B_n^{-1}\sum_x c_x S_x^j\right\|_p\le C_A p.
+\end{equation}
+Only scales in $\mathcal N$ are used. Rounding up to even orders and absorbing finitely many exceptions for each order gives \eqref{eq:fixed} on $\mathcal N$ with order-dependent constants.
+
+\paragraph{Passage to the field.}
+Both laws are stationary and cubically invariant with $g\ge0$. For each model the joint spin law is reflection positive at all the required site planes and axial bond planes by Proposition~\ref{prop:oblique} and Section~\ref{sec:potts}, respectively. The second-moment argument of Section~\ref{sec:transfer} gives tightness and passes the symmetries and site reflection inequalities to each limit $X$. For a nonnegative test $f$ equal to one on $[-2,2]^3$, the terms with $x\in Q_n$ and $y-x\in Q_n$ give $\E|\Phi_n(f)|^2\ge |Q_n|/n^3$. By \eqref{eq:fixed} at order $2k$, every fixed product of $k$ test evaluations is bounded in $L^2$ uniformly on $\mathcal N$. Its expectation therefore converges along any subsequence with limit $X$. In particular $\E|X(f)|^2\ge 8$ for the test above.
+
+For $\supp f\subset[-A,A]^3$ and $p\ge2$, apply \eqref{eq:endpointweighted} at the fixed order $p'=2\lceil p/2\rceil$ to obtain
+\[
+ \|X_j(f)\|_p\le\|X_j(f)\|_{p'}\le C_A p'\|f\|_\infty\le 2C_Ap\|f\|_\infty .
+\]
+This uses the upper limit at each order separately. In particular, for each box $K$ the polarization in Lemma~\ref{lem:sparse} gives
+\[
+ A_{j,r,J}(K)\le \frac{2L_K(rJ)}{(J!)^{1/J}}\le C_K r
+\]
+for every even $J$ in the limit field. Theorem~\ref{thm:intro} now applies, including the one-center argument of Section~\ref{sec:odd} for odd orders and the collision argument of Section~\ref{sec:contact}. Section~\ref{sec:raw} uses \eqref{eq:fixed}, the lattice reflection inequalities and the identification of the limiting moments to give \eqref{eq:defect} and \eqref{eq:rawdiff}.
+
+\paragraph{The largest Potts cluster.}
+Given the bonds, select a maximizer using only the bonds. With probability $1/q$ it has colour one. Jensen's inequality over the remaining independent colours then gives $\|U_n/B_n\|_p\ge q^{-1/p}\|M_n\|_p$.
+
+Conversely, set $W_C=|C\cap Q_n|/B_n$ and $S_j=\E\sum_C W_C^j$ as in Proposition~\ref{prop:largest}. The row-sum estimate gives $S_2\le |Q_n|\chi_{2n}/B_n^2\le C_0$. Fix an even $p$. By \eqref{eq:maxlimsup}, for all sufficiently large $n\in\mathcal N$ depending on $p$, we have $\|M_n\|_j\le 2(C'+1)j$ simultaneously for integers $1\le j\le p$, rounding up to even orders. By \eqref{eq:singledelete},
+\[
+ S_j\le\E M_n^j+C_0\E M_n^{j-2}\le(C_1j)^j\qquad(3\le j\le p),
+\]
+with $C_1$ independent of $p$ and large enough to cover $j=2$ as well. In the conditional expansion each block of size $j$ contributes $\nu_j W_C^j$. Keep all sizes $j\ge2$, including odd sizes. Using $\nu_j\le1$ and \eqref{eq:deletion} for distinct clusters as in Proposition~\ref{prop:largest} gives
+\[
+ \frac{\E|U_n/B_n|^p}{p!}
+ \le [z^p]\exp\left(\sum_{j=2}^p S_j\frac{z^j}{j!}\right)
+ \le z_0^{-p}\exp\left(\sum_{j=2}^p 2^{-j}\right),
+ \qquad z_0=(2e C_1)^{-1} .
+\]
+The last bound uses nonnegative coefficients and $j!\ge(j/e)^j$. Taking $p$th roots and then the upper limit gives \eqref{eq:endpointbox} since $(p!)^{1/p}\le p$.
+
+The argument works also with suprema. In that case the linear bound for $\|M_n\|_p$, extended to odd orders by rounding up, permits summation of the exponential series at small $a>0$. Conversely use $x^p\le p!a^{-p}e^{ax}$ for $x\ge0$.
+\end{proof}
+
+\begin{corollary}[A single local field strength]\label{cor:tilt}
+Let $m_n(t)=\E[U_n e^{tU_n}]/\E[e^{tU_n}]$. For either mark, the uniform version of \eqref{eq:endpointbox} is equivalent to the existence of $a>0$ such that
+\[
+ \sup_{n\in\mathcal N} B_n^{-1}m_n(a/B_n)<\infty .
+\]
+\end{corollary}
+\begin{proof}
+Set $L_n(t)=\log\E e^{tU_n/B_n}$, so $L_n'(a)=B_n^{-1}m_n(a/B_n)$. Centering and convexity give $0\le L_n(a)\le aL_n'(a)$. Nonnegativity of all odd moments of $U_n$ gives $L_n(-a)\le L_n(a)$ by comparing the exponential series. Thus $\E e^{a|U_n|/B_n}\le 2e^{L_n(a)}$, which gives the uniform linear moment bound. Conversely that bound gives $\sup_{n\in\mathcal N}L_n(2a)<\infty$ for some small $a>0$, and $aL_n'(a)\le L_n(2a)-L_n(a)$. All derivatives are of finite-box generating functions in the chosen infinite-volume state.
+\end{proof}

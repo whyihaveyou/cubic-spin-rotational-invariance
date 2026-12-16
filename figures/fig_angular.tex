@@ -1,0 +1,76 @@
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[t]{0.57\textwidth}
+\centering
+\panel{(a) Two slabs in even order $k=2m+2$}
+\begin{tikzpicture}[x=1mm, y=1mm]
+  % Free gap between the slabs
+  \fill[inklight!70] (2.5,-14) rectangle (19.5,14);
+  % Slabs of width 4h
+  \foreach \c in {0,22} {
+    \fill[accentlight] (\c-2.5,-14) rectangle (\c+2.5,14);
+    \draw[accent, semithick] (\c-2.5,-14) -- (\c-2.5,14) (\c+2.5,-14) -- (\c+2.5,14);
+    \node[accent] at (\c,-16.5) {$4h$};
+  }
+  \draw[<->, ink] (2.8,16.5) -- (19.2,16.5);
+  \node[ink, above] at (11,17) {$P(t-4h)\,U(v)$};
+
+  % Outer groups in narrow sectors
+  \fill[sagelight] (-2.5,-1) -- (-36,7) -- (-36,-9) -- cycle;
+  \draw[sage, dashed] (-2.5,-1) -- (-36,7) (-2.5,-1) -- (-36,-9);
+  \foreach \p in {(-14,0.5),(-22,-3.5),(-29,1.5)} \fill[sage] \p circle (0.7);
+  \node[sage, align=center] at (-24,12.5) {$R_zF_-$\\[-1pt]($m$ labels)};
+
+  \fill[sagelight] (24.5,6) -- (44,13) -- (44,-1) -- cycle;
+  \draw[sage, dashed] (24.5,6) -- (44,13) (24.5,6) -- (44,-1);
+  \foreach \p in {(30,5.5),(36,8.5),(40,3)} \fill[sage] \p circle (0.7);
+  \node[sage, align=center] at (36,18) {$R_zF_+$\\[-1pt]($m$ labels)};
+
+  % Middle insertions and their displacement
+  \fill[accent] (0.6,-2) circle (0.9);
+  \node[accent, anchor=east] at (-3.2,-5.5) {$hA$};
+  \draw[accent] (-0.2,-2.6) -- (-3,-5);
+  \fill[accent] (22.6,5) circle (0.9);
+  \node[accent, anchor=west] at (25.5,-4.5) {$(t,v)+hB$};
+  \draw[accent] (23.2,4.2) -- (25.8,-3.2);
+  \draw[->, ink, thick] (1.6,-1.6) -- (21.6,4.6);
+  \node[ink] at (9.5,5) {$(u\cot z,\,u)$};
+
+  % Reference frame
+  \draw[->, slate] (-36,-15) -- (-30,-15) node[right, text=slate] {$t$};
+  \draw[->, slate] (-36,-15) -- (-36,-9.5) node[above, text=slate] {$y$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}
+\centering
+\panel{(b) Two reflection planes}
+\begin{tikzpicture}[x=1mm, y=1mm]
+  \draw[slate!40] (0,0) circle (14);
+  % Coordinate plane alpha = 0
+  \draw[ink, very thick] (0,-17) -- (0,17);
+  \node[ink, above] at (0,17) {$\alpha=0$};
+  % Face-diagonal plane alpha = pi/4
+  \draw[accent, very thick, dashed] (-12.5,12.5) -- (12.5,-12.5);
+  \node[accent, anchor=north west] at (12,-12) {$\alpha=\pi/4$};
+
+  % Reflected lists of points
+  \foreach \p in {(5.5,3),(9,1),(7,-2)} \fill[sage] \p circle (0.75);
+  \foreach \p in {(-5.5,3),(-9,1),(-7,-2)} \fill[sage!55] \p circle (0.75);
+  \node[sage, anchor=south west] at (8,4.5) {$R_yB$};
+  \node[sage, anchor=north east] at (-5,-4) {$\Theta R_xA$};
+  \draw[<->, ink] (-3.5,-8) to[bend right=35] (3.5,-8);
+\end{tikzpicture}
+
+\smallskip
+{\scriptsize
+\begin{tabular}{@{}r@{\;}l@{}}
+\multicolumn{2}{@{}l@{}}{rotation by $\pi/4$: $e^{\pm4i\theta}\mapsto-e^{\pm4i\theta}$}\\
+$\tfrac12(K_0+K_{\pi/4})$: & only $c_0$ survives\\
+$\tfrac12(K_0-K_{\pi/4})$: & only $c_{\pm4}e^{\pm4iu}$ survive
+\end{tabular}}
+\end{minipage}
+\caption{\textbf{The angular induction and the two reflection planes (Section~\ref{sec:ang}).}
+(a) In even order two outer groups of $m$ labels lie in narrow sectors on either side of two slabs of width $4h$, each carrying one truncated middle insertion. The offsets $hA,hB$ and the change of variables \eqref{eq:correction} keep the displacement of the middle labels exactly equal to $(u\cot z,u)$. The angular moment then grows at most like $e^{4\mu|\Im z|}$ with $4\mu=24/5<8$. In odd order $k=2m+1$ a single slab carries the only middle label and the growth rate is $2\mu=12/5<4$.
+(b) Lemma~\ref{lem:two-mirrors}. A rotation by $\pi/4$ reverses the sign of both fourth harmonics. The half-sum of the reflection-positive kernels for the coordinate plane and the face-diagonal plane therefore contains only $c_0$ and gives a holomorphic vector of constant norm on the imaginary axis. The half-difference contains only the fourth harmonics, and its boundedness on the imaginary axis forces $c_{\pm4}=0$.}
+\label{fig:angular}
+\end{figure}

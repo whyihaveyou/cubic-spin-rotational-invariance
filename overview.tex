@@ -1,0 +1,104 @@
+\begin{abstract}
+A spin model on the cubic lattice $\Z^3$ has only cubic symmetry, yet its large-scale behaviour is expected to be invariant under all rotations. We prove this for a broad class of three-dimensional ferromagnets, for correlation functions of every order. The core result is a statement about continuum limits. A stationary random field on $\R^3$ with cubic symmetry is invariant in law under the full orthogonal group $\OO(3)$, provided it is reflection positive across both the coordinate planes and the face-diagonal planes and satisfies a local exponential moment bound. The conclusion covers odd and even correlations and configurations with coinciding points. The proof rests on two ideas. Cubic symmetry alone still allows a fourth angular harmonic, and the two families of reflection planes together remove it. A local quadratic observable then reduces correlations at coinciding points to correlations with fewer points.
+
+For nearest-neighbour ferromagnets the hypotheses hold at every finite inverse temperature, including the critical point, for zero-field periodic limits of sphere spins with one to four components. This covers the Ising, XY and Heisenberg models. They also hold for the free Ising and XY states and for aligned states with two to four components. For spins of arbitrary dimension we obtain the same conclusion at high temperature and whenever correlations are summable, and for free Potts models away from criticality. In the remaining critical cases the results are conditional. It suffices to control the moments of a single box magnetization. For Potts this is equivalent to a bound on the largest cluster in the box, and its uniform version is equivalent to a disconnection bound for two auxiliary vertices attached to separated boxes. All statements concern each subsequential scaling limit separately.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\medskip
+
+\section{Introduction and results}
+\subsection{Background}
+A lattice spin model has only the symmetries of its lattice. On $\Z^3$ these are the translations and the $48$ signed coordinate permutations. Near a continuous phase transition, however, correlations extend over many lattice spacings, and physics predicts that the large-scale behaviour no longer feels the lattice. The scaling limit should be invariant under all rotations, and at criticality even under conformal maps \cite{Polyakov}. This emergent symmetry underlies the universality of critical behaviour. It is also an input to modern approaches such as the conformal bootstrap, which has produced precise predictions for the three-dimensional Ising model \cite{EPPRSV}.
+
+Mathematically the picture is clearest outside dimension three. In two dimensions, discrete holomorphic observables made it possible to prove conformal invariance of critical site percolation on the triangular lattice \cite{Smirnov01} and of the critical Ising model \cite{Smirnov10,CS}. Rotational invariance is now known for a wide class of critical planar random-cluster models \cite{DKKMO}. In dimensions four and higher the critical Ising scaling limit is Gaussian \cite{Aizenman82,AD21}, so its law is determined by the two-point function. In dimension three neither mechanism is available. There is no discrete complex analysis, and the limit is expected to be non-Gaussian, so rotation invariance has to be proved for correlation functions of every order.
+
+The difficulty can already be seen in one angular variable. Rotate a configuration of points by a common angle $\theta$ in a coordinate plane. For a field with cubic symmetry every correlation function is then a function of $\theta$ with period $\pi/2$. Its Fourier series contains only frequencies in $4\Z$, so the obstruction to rotation invariance consists of the harmonics $e^{4in\theta}$ with $n\neq0$, the lowest being $e^{\pm4i\theta}$. Symmetry alone cannot remove them.
+
+Our source of additional information is reflection positivity, a positivity property of the law with respect to reflection in a plane.\footnote{For a reflection $\Theta$ in a plane, the law is reflection positive if $\E[(\Theta\overline A)A]\ge0$ for every observable $A$ that depends only on the field on one side of the plane. The precise form used here is stated in Section~\ref{sec:rp}.} It goes back to the Osterwalder--Schrader axioms of Euclidean field theory \cite{OS} and was developed for lattice models by Fr\"ohlich, Simon and Spencer \cite{FSS} and by Fr\"ohlich, Israel, Lieb and Simon \cite{FILS}. For the nearest-neighbour models considered here, suitable infinite-volume states are reflection positive across the coordinate planes and also across the face-diagonal planes such as $x_1=x_2$. Reflection positivity turns translations normal to a plane into a contraction semigroup, and this gives analyticity and growth bounds in a complex rotation angle. The key observation of this paper is that the planes at angles $0$ and $\pi/4$ see the fourth harmonic with opposite signs, so that together they eliminate it.
+
+\subsection{Relation to previous work}
+Qiu \cite{Qiu} proved rotation invariance of two-point functions in several cubic models. For the critical Ising field, Chang, Liu, Ma and Xu \cite[Sec.~3.2, around (3.4)]{CLMX} describe the decisive induction over all even orders: two labels are placed in the middle of a time ordering, and both outer groups are estimated at the preceding even order. We adopt their induction. Wang \cite[Sec.~13]{Wang} proposes a different all-order argument for Ising, based on convexity of the extremal angular frequency across orders. In the present paper the fourth harmonic that remains at the current order is removed by the two-plane argument of Lemma~\ref{lem:two-mirrors}. We work directly with a continuum field. We bound powers of truncated insertions on disjoint slabs, retain a single middle label at odd orders, and use a local quadratic observable to recover the diagonal terms. In particular the continuum theorem uses no pointwise inequality for spin correlations, so it applies to any field with the stated symmetry, positivity and moment bound.
+
+\subsection{Main results}
+The following theorem is a convenient special case of Theorems~\ref{thm:sep} and~\ref{thm:full}. The general statement replaces the linear $L^p$ growth below by the separated product bound \eqref{eq:polar}, which stays stable when colliding slots are merged in Section~\ref{sec:contact}. For $O\in\OO(3)$ write $O f(x)=f(O^{-1}x)$.\footnote{Rotations act only on the spatial variable. For vector spins they do not rotate the spin components, and the internal $\OO(N)$ symmetry plays no role in this statement.}
+\begin{theorem}\label{thm:intro}
+Let $X$ be a real vector-valued random distribution on $\R^3$ invariant in law under translations and signed coordinate permutations. Assume reflection positivity for the full field in coordinate and face-diagonal planes. If for every compact $K$ and every component $j$,
+\[
+ \|X_j(f)\|_{L^p(\PP)}\le C_K p\,\|f\|_\infty
+ \quad (p\ge2,\ \supp f\subset K),
+\]
+then $(X_j(Of))_{j,f}$ has the same law as $(X_j(f))_{j,f}$. All mixed moment distributions are invariant. Away from collisions they have real analytic densities.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:sparse} gives the separated product bound. Apply Theorems~\ref{thm:sep} and~\ref{thm:full}. Each finite real linear combination of test evaluations has a finite exponential moment near zero by the triangle inequality and the factorial bound $p!\ge(p/e)^p$. Its moments determine its law, so the joint assertion follows by Cram\'er--Wold and a countable determining set of tests.
+\end{proof}
+
+The remaining results verify these hypotheses for lattice models. A sphere spin model with $N$ components is the Ising model for $N=1$, the XY model for $N=2$ and the Heisenberg model for $N=3$. For nearest-neighbour ferromagnets on $\Z^3$, put $Q_n=[-n,n]^3\cap\Z^3$ and use
+\begin{equation}\label{eq:norm}
+ g(x)=\E(S_0\cdot S_x),\quad \chi_n=\sum_{x\in Q_n}g(x),\quad
+ a_n=\chi_n/n^3,\quad \Phi_n(f)=\frac{\sum_x f(x/n)S_x}{\sqrt{n^3\chi_n}} .
+\end{equation}
+Here $S_x$ is a unit spin, with the uncentered dot product even in an ordered state. For Potts spins use the centered unit simplex representation. Tests are smooth with compact support. Field convergence means weak convergence of random distributions locally. A nonzero limit means that its law differs from the point mass at the zero distribution.
+
+\begin{theorem}[Sphere spins]\label{thm:models}
+For interactions $\exp(\beta S_x\cdot S_y)$ with uniform single-site measure on $\mathbb S^{N-1}$, the fields in \eqref{eq:norm} are tight and every limit\footnote{Tightness gives limits only along subsequences of scales. We do not show that different subsequences have the same limit, and every statement applies to each subsequential limit.} is nonzero and spatially $\OO(3)$ invariant in the following cases.
+\begin{enumerate}[label=(\roman*)]
+\item The free zero-field Ising and XY states at any finite $\beta\ge0$, also obtained from free boxes with $0\le\beta_n\le\beta$ tending to $\beta$.
+\item For $2\le N\le4$ and every finite $\beta\ge0$, fix all exterior spins
+to the same unit vector $e$ and retain the crossing bonds. The resulting
+state is independent of the exhaustion. A uniform field $h e$, $h\ge0$,
+may be kept fixed. At $h=0$ the same state is obtained with any sequence
+of uniform fields $h_n e$ with $h_n\ge0$ and $h_n\to0$ along the exhaustion.
+\item For $1\le N\le4$, every zero-field periodic cube limit\footnote{That is, a local weak limit of zero-field Gibbs measures on discrete cubic tori whose side lengths tend to infinity.} at any finite $\beta\ge0$. More generally this holds for all stationary cubically invariant limits of finite zero-field ferromagnets with the incident couplings converging in row $\ell^1$ to the nearest-neighbour interaction, as specified in Section~\ref{sec:oblique}. This includes the auxiliary-coupling construction of \cite{Qiu} and limits of unique zero-field Gibbs states along convergent inverse temperatures, including approach from below to a uniqueness endpoint.
+\item For every finite $N$, the unique zero-field state when $6\min\{\tanh\beta,\beta/\sqrt N\}<1$, or any stationary state with $\liminf_n a_n>0$.
+\end{enumerate}
+Along each convergent subsequence all joint smeared moments converge. In cases (i)--(iii) the normalized separated lattice moments also have vanishing angular defect, uniformly on compact separated sets and along the full sequence of integer scales. For order $k$ put $F_n(X)=a_n^{-k/2}\E\prod_i S_{x_i}^{j_i}$. On each compact set of pairwise distinct scaled configurations $X/n$, the same cases satisfy
+\[
+ n^{|\alpha|}|\Delta^\alpha F_n(X)|\le C^{|\alpha|+1}|\alpha|!
+ \quad (|\alpha|\le \sigma n)
+\]
+for forward coordinate differences, with $C,\sigma>0$ depending on the compact set and the order. In particular a bounded change in the rounding costs $O(n^{-1})$.
+\end{theorem}
+
+\input{figures/tab_coverage}
+
+\begin{theorem}[Arbitrary spin dimension]\label{thm:generalN}
+Consider the zero-field ferromagnetic limits of Section~\ref{sec:oblique} for any finite $N$. Let $u_N(\beta)$ be the first-coordinate mean of a uniform unit spin tilted by $\exp(\beta S^1)$.\footnote{Explicitly $u_N(\beta)=I_{N/2}(\beta)/I_{N/2-1}(\beta)$, a ratio of modified Bessel functions; see Section~\ref{sec:gnsummable}. For $N=1$ this is $\tanh\beta$.}
+\begin{enumerate}[label=(\roman*)]
+\item If $\chi=\sum_x g(x)<\infty$, the full sequence converges in law and second moments to a scalar mixture of vector white noises. In an ergodic state the variance per component is $1/N$.
+\item If the improved star-comparison constant satisfies $D_*>6$ (defined in \eqref{eq:gnstarplus}), summability holds, all mixed test moments converge and the separated lattice comparison and difference estimates hold. This includes $0\le\beta\le\beta_N+N/(20N+400)$, where $u_N(\beta_N)=1/5$. Corollary~\ref{cor:gnstarrange} gives larger intervals. For example, for $N=5$ it gives $0\le\beta\le 1.0428$. These bounds are sufficient conditions at high temperature.
+\item For even periodic cube limits with $a_n\to0$, Proposition~\ref{prop:transfer} applies on scales with $\chi_n\ge\delta n^2$, $\delta>0$. For $\beta>N G(0,0)$ every even periodic cube limit has $\lim a_n>0$ and the field tends to a random constant. Here $G$ is the lattice Green kernel in Section~\ref{sec:infrared}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Potts fields]\label{thm:potts}
+For integer $q\ge2$, use the infinite-volume free state and bond weights $\exp(\beta\one_{\sigma_x=\sigma_y})$. Write $\chi=\lim_n\chi_n$ and $\theta_{\rm f}$ for the free random-cluster percolation probability.
+\begin{enumerate}[label=(\roman*)]
+\item If $\chi<\infty$, the full sequence converges to vector white noise. If the cluster size has moments of every order then all joint smeared moments converge as well.
+\item If $\theta_{\rm f}>0$, the full sequence converges in every finite test moment to a random spatial constant with uniform colour. The separated lattice moments have the same constant-field limit.
+\item The local weighted block estimate in Proposition~\ref{prop:transfer} is equivalent to an exponential moment bound on one weighted cluster maximum, \eqref{eq:large}. It gives all-order rotation invariance and the lattice estimates. Sufficient conditions include the wired one-arm bound $r^3\alpha(r)^2\le C\chi_r$ at every radius $r$, with $\alpha$ the wired one-arm probability, or, at criticality, $\chi_n\ge\delta n^2$ along the scales under consideration. Proposition~\ref{prop:small} gives a separate Gaussian criterion.
+\end{enumerate}
+The first two cases cover all noncritical temperatures and, for sufficiently large $q$, also criticality. The case $q=2$ is included at every temperature by Theorem~\ref{thm:models}.
+\end{theorem}
+
+\paragraph{Criteria for the critical cases.}
+For the zero-field sphere limits of Theorem~\ref{thm:generalN} and for the free Potts states, Theorem~\ref{thm:endpoint} gives a simpler criterion. It suffices that the sum of one spin component over $Q_n$, suitably normalized, has $p$-norm with upper limit at most $Cp$ at each fixed even order $p$. For free Potts the same test may be applied to the largest whole-lattice cluster mass inside $Q_n$. For both models the uniform version of this test needs only one field strength per box (Corollary~\ref{cor:tilt}). For free Potts on all scales, Theorem~\ref{thm:twobox} shows that the uniform condition is equivalent to a lower bound on the disconnection probability of two auxiliary vertices attached to cubes of side $L$ separated by $L/8$ empty layers.
+
+Lemma~\ref{lem:quantile} reduces one sufficient condition to a single conditional tail bound, uniform in the cube size. For Potts this conditional bound is equivalent to the wired one-arm estimate \eqref{eq:arm}. Proposition~\ref{prop:probes} gives a two-point test in an augmented model that is equivalent to the block bound \eqref{eq:blockbound}, and Proposition~\ref{prop:pressure} gives a sufficient condition in terms of the pressure in a uniform field.
+
+For $q\ge3$ we leave open the general free case $\theta_{\rm f}=0$, $\chi=\infty$. For $N>4$ the general nonsummable case without macroscopic order also remains open. The choice of infinite-volume state is explained in Section~\ref{sec:limits}. Our results do not identify limits along different sequences of scales, and a dilation law or a special conformal transformation law would require further arguments. Table~\ref{tab:coverage} summarizes which cases are covered unconditionally and which conditionally.
+
+\input{figures/fig_architecture}
+
+\subsection{Strategy of the proof}
+The proof of Theorem~\ref{thm:intro} has three steps, shown in Figure~\ref{fig:architecture}. First, reflection positivity across a plane turns translations normal to the plane into a contraction semigroup $e^{-tH}$. Cuts with coordinate and face-diagonal normals then show that the moments are real analytic away from collisions, with bounds that do not depend on the diameter of the configuration (Section~\ref{sec:rp}). Second, we induct on the order $k$. Rotating a configuration by a complex angle and estimating the middle labels on thin slabs shows that the angular moment is an entire function of growth at most $e^{2\mu|\Im\theta|}$ for odd $k$ and $e^{4\mu|\Im\theta|}$ for even $k$, where $\mu=6/5$. Because of the cubic period $\pi/2$, only the frequency $0$ survives for odd $k$, and only $0$ and $\pm4$ for even $k$. The fourth harmonic is removed by comparing the reflection-positive kernels for the planes at angles $0$ and $\pi/4$ (Section~\ref{sec:ang}). Third, a local quadratic observable merges two colliding slots into a single label with the same moment bound, symmetries and reflection positivity. This reduces the diagonal terms to the separated case with fewer slots (Section~\ref{sec:contact}). For lattice models, Proposition~\ref{prop:transfer} reduces all hypotheses to a single block moment bound, which the model sections verify or reduce to simpler criteria.
+
+\paragraph{Organization.}
+Sections~\ref{sec:rp}--\ref{sec:contact} prove the continuum theorems. Section~\ref{sec:transfer} passes from lattice block bounds to field limits, and Section~\ref{sec:raw} proves the pointwise lattice estimates. Section~\ref{sec:limits} treats sphere spins with at most four components and the choice of state, including reflection positivity in all planes for periodic limits. Section~\ref{sec:gnsummable} treats arbitrary spin dimension at high temperature and with summable correlations, and Section~\ref{sec:potts} treats free Potts states. Sections~\ref{sec:endpoint}--\ref{sec:infrared} develop the conditional criteria. Table~\ref{tab:criteria} summarizes these together with the block criteria of Sections~\ref{sec:transfer} and~\ref{sec:potts}. Section~\ref{sec:scope} discusses the scope of the results and open problems.
+

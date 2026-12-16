@@ -1,0 +1,82 @@
+\section{Scales with quadratic susceptibility growth}\label{sec:infrared}
+\begin{proposition}[Gaussian domination at the susceptibility scale]
+\label{prop:infrared-input}
+For nearest-neighbour interactions consider either a zero-field sphere
+state of any finite spin dimension obtained as a local limit of even periodic
+cubes at $0<\beta<\infty$, with $a_n\to0$, or the free Potts state in
+unit simplex coordinates $S_x=Y(\sigma_x)$ at $0<\beta\le\beta_c$ for integer $q\ge2$.
+Set $J=\beta$ and $J=\beta(q-1)/q$, respectively.
+Let $G$ be the Green kernel of $Lu(x)=\sum_{y\sim x}(u(x)-u(y))$.
+For finitely supported real $c$, a unit vector $e$ and real $t$,
+\begin{equation}\label{eq:infrared-input}
+ \mathbb E\exp\!\left(t\sum_x c_x e\cdot S_x\right)
+ \le \exp\!\left(\frac{t^2}{2J}\langle c,Gc\rangle\right).
+\end{equation}
+In particular $\chi_n\le C n^2$ and the free critical FK measure does
+not percolate. On scales with $\chi_n\ge\delta n^2$, $\delta>0$, we have
+$\|\sum_x c_x e\cdot S_x\|_p\le C_{A,\delta}\sqrt{p\chi_n}\,\|c\|_2$
+for $p\ge2$ and $c$ supported in $Q_{\lceil An\rceil}$, $A\ge1$.
+\end{proposition}
+\begin{proof}
+Both bond weights are proportional to $\exp(J S_x\cdot S_y)$ since
+$\mathbf1_{a=b}=q^{-1}+(1-q^{-1})Y(a)\cdot Y(b)$ for unit simplex vertices.
+Here is the bond-reflection argument of Fr\"ohlich, Simon and Spencer \cite{FSS}, with the constants for unordered bonds. On an even periodic cube, for vector shifts $h_x$ set
+\[
+ Z(h)=\int \exp\left(-\frac J2\sum_{\{x,y\}}|S_x-h_x-S_y+h_y|^2\right)\prod_x\dd\nu(S_x),
+\]
+with the appropriate single-site measure. After fixing one shift to zero there is a maximizer, since the spins are bounded and the graph connected. Choose one with the fewest edges of unequal shifts. Across a coordinate bond cut the crossing kernel $\exp(-J|u-v|^2/2)$ for $u=S_x-h_x$ and $v=S_y-h_y$ is positive definite by its expansion. Thus Cauchy--Schwarz bounds $Z(h)^2$ by the product of the two partition functions obtained by reflecting each half. Both copies are maximizers. If the cut meets an unequal edge, one copy has fewer unequal edges, since the crossing differences disappear and the interior counts double separately. Consequently $Z(h)\le Z(0)$.
+
+For $\sum_x c_x=0$, take $h=(t/J)e L_{\rm tor}^{-1} c$ with the inverse on mean-zero functions. Expansion of the square and summation by parts give \eqref{eq:infrared-input} with the torus Green form.
+The Fourier sums converge in every such periodic limit since
+$|\widehat c(k)|^2/\lambda(k)$ is bounded near zero, where
+$\lambda(k)=2\sum_{i=1}^3(1-\cos k_i)$.
+For arbitrary $c$ supported in $Q_{\lceil An\rceil}$, splitting the Fourier
+integral at $|k|=1/n$ and using Parseval gives
+\[
+ \langle c,Gc\rangle\le C\big(n^{-1}\|c\|_1^2+n^2\|c\|_2^2\big)
+ \le C_A n^2\|c\|_2^2 .
+\]
+
+Whenever $a_n\to0$, put $u_R=\mathbf1_{Q_R}/|Q_R|$. The preceding bound
+gives $\langle u_R,Gu_R\rangle=O(R^{-1})$, while
+$\mathbb E|\sum_x u_R(x)S_x|^2\le\chi_{2R}/|Q_R|\to0$ by $g\ge0$
+(from the sphere bond expansion or FK connectivity).
+Apply the zero-sum estimate to $c-(\sum_x c_x)u_R$ and pass to the limit
+by boundedness of the spins. This avoids the ergodicity assumption of
+\cite[Cor.~2.5]{FSS}.
+
+For Potts at $\beta<\beta_c$, the wired arm bound \cite[Thm.~1.2]{DRT}
+gives summability and identifies the periodic limit with the free law.
+Indeed, exploring the wired boundary cluster couples all induced boundary
+conditions off that cluster, which misses any fixed support with probability
+tending to one. Now let $\beta\uparrow\beta_c$. Each joint connection
+probability in the free state is left continuous as the supremum of increasing
+continuous finite free box probabilities. Inclusion--exclusion and independent
+cluster colouring \cite{ES} therefore give the free critical spin law.
+
+Taking moments yields $\|\sum_x c_x e\cdot S_x\|_p\le
+C_A\sqrt{p/J}\,n\|c\|_2$ for $p\ge2$, proving the block assertion.
+Summing the second moments over an orthonormal basis gives
+$|Q_n|\chi_n\le\mathbb E|\sum_{Q_{2n}}S_x|^2\le C n^5$.
+For Potts, FKG and uniqueness of the infinite cluster when present
+\cite[Thm.~4.33(c)]{G} give $g(x)\ge\mathbb P^{\rm f}(0\leftrightarrow\infty)^2$,
+so the latter probability vanishes.
+\end{proof}
+
+In the Potts case for $0<\beta\le\beta_c$, let $W_i$ be the decreasing FK cluster masses for finitely
+supported weights $w\ge0$. Then $\|\sum_{i\le r}W_i\|_r\le
+C_q\sqrt{r\langle w,Gw\rangle/J}$ for integers $r\ge2$. Indeed, given the
+bonds the first $r$ contributing clusters all have colour one with
+probability at least $q^{-r}$, counting only those present. Apply Jensen's
+inequality to the remaining colours and use \eqref{eq:infrared-input}
+with $e=Y(1)$ and $c=w$. At $\beta=0$ the spin block bound follows
+directly from independence and $\chi_n=1$.
+
+Thus Proposition~\ref{prop:transfer} applies to both classes on the indicated scales, using Proposition~\ref{prop:oblique} for sphere spins. For the latter, $a_n$ has a limit by Lemma~\ref{lem:regimes}. A positive limit gives a spatially constant field. In fact such a limit is forced whenever $\beta>N G(0,0)$ for even periodic cube limits, since \eqref{eq:infrared-input} with $c=\one_{\{0\}}$ and a sum over components would otherwise give $1\le N G(0,0)/\beta$. The infrared estimate alone gives no lower bound of order $n^2$ on $\chi_n$. This completes the stated Potts and infrared applications.
+
+\section{Scope and open questions}\label{sec:scope}
+The angular proof needs a single law that is reflection positive for all the planes used. A separate state for each normal would give incompatible real data on the overlapping angular intervals. We also distinguish a theorem about weak field limits from a comparison of individual lattice values. The latter needs the additional estimates of Section~\ref{sec:raw}. In the Potts application the remaining problem is to establish, or replace, a bound such as \eqref{eq:maxlimsup} when the free susceptibility diverges without percolation. For sphere spins with $N\ge5$ the missing estimate for general ferromagnetic limits is a uniform bound on block moments.
+
+Even for the critical Ising field, rotation invariance holds separately on each subsequence. Comparing $\chi_{2n}/\chi_n$ and $\chi_{3n}/\chi_n$ along different subsequences is a separate problem about scales. Conformal covariance would require further identities beyond these ratios.
+
+\paragraph{Preparation.} AI tools were used extensively in developing, checking and writing the proofs. The arguments presented here are analytic; unlike \cite{Qiu}, we do not pursue a formal verification in this manuscript.

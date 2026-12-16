@@ -1,0 +1,238 @@
+\section{From lattice estimates to field laws}\label{sec:transfer}
+This section reduces the hypotheses of Theorem~\ref{thm:intro} for lattice models to a single moment bound for weighted block sums of the spins.
+
+\begin{proposition}\label{prop:transfer}
+Assume that the spin law in \eqref{eq:norm} is stationary, cubic invariant, and reflection positive in all lattice site planes of the indicated directions. Assume $g\ge0$. For every fixed $A\ge1$ suppose the following holds uniformly in $n$, for all real coefficients supported in $Q_{\lceil An\rceil}$ and each spin component $j$,
+\begin{equation}\label{eq:blockbound}
+ \left\|\sum_x c_x S_x^j\right\|_p\le C_A p\sqrt{\chi_n}\left(\sum_x c_x^2\right)^{1/2},\qquad p\ge2 .
+\end{equation}
+Then $\Phi_n$ is tight, all its limits satisfy Theorem~\ref{thm:intro} and are nonzero, and all mixed test moments converge along each convergent subsequence. With axial bond reflection positivity as well, \eqref{eq:defect} and \eqref{eq:rawdiff} below hold. These conclusions apply along any sequence of scales on which the bound is assumed.
+\end{proposition}
+\begin{proof}
+First, $\chi_{\lceil An\rceil}\le C_A\chi_n$. Indeed for $m=\lceil An\rceil$ the second moment of the vector sum on $Q_{2m}$ is at least $|Q_m|\chi_m$ by nonnegativity. Partition into a bounded number of boxes of diameter at most $n$ in the maximum norm. Each box contributes at most its volume times $\chi_n$ to its own second moment. Apply Cauchy--Schwarz to the sum. For $c$ supported in $Q_m$, the uncentered second moment satisfies
+\[
+ \E\left|\sum_x c_x S_x^j\right|^2
+ \le \E\left|\sum_x c_x S_x\right|^2
+ \le \sum_{x,y}|c_x c_y|g(y-x)
+ \le \chi_{2m}\sum_x c_x^2 \le C_A\chi_n\sum_x c_x^2 .
+\]
+Here the row-sum bound follows from $2|c_x c_y|\le c_x^2+c_y^2$.
+This includes the squared mean in a magnetized state and suffices for
+tightness and passage of symmetries.
+
+Apply the estimate to smooth cutoffs times Fourier modes in each fixed cube. The expected squared local $H^{-s}$ norm is uniformly bounded for $s>3/2$, since $\sum_{j\in\Z^3}(1+|j|^2)^{-s}<\infty$. Compact embedding in $H^{-t}$ for $t>s$, followed by exhaustion, gives tightness. Equivalently use nested cutoffs on tori of increasing size and take a joint subsequence, preserving agreement of restrictions. On fixed smooth tests, lattice shifts and site mirrors approximating continuum shifts and mirrors give errors tending to zero in $L^2$ by the same estimate. Supports strictly on one side stay there. Hence covariance of the law under translations and the cubic group, and positivity for bounded continuous cylinder functions, pass to each limit. Bounded measurable cylinder functions follow by $L^2$ approximation.
+
+The Riemann sums of squares in \eqref{eq:blockbound} give the continuum moment bound. Higher orders give uniform integrability for every fixed product by H\"older's inequality. The lower bound for the second moment of a sum on $Q_{2n}$, applied to a nonnegative test equal to one there in scaled coordinates, shows that every limit is nonzero. Apply Theorem~\ref{thm:intro}. We prove the lattice assertions separately below.
+\end{proof}
+
+We record two useful alternatives. In the first, $W$ denotes the conditional mean of $S_0$ given the translation-invariant events.
+\begin{lemma}\label{lem:regimes}
+For stationary unit spins $a_n\to8\E|W|^2$. If the limit is positive, $\Phi_n(f)$ tends in every finite $L^p$ to $W(8\E|W|^2)^{-1/2}\int f$. For the zero-field sphere model of any dimension put $c_N=\min\{\tanh\beta,\beta/\sqrt N\}$. If $6c_N<1$, there is a unique state, and \eqref{eq:blockbound} holds.
+\end{lemma}
+\begin{proof}
+The mean ergodic theorem on growing cubes gives the first assertion after taking the dot product with $S_0$. The same theorem for rectangular boxes and step approximation proves the weighted version. Boundedness upgrades the convergence to every finite moment.
+
+For the second assertion the one-site conditional law changes by at most $\tanh\beta$ in total variation if a single neighbour changes. Indeed the log density ratio has oscillation at most $4\beta$, so for any event with respective probabilities $p,q$, $p(1-q)\le e^{4\beta}q(1-p)$, and maximizing the difference gives this bound. A dimension-dependent bound follows by tilting the uniform sphere measure by $\exp(h\cdot s)$. Write $Z_N(r)$ for its normalizing constant, $r=|h|$. By spherical integration
+\[
+ Z_N(r)=\sum_{k\ge0}a_k r^{2k},\qquad a_k=\frac{1}{2^k k!\prod_{j=0}^{k-1}(N+2j)},\qquad
+ \frac{Z_N'(r)}{r Z_N(r)}=\frac{\sum_k a_k r^{2k}/(N+2k)}{\sum_k a_k r^{2k}}.
+\]
+The ratio is nonincreasing by the covariance inequality for a decreasing function of $k$ and $k$ itself, and is bounded above by $1/N$. Thus both the tangential eigenvalue $(\log Z_N)'/r$ and the radial eigenvalue $(\log Z_N)''$ of the covariance matrix are at most $1/N$, also at zero by continuity. The derivative of an event probability along a unit field direction is a covariance, bounded by $1/(2\sqrt N)$ by Cauchy--Schwarz. Changing one neighbour changes $h$ by at most $2\beta$. This gives the other bound in $c_N$.
+
+Put $C_{xy}=c_N\one_{x\sim y}$. In a finite region one may update a uniformly chosen free site in two copies by maximal coupling. In a stationary coupling, disagreement probabilities are bounded by $C$ times the disagreement vector including prescribed boundary differences. Such a coupling follows by averaging the coupled updates, or by iterating the linear inequality from arbitrary coupled initial samples with the Gibbs marginals. The matrix series $D=\sum_{l\ge0}C^l$ bounds the effect of a changed site. The contribution of boundaries receding to infinity tends to zero by the geometric row-sum bound. This proves uniqueness. In a finite free box, reveal the sites successively. Conditional means of $\sum c_xS_x^j$ after changing the revealed spin at $y$ differ by at most $2\sum_x D_{xy}|c_x|$. The martingale bounded-differences estimate and $\|D\|_{2\to2}\le(1-6c_N)^{-1}$ give the required $\sqrt p$ bound. The finite free means vanish and $\chi_n\ge1$ by the nonnegative expansion below. Take the thermodynamic limit.
+\end{proof}
+
+\section{Pointwise angular comparison on the lattice}\label{sec:raw}
+We prove the lattice assertion of Proposition~\ref{prop:transfer}. For any fixed $k$ and fixed components $j_i$, write
+\[
+ F_n(x_1,\ldots,x_k)=a_n^{-k/2}\E\prod_i S_{x_i}^{j_i} .
+\]
+For any compact $K\subset\mathcal C_k$ and fixed rounding allowance $C>0$, we claim
+\begin{equation}\label{eq:defect}
+ \sup\big\{|F_n(X)-F_n(Y)|\ :\ \ X/n\in K,\ O\in\OO(3),\ |Y-OX|\le C\big\}\longrightarrow0 .
+\end{equation}
+Here $X,Y$ are integer tuples, and $O$ acts on all sites simultaneously. An empty supremum is taken as zero. We use site and axial bond reflection positivity. In fact, for the interpolation and identification steps, the only moment estimates needed are
+\begin{equation}\label{eq:fixed}
+ \left\|(n^3\chi_n)^{-1/2}\sum_x c_x S_x^j\right\|_p\le C_{p,A}\|c\|_\infty,
+ \qquad \supp c\subset Q_{\lceil An\rceil},
+\end{equation}
+for each fixed $p\ge2$, immediate from \eqref{eq:blockbound}. The same estimates hold on translates and for complex coefficients up to a constant. To deduce \eqref{eq:defect} one also needs rotational invariance of each limiting moment.
+
+Write $p_b(x)=b\cdot x$ for a signed coordinate or face-diagonal
+integer vector $b$, and put $d=b\cdot b\in\{1,2\}$. At integer height
+$h$ the reflection is
+\[
+ \theta_h x=x+2(h-p_b(x))b/d .
+\]
+Let $\Theta_h$ act on observables by reflecting their sites, and let
+$\tau_y$ move their sites by $y$. Use the reflection space generated by observables supported on $p_b>h$. All representatives below, including their smeared versions, stay strictly inside that half-space for sufficiently large $n$. Then $T[A]=[\tau_b A]$ is a self-adjoint contraction by the
+iteration in Section~\ref{sec:rp}. Moreover, by stationarity,
+\[
+ ([A],T[A])=\E[(\Theta_h\overline A)\tau_b A]
+           =\E[(\Theta_{h-d/2}\overline A)A]\ge0 .
+\]
+This uses axial bond positivity for $d=1$. For $d=2$ a step raises
+the height by two and the new mirror is the site plane at $h-1$.
+There is no parity restriction on the gap.
+
+Split a configuration $X$ into nonempty lower and upper sets $L,R$ with
+$\min_R p_b-\max_L p_b\ge\delta n$. Choose $h$ nearest the midpoint
+of these extreme heights and $\ell=\lfloor\delta n/(8d)\rfloor$.
+Write $P_I=\prod_{i\in I}a_n^{-1/2}S_{x_i}^{j_i}$ and set
+\[
+ A=[\tau_{-\ell b}\Theta_h P_L],\qquad
+ B=[\tau_{-\ell b}P_R],\qquad v_i=b\one_{i\in R}.
+\]
+For integral $j$ with $2\ell+j\ge0$, reflection followed by a common
+translation by $-\ell b$ gives
+\begin{equation}\label{eq:mesh}
+ F_n(X+jv)=(A,T^{2\ell+j}B).
+\end{equation}
+Indeed $\Theta_h\tau_{-\ell b}\Theta_h=\tau_{\ell b}$, so the two
+products before the common translation are $\tau_{\ell b}P_L$ and
+$\tau_{(\ell+j)b}P_R$. Both representatives in $A,B$ have height at
+least $h+\delta n/4$ for large
+$n$. We apply this identity after smearing each label over a small box about its site, at most $\delta n/16$ in projected radius. Replace each normalized spin by
+\[
+ n^{-3}a_n^{-1/2}\sum_{z\in\Z^3} c_i(z) S^{j_i}_{x_i+z},
+ \qquad |c_i(z)|\le1,\quad \supp c_i\subset Q_{\lceil An\rceil} .
+\]
+The reflection identity is unchanged, using the bilinear form for complex coefficients. The two norms are bounded by ordinary $L^2$ norms and hence by H\"older and \eqref{eq:fixed}. The multiplier $t^{2\ell+nz}$ on $0<t\le1$, set to zero at $t=0$, gives a uniformly bounded holomorphic interpolation at $z=j/n$ for $|z|<\delta/(16d)$ and $n$ large, since $\Re(2\ell+nz)>0$. Common translations have the constant interpolation.
+
+The one-point case is constant in space and bounded by \eqref{eq:fixed} applied to a box average. For
+$k\ge2$ put $D=3k$ and fix $x^0\in\mathcal C_k$. Use the cuts of
+Section~\ref{sec:regularity} with integer directions $v_1,\ldots,v_J$.
+For each pair and each coordinate choose a cut separating the pair
+whose normal has a nonzero component in that coordinate. Such a cut
+exists by adding or subtracting a largest differing coordinate if
+needed, then taking an empty gap between consecutive distinct
+heights. For $X/n$ near $x^0$ we preserve positive scaled pair
+separations and all the chosen gaps under offsets in a small box
+about zero and shifts
+$\sum_j s_jv_j$, $|s_j|\le u$, including partial shifts. Choose $u$
+small enough that the interpolation disks for each original cut
+contain $|z|\le8u$ with the other parameters fixed at real mesh
+values. Every coordinate difference at $x^0+\sum_j s_jv_j$ is a
+nonconstant affine function of $s$. Avoiding finitely many hyperplanes
+gives closed intervals $I_j\subset(-u,u)$ of positive length on whose
+product all three coordinate orderings are strict with a fixed margin.
+Shrink the neighbourhood and the offset box to preserve this margin.
+We use $s_j\in n^{-1}\Z$ for real lattice shifts throughout.
+
+We prove that on a fixed complex polydisk about $x^0$ the data
+$X/n\mapsto F_n(X)$ admit uniformly bounded holomorphic interpolants.
+Write $\Delta_w f(Y)=f(Y+w)-f(Y)$ and let $\Delta^\alpha$ denote
+products of forward coordinate differences in $\Z^D$. We first show
+that for some $C,\sigma>0$, uniformly near $x^0$,
+\begin{equation}\label{eq:rawdiff}
+ n^m|\Delta^\alpha F_n(X)|\le C^{m+1}m!,\qquad
+ m=|\alpha|\le\sigma n .
+\end{equation}
+
+For $1\le q\le c n$ take cutoffs $0\le\psi_q\le1$ as in
+Section~\ref{sec:regularity}, supported strictly inside the offset
+box, equal to one on a fixed smaller box about zero, with derivatives
+of order $j\le q$ bounded by $(Cq)^j$. Take $c>0$ so small that the
+$2q/n$-neighbourhood of the support in maximum norm is still inside
+the offset box.
+For $Y=X+n\sum_j s_jv_j$ and $\xi\in[-\pi n,\pi n]^D$ put
+\[
+ H(Y,\xi)=n^{-D}\sum_{Z\in\Z^D}
+ F_n(Y+Z)\psi_q(Z/n)e^{-i\xi\cdot Z/n},\qquad R=|\xi|_\infty .
+\]
+Writing $H_\psi$ for the same expression with a general cutoff, a product cutoff gives exactly the smeared form of \eqref{eq:mesh}, with coefficient phases moving with the centers. Thus $|H|\le C$ on the complex disk in any one original shift parameter with the others at real mesh values. For general product factors the bound is multiplied by the product of their supremum norms.
+
+First take all $s_j\in I_j$. For a coordinate suffix $w$ let $E_w$ shift $Y$ by $w$, $R_w\psi(u)=\psi(u-w/n)$ and $z=e^{i\xi\cdot w/n}$. Reindexing gives $E_w H_\psi=zH_{R_w\psi}$, whence
+\[
+ (z-1)^q H_{\psi_q}=\sum_{j=0}^q \binom qj (-z)^j(E_w-1)^{q-j}H_{(R_w-1)^j\psi_q}.
+\]
+The cutoff on the right is a sum of product functions whose products of supremum norms sum to at most $(Cq/n)^j$. Indeed telescope each difference over the shifted scalar coordinates. There are at most $D^j$ choices, and an order-$a$ difference on a factor costs $(Cq/n)^a$ by integrating its derivatives. All supports retain the gap. On the smeared form the remaining difference of order $a=q-j$ has spectral multiplier $t^{2\ell}(t-1)^a$, of modulus at most $(Cq/n)^a$ since $\ell\ge c'n$. For common translations it vanishes at positive order. Consequently
+\[
+ |e^{i\xi\cdot w/n}-1|^q |H(Y,\xi)|\le C(Cq/n)^q .
+\]
+Each configuration unit vector $e$ is the difference
+of two consecutive suffixes, including the full and empty suffixes.
+For $e$ attaining $R$, at least one of these suffixes satisfies
+\[
+ |e^{i\xi\cdot w/n}-1|\ge\tfrac12|e^{i\xi\cdot e/n}-1|
+ \ge R/(\pi n).
+\]
+This estimate holds up to the boundary of the frequency cube.
+Thus $|H|\le C e^{-L}$ with
+$L=q\log\max\{1,R/(C_0q)\}$ for a fixed $C_0\ge1$.
+
+We transfer this estimate back to $X$. Notice that
+$0\le L\le\pi n$ since $R\le\pi n$. Suppose $f$ is bounded by a
+fixed constant on $|z|\le 8u$, holomorphic there, and is bounded by
+$C e^{-M}$ on the mesh in $I_j$, where $0\le M\le\pi n$.
+For $1\le l\le c_0n$ choose $l$ mesh nodes there with spacing at
+least $c_2/l$, by rounding equally spaced interior nodes. Lagrange
+interpolation at zero with the remainder on $|z|=4u$ gives
+\[
+ |f(0)|\le C(B^l e^{-M}+3^{-l}).
+\]
+Indeed the denominator at the $i$th ordered node is at least
+$(c_2/l)^{l-1}(i-1)!(l-i)!$, giving an exponential bound on the sum
+of the absolute weights. Each node contributes at most $u/(4u-u)$
+to the contour ratio. Taking $l=\max(1,\lfloor\gamma M\rfloor)$
+with $\pi\gamma<c_0$ and $\gamma\log B<1/2$ gives a bound
+$C' e^{-\theta M}$ for a fixed $0<\theta<1$. Apply this successively
+in reverse order, always keeping the remaining parameters on their
+real meshes. For some $\eta>0$ we obtain
+\[
+ |H(X,\xi)|\le C e^{-\eta L}
+   = C\min\{1,(C_0q/R)^{\eta q}\},
+\]
+with the value $C$ understood at $R=0$.
+
+Take $q=\lceil(m+D+1)/\eta\rceil$. Choose $\sigma$ small enough that
+$q\le cn$ for all large $n$ and that the full difference stencil for
+$m\le\sigma n$ lies where $\psi_q=1$. Inverting the lattice Fourier
+transform, each scaled difference contributes the multiplier
+$n(e^{i\xi_i/n}-1)$ of modulus at most $R$. Hence
+\[
+ n^m|\Delta^\alpha F_n(X)|
+ \le (2\pi)^{-D}\int_{[-\pi n,\pi n]^D} R^m |H(X,\xi)|\dd\xi
+ \le C(C_0q)^{m+D}\le C_1^{m+1}m! .
+\]
+The middle inequality follows by splitting at $R=C_0q$. This proves
+\eqref{eq:rawdiff}, in particular the $O(n^{-1})$ adjacent-step
+bound even at ties in coordinate projections.
+
+For small fixed $s>0$ put $A_i=\lfloor n(x_i^0-2s)\rfloor$ in the
+$D$ scalar coordinates and $L_n=\lceil4sn\rceil+2$. Choose $s$ so
+that $A/n$ is in the preceding neighbourhood and $DL_n\le\sigma n$
+for large $n$. The tensor Newton polynomial
+\[
+ P_n(z)=\sum_{0\le\alpha_i\le L_n}\Delta^\alpha F_n(A)
+                 \prod_{i=1}^D\binom{nz_i-A_i}{\alpha_i}
+\]
+agrees with the data on $(A+\{0,\ldots,L_n\}^D)/n$ by the binomial
+formula for the shifts. This grid contains every mesh point in
+$|z-x^0|_\infty<s$. On this complex polydisk $|nz_i-A_i-j|\le9sn$
+for $0\le j<L_n$ and large $n$. By
+\eqref{eq:rawdiff} and $\sum_{|\alpha|=m}m!/\alpha!=D^m$, terms
+of total order $m$ have sum of absolute values at most
+$C(9CDs)^m$. Decrease $s$ so this is summable. We have a bounded
+normal family on a fixed polydisk. On smaller real boxes the mesh
+values, extended by rounding with bounded lattice error, are therefore
+locally uniformly precompact, with real analytic limits. This is a
+local assertion and requires no choice of a common interpolant on
+overlaps.
+
+Fix a weakly convergent field subsequence and a further subsequence
+with locally uniform limit $f$ of the rounded lattice values on
+$\mathcal C_k$, using a compact exhaustion. For tests $f_i$ with
+pairwise disjoint compact supports, \eqref{eq:norm} gives exactly
+\[
+ \E\prod_{i=1}^k\Phi_n^{j_i}(f_i)
+ = n^{-3k}\sum_{X\in(\Z^3)^k} F_n(X)\prod_{i=1}^k f_i(x_i/n),
+ \qquad (n^3\chi_n)^{-1/2}=n^{-3}a_n^{-1/2} .
+\]
+By moment convergence and Riemann summation, $f$ equals the limiting
+moment density on every product of disjoint balls, hence throughout
+$\mathcal C_k$ by continuity. This identifies the same real analytic
+limit along the entire chosen field subsequence. If \eqref{eq:defect}
+failed, tightness and compactness would give such a subsequence with
+$X/n\to x\in K$, $O\to O_*$ and $Y/n\to O_*x$. The two values then
+converge to $f(x)$ and $f(O_*x)$, equal by spatial rotation invariance of the limiting mixed moments. This proves the lattice assertion. A finite cover gives uniform constants in \eqref{eq:rawdiff} on compact subsets.

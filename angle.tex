@@ -1,0 +1,235 @@
+\section{The angular induction}\label{sec:ang}
+We prove Theorem~\ref{thm:sep}. The order-one assertion follows from stationarity. Given the result below order $k$, write $k=2m+2$ or $k=2m+1$. We retain two or one central labels, respectively. Each of the two outer groups has $m$ labels. For $k=2$ both groups give the vacuum and the order-zero moment is one. The norm of a rotated outer group can be calculated at order $2m<k$. This use of the middle two labels for even Ising moments is due to Chang, Liu, Ma and Xu \cite[Sec.~3.2]{CLMX}. We give a continuum implementation where the middle fields satisfy \eqref{eq:mombd} and \eqref{eq:polar}.
+
+\subsection{Outer groups on a wide strip}
+Write $R_x$ for planar rotation, acting on tests by moving their supports, and fix
+\[
+ a=7\pi/16,\qquad \lambda=\pi/(2a)=8/7,\qquad \delta=\pi/128 .
+\]
+Let $F$ be a product of $m$ field evaluations on smooth compactly supported real tests. Their supports are pairwise disjoint and their planar projections lie in $|\arg(t+iy)|<\delta$, away from the origin. For the empty group take $F=1$. For all $|x|\le a$ the group $R_x F$ stays at a distance at least $2c_F>0$ from the reflection plane. Use $V_F(x)=[R_xF]$.
+
+\begin{lemma}\label{lem:wide}
+The function $V_F$ has a holomorphic extension to an open strip containing $|\Re z|\le a$, with $\|V_F(x+iY)\|=\|V_F(x)\|$. For $|x|\le a$ and $L\ge0$,
+\begin{equation}\label{eq:en}
+ \|\one_{[L,\infty)}(H)V_F(x+iY)\|\le C\exp\{-c L\cos(\lambda x)e^{-\lambda |Y|}\} .
+\end{equation}
+The assertions hold also after differentiating the original tests any fixed number of times before rotation.
+\end{lemma}
+\begin{proof}
+For real $x,x'$ in a slightly larger interval the Gram kernel is $g(x+x')$. Indeed the reflected copy rotates by $-x$, and all the labels of both copies are separated. Use the induction hypothesis on the order-$2m$ density on these separated supports and rotate them by a common real angle. The dependence of $V_F$ on real angles is smooth by \eqref{eq:mombd}. Thus $g^{(2j)}(2x)=\|V_F^{(j)}(x)\|^2\ge0$. Adding the Taylor expansions at $2x\pm d$ through order $2j+1$ with nonnegative remainders gives $\|V_F^{(j)}(x)\|\le C\sqrt{(2j)!}\,d^{-j}$ locally uniformly. Taylor's formula gives the local holomorphic extension. In two nearby disks its Hermitian Gram kernel is $g(\bar z+z')$. For small real $s$ the inner products of derivatives satisfy
+\[
+ \ip{V_F^{(p)}(x+is)}{V_F^{(q)}(x+is)}
+ =\sum_{a,b\ge0}\frac{(-is)^a(is)^b}{a!b!}\,g^{(p+q+a+b)}(2x)
+ =g^{(p+q)}(2x).
+\]
+Thus the new centers have the same derivative bounds. Re-expanding in steps smaller than one quarter of the original uniform radius continues the vectors up and down the strip with the asserted norm.
+
+On the real interval a free time $c_F$ gives the bound $Ce^{-c_F L}$ for the spectral tail. On the sides and in the strip the bound is $C$. For a scalar matrix element against a unit vector apply the maximum principle to its log modulus on $|x|<a$, $0<Y<T$. A harmonic upper bound is
+\[
+ \log C-c_F L\cos(\lambda x)\frac{\sinh(\lambda(T-Y))}{\sinh(\lambda T)} .
+\]
+Let $T\to\infty$ and use the reflected argument below the real axis. Taking the supremum over the unit vector proves \eqref{eq:en}.
+\end{proof}
+
+We now describe how an outer group moves relative to a thin slab. Fix the smaller range $|x|<a_0=\pi/3$ and a height $Y_0\ge2$. Put $a_1=5\pi/12$, $\mu=\pi/(2a_1)=6/5$. Choose
+\begin{equation}\label{eq:hcond}
+ 0<h\le c_* e^{-\mu Y_0},
+\end{equation}
+where $c_*$ is small depending on finitely many groups and tests. In coordinates centered on the slab $-2h<t<2h$, let $A=(A_t,A_y)$ range over $(-1,1)^2$. For an outer group on the right the desired displacement relative to the right edge of the slab is $(hA_t-2h,hA_y)$. Its vector is
+\begin{equation}\label{eq:move}
+ W_F(A,z)= e^{(2-A_t)hH}U(hA_y)V_F(z) .
+\end{equation}
+Use the right-handed coordinates in the plane, with normal at angle $\alpha$. The planar rotation in this frame is by $z=\theta-\alpha$. For groups $F_-,F_+$ initially in the negative and positive sectors, the two vectors with offsets $hA,hB$ are
+\[
+\begin{aligned}
+ W^-(A,z)&=e^{(2+A_t)hH}U(hA_y)V_{\Theta F_-}(-z),\\
+ W^+(B,z)&=e^{(2-B_t)hH}U(hB_y)V_{F_+}(z).
+\end{aligned}
+\]
+The first formula uses $\Theta R_z=R_{-z}\Theta$. Here initial test coordinates are used as numerical coordinates in the indicated frame. Changing frames requires reflection positivity for the corresponding normal. We make no assumption of invariance under a rotation by $\pi/4$.
+
+We justify the inverse semigroup in \eqref{eq:move} on the larger closed rectangle $|\Re z|\le a_1=5\pi/12$, $|\Im z|\le Y_0$. Set $\kappa=c\cos(\lambda a_1)e^{-\lambda Y_0}$ and choose $c_*$ so that the shortening $b$ of either group is at most $3h\le\kappa/2$. By \eqref{eq:en}, for either outer vector $V$ and tangential shift $U$,
+\[
+ \|e^{bH}\one_{[L,\infty)}(H)UV\|^2
+ \le C^2\left(e^{-2(\kappa-b)L}+2b\int_L^\infty e^{-2(\kappa-b)t}\dd t\right)
+ \le 2C^2 e^{-\kappa L} .
+\]
+Here $U$ commutes with the spectral projections. Bounded spectral cutoffs thus converge uniformly on each fixed rectangle and give a holomorphic vector inside, with a height-independent norm bound by taking $L=0$. At real angles shortening the group by $b$ leaves its support in the positive half-space. Its shifted representative maps to $UV$ under $P(b)$, so injectivity of $P(b)$ identifies it with the displayed vector.
+
+The same argument applies to rotated derivatives of the original tests. Specifically, for a real angle, each displacement derivative is $h$ times the sum of the corresponding derivatives on the original tests with coefficients from $R_{-x}$. At complex $z$ the same expression with $R_{-z}$ is holomorphic and bounded, since $he^{|\Im z|}\le C$. To justify differentiation, integrate this expression along a real $A$-segment and use uniqueness from real angles. Iteration proves the assertion. On real angles all these derivatives have local representatives with bounded ordinary $L^4$ norm. Those bounds hold on the larger interval $|x|\le a$.
+
+\subsection{An unbounded middle field}
+Use the even integers $J$ of \eqref{eq:polar} and put $N=J/2$. Choose $K_0$ sufficiently large, then define heights $Y_0$ by
+\begin{equation}\label{eq:heights}
+ N=K_0 e^{\mu Y_0} .
+\end{equation}
+We discard the finitely many heights below two. Our contours need only reach this sequence of heights. A fixed smooth test $f(w)$ and a smooth nonnegative probability density $\rho$ compactly supported in $(-1,1)^2$ give the slab variables, indexed by $n\in\Z^2$,
+\begin{equation}\label{eq:block}
+ B_{j,n}=X_j\left(h^{-2}\rho((t,y)/h)e^{i\pi n\cdot(t,y)/(2h)}f(w)\right).
+\end{equation}
+In slab coordinates we abbreviate $D_{4h}(\tau_{2h} B_{j,n})$ to $D_{4h}(B_{j,n})$. We translate the entire test, including its phase. At $(2h+hA_t,hA_y)$ the phase is $e^{i\pi n\cdot A/2}$. The following bound applies to either orientation. It will be used on the Fourier coefficients in $A$ of $W_F$ times a smooth cutoff that equals one on $\supp\rho$. We use periodicity four, extending by zero.
+
+\begin{lemma}[Cost of one central label]\label{lem:cost}
+Let $W_i(z)$ be such a Fourier coefficient with $i\in\Z^2$. For $|\Re z|<a_0$, $|\Im z|<Y_0-1$, the slab action defined by bounded truncations is holomorphic and satisfies, for each fixed $r$,
+\begin{equation}\label{eq:cost}
+ \|D_{4h}(B_{j,n})W_i(z)\|
+ \le C_r(1+|i|)^{-r}h^{-2}J^{o(1)} .
+\end{equation}
+The factor $J^{o(1)}$ is uniform in $n,h$ at each such height. The same bound holds for the bilinear transpose.
+\end{lemma}
+\begin{proof}
+Let $D$ denote either orientation of the slab for $B_{j,n}\one_{\{|h^2 B_{j,n}|\le L\}}$. All operator powers below refer to this bounded truncation. Put $Q=(D^*D)^{1/2}$. Fix a box $K$ large enough for the translated chain of insertions, and put $a_J=1+A_{j,2,J}(K)+A_{j,4,J}(K)$. By \eqref{eq:heights} and \eqref{eq:hcond} we have $Jh\le 2K_0c_*$, so $K$ can be fixed independently of $J$ and $h$.
+
+On the real interval $|x|\le a_1$, expand $\|Q^N W_i(x)\|^2$ as the form of $(D^*D)^N$. By Lemma~\ref{lem:slab} this puts $J$ copies between the two outer representatives. Each copy occupies a separate slab of width $4h$. The tests $b_\ell$ are translates, reflections or conjugates of the original middle test, satisfy $\|b_\ell\|_\infty\le C h^{-2}$, and have disjoint supports in a common bounded box up to translation, since $Jh$ is bounded by \eqref{eq:hcond}. The representatives have ordinary $L^4$ norms bounded by $C_r(1+|i|)^{-r}$ by integration by parts in the offset. Take absolute values and drop the truncation indicators. H\"older's inequality and \eqref{eq:polar} give
+\[
+ \|Q^N W_i(x)\|^2\le C_r^2(1+|i|)^{-2r}
+ \left\|\prod_{\ell=1}^J X_j(b_\ell)\right\|_2
+ \le C_r^2(1+|i|)^{-2r} M^{2N},\qquad M=C h^{-2}a_J .
+\]
+These estimates use ordinary moments of the field. The rotation induction is used only for the outer vectors.
+
+Let $A=\max(I,Q/M)$ by spectral calculus. In the upper and lower half-rectangles, respectively, put
+\[
+ f_\pm(z)=\frac{\sinh(\mu(Y_0\pm iz))}{\sinh(\mu Y_0)} .
+\]
+The vector $A^{N f_\pm(z)} W_i(z)$ is holomorphic since $\log A$ is bounded. On the two vertical sides and the outer horizontal side the multiplier is unitary. On the real side $0\le\Re f_\pm\le1$ and $A^{2N}\le I+(Q/M)^{2N}$. The maximum principle applied to scalar products therefore bounds the vector norm throughout by $C_r(1+|i|)^{-r}$. In the smaller rectangle, writing $Y=|\Im z|$,
+\[
+ \Re f_\pm(z)=\cos(\mu\Re z)\frac{\sinh(\mu(Y_0-Y))}{\sinh(\mu Y_0)}
+ \ge \cos(\mu a_0)(1-e^{-2\mu})e^{-\mu Y}.
+\]
+The choice of $K_0$ ensures that $N\Re f_\pm\ge1$ there. As $Q\le MA$, this gives \eqref{eq:cost} for $\|DW_i(z)\|=\|QW_i(z)\|$.
+
+For the difference of truncations at $L'>L\ge1$, the same proof retains in the first copy the event $|h^2 X_j(b_1)|>L$. Its probability is $O(L^{-4})$. Using \eqref{eq:polar} with $r=4$ for the central product gains a factor $O(L^{-1})$ in the squared norm on the real interval. Thus one may take $M=C h^{-2}a_JL^{-1/(2N)}$ for this difference. The outer group size is fixed throughout. For each $J=2N$ we first remove the truncation at fixed height and fixed block. The factor $L^{-1/J}$ gives local uniform convergence in the Hilbert space. On real angles the limit agrees with the representative formula by ordinary $L^4$ approximation. This constructs the required single action on each vector without taking powers of an unbounded operator.
+\end{proof}
+
+\subsection{One center in odd order}\label{sec:odd}
+Place the central label at planar position zero and integrate its third coordinate against $f$. The left and right groups are products of arbitrary tests in the negative and positive narrow sectors described above, with each group internally separated. Rotate the entire configuration by a real angle $\theta$. Its moment $Q(\theta)$ is well defined by the analytic density. In a coordinate frame whose normal makes angle $\alpha\in(\pi/4)\Z$ with the first axis, put $z=\theta-\alpha$. For real $|z|<a_0$, translate the whole configuration by the planar vector $hA$ and average over $A$ against $\rho$. Stationarity leaves the answer unchanged. The left and right vectors at the slab edges are exactly \eqref{eq:move} with the indicated reflections. Fourier-expand both of them in $A$ with the cutoffs above. The central insertion for indices $p,q$ is \eqref{eq:block} with $n=p+q$. Indeed the two phases are evaluated at the same central position. On the real axis this identity follows by expanding the translated outer tests in the smooth topology and using the separated density. It also follows from the representative formula in Lemma~\ref{lem:slab}.
+
+Pairing the two Fourier coefficients across this slab gives a holomorphic function on every smaller rectangle. Lemma~\ref{lem:cost} on one side and the ordinary Fourier bound on the other make the sum absolutely convergent. Take $h=c_*e^{-\mu Y_0}$ for each height in \eqref{eq:heights}. By uniqueness these extensions agree at different heights and on overlapping real charts. Consequently $Q$ is entire and, on $|\Im\theta|=Y=Y_0-2$,
+\begin{equation}\label{eq:one}
+ |Q(\theta)|\le C\exp\{(2\mu+o(1))Y\}.
+\end{equation}
+The real intervals cover the whole angular axis with a uniform interior margin. There are only eight frames modulo a full turn.
+
+\subsection{Two centers in even order}\label{sec:two}
+Place the central planar positions at $0$ and $(r,0)$, with $r>0$. Use tests $f_-,f_+$ with disjoint compact supports in the third coordinate. This still gives an open set of configurations for the final analytic continuation. Attach the negative-sector outer group to the first center and the positive-sector group to the second, using coordinates relative to the corresponding center. Denote the moment of the jointly rotated configuration by $Q_r(\theta)$. For a Gaussian probability density $g$ on the line with arbitrary mean and positive variance, define
+\begin{equation}\label{eq:qg}
+ Q_g(\theta)=\int_0^\infty Q_r(\theta)g(\log r)\frac{\dd r}{r} .
+\end{equation}
+The argument below also gives absolute convergence. Averaging the two middle labels independently would change the moment, so the change of variables \eqref{eq:correction} below corrects the central displacement.
+
+For each $\theta$ use a normal at angle $\alpha\in(\pi/4)\Z$, so that $z=\theta-\alpha$ satisfies
+\begin{equation}\label{eq:chart}
+ \pi/32<\Re z<a_0 .
+\end{equation}
+These overlapping intervals cover the real line since their length exceeds $\pi/4$. For real $z$ put $u=r\sin z>0$. The displacement of the centers is $(u\cot z,u)$, and the weight in \eqref{eq:qg} becomes
+\[
+ b_z(u)\dd u=g(\log u-\log\sin z)\frac{\dd u}{u} .
+\]
+Use the branch of the logarithm real on the real interval, where the real part of $\sin z$ is positive. Take a smooth dyadic partition of unity $\sum_{R\in 2^\Z}\eta(u/R)=1$ on $u>0$, with $\eta$ supported in $(1/2,2)$. Fix $R$, $Y_0\ge2$, and put
+\begin{equation}\label{eq:heven}
+ h=c_*\min\{e^{-\mu Y_0}, R e^{-2Y_0}\} .
+\end{equation}
+Introduce two variables $A,B\in(-1,1)^2$ with weights $\rho(A),\rho(B)$. Place slabs of half-width $2h$ about planar origins $(0,0)$ and $(t,v)$. For each fixed pair of offsets change variables by
+\begin{equation}\label{eq:correction}
+ u=v+h(B_y-A_y),\qquad t=u\cot z-h(B_t-A_t).
+\end{equation}
+The inserted central positions $hA$ and $(t,v)+hB$ now differ by precisely $(u\cot z,u)$. The two outer groups are shifted by the respective offsets relative to their own slabs. Thus the real expression is an average of common translations of the desired configuration with $\dd u=\dd v$. Only $R/4<v<3R$ occurs if $c_*$ is sufficiently small.
+
+In the Fourier expansion in $(A,B)$, the operator-valued factor inserted between the two slabs is
+\begin{equation}\label{eq:kernel}
+ K(A,B)=\eta(u/R)b_z(u)P(t-4h)U(v).
+\end{equation}
+Multiply by separate smooth cutoffs equal to one on the supports of $\rho$. Equations \eqref{eq:chart}--\eqref{eq:heven} imply $|\cot z|\le C$ and $\Re\cot z=\sin(2\Re z)/(2|\sin z|^2)\ge c e^{-2Y_0}$. Thus $\Re(t-4h)\ge c R e^{-2Y_0}$ on the support, after reducing $c_*$. Extend the kernel by zero off the cutoff region. Every derivative in $A,B$ falling on the semigroup costs at most a fixed constant per fixed order by $\|H^jP(s)\|\le C_j(\Re s)^{-j}$ and $h\le c_* R e^{-2Y_0}$. The tangential translation is independent of the offsets. For any fixed $l$ the Fourier coefficients satisfy, with $Y=|\Im z|$,
+\begin{equation}\label{eq:kbound}
+ \|K_{p,q}\|\le C_l (1+|p|+|q|)^{-l}R^{-1}
+  \exp\{-c(\log R-Y)^2\} .
+\end{equation}
+Indeed $|\sin z|\asymp e^Y$, the imaginary part of its logarithm stays bounded, and $h/u$ is bounded. The Gaussian absorbs the polynomials from differentiation. The constants may depend on its parameters.
+
+Here is the precise contraction rule. Expand the two edge vectors in $A,B$ with coefficients $W^-_i,W^+_j$ as in \eqref{eq:move}. For indices $i,j,p,q\in\Z^2$ integrate over $v$ the expression
+\begin{equation}\label{eq:contraction}
+ \mathcal B\left(D_{4h}(B_{-,i+p})^{\mathsf T}W^-_i,\ K_{p,q}D_{4h}(B_{+,j+q})W^+_j\right),
+\end{equation}
+where the labels $-,+$ mean the two central fields and $\mathsf T$ is the bilinear transpose. Sum over all four indices. Fix a real angle and a block, and fix $v$. Write $E_a(A)=e^{i\pi a\cdot A/2}$
+and take Fourier coefficients with normalized Haar measure on the torus of
+period four. Let $S(A,B,A',B')$ denote the scalar separated moment with
+central positions $hA'$ and $(t,v)+hB'$, including the scalar weight
+$\eta(u/R)b_z(u)$ and all the cutoffs in $A,B$. The outer groups are
+centered at $hA$ and $(t,v)+hB$, and $t,u$ depend only on $A,B$ at fixed
+$v,z$. Set $d\nu(A')=\rho(A')\,dA'$ and put
+\[
+ T_{a,b}(A,B)=\int E_a(A')E_b(B')S(A,B,A',B')\,d\nu(A')d\nu(B').
+\]
+Separation holds uniformly for the independent offsets in these compact
+supports. Fourier inversion in the first two variables thus converges
+absolutely and uniformly, including on the diagonal. It gives
+\[
+ \int S(A',B',A',B')\,d\nu(A')d\nu(B')
+ =\sum_{a,b}\widehat T_{a,b}(a,b).
+\]
+In $T_{a,b}$ the middle labels are already smeared as in \eqref{eq:block}.
+For fixed $a,b$, Lemma~\ref{lem:slab} permits Fourier integration of the
+outer representatives in ordinary $L^4$ before applying these insertions.
+The bilinear pairing gives $i+p=a$ and $j+q=b$, proving
+\eqref{eq:contraction} after summation.
+
+For the holomorphic extension, first fix $Y_0$ and hence $h$ in each block.
+Take the decay orders in \eqref{eq:cost} and \eqref{eq:kbound} greater
+than two and four, respectively. On $|\Im z|<Y_0-1$, summing absolute
+values and integrating over $v$ costs at most
+\[
+ C h^{-4} J^{o(1)}e^{-c(\log R-Y)^2}
+\]
+per block. This gives local normal convergence. Both slab actions are limits on the specified boundary vectors. At real angles the limits agree with the representatives by ordinary $L^4$ approximation.  
+
+On the contours $Y=Y_0-2=\mu^{-1}\log(J/(2K_0))-2$ we have
+\[
+ h^{-1}\le C e^{\mu Y}\left(1+e^{Y-\log R}\right).
+\]
+After division by $e^{4\mu Y}J^{o(1)}$ the absolute sum is uniformly bounded on these contours. Indeed any fixed power of $1+e^{Y-\log R}$ is absorbed by the Gaussian and the sum of a translated Gaussian over $(\log 2)\Z$ is uniformly bounded. Normal convergence is only needed on compact subsets. For the real integral the minimum separation stays bounded below for every $r>0$. Indeed the middle tests have disjoint third-coordinate supports, and in the unrotated frame the outer groups lie strictly to the left and right. The uniform density bound in Section~\ref{sec:regularity} therefore gives absolute convergence of \eqref{eq:qg} and allows concentration of the Gaussian later.
+
+For each chart sum over all dyadic $R$ before changing charts. A single real summand carries a cutoff in $r\sin(\theta-\alpha)/R$ and can depend on the chart. The partition of unity gives the same $Q_g$ on real overlaps after summation. The chart rectangles overlap in connected sets containing real intervals, so uniqueness on overlaps and for different heights gives an entire function. Its bound is
+\begin{equation}\label{eq:two}
+ |Q_g(\theta)|\le C\exp\{(4\mu+o(1))Y\} .
+\end{equation}
+
+\subsection{Eliminating the angular modes}
+Cubic symmetry gives real period $\pi/2$. Move the contour for frequency $n\in 4\Z\setminus\{0\}$ to imaginary part $-\operatorname{sgn}(n)Y$ along the sequence above. The factor $e^{-|n|Y}$ and $2\mu=12/5<4$ give constancy in odd order. In even order $4\mu=24/5<8$ leaves only $0,4,-4$. In particular the angular estimate alone allows a fourth harmonic.
+
+First concentrate the log Gaussian at any real center, using the uniform real-axis bound for the tails. Then shrink the third-coordinate tests and the outer tests to points. These operations preserve the vanishing real Fourier coefficients. In odd order relative outer positions fill open sectors. In even order the central planar displacement initially lies on a ray. Since a Fourier coefficient only acquires a phase under common rotation of the configuration, we can rotate this ray through an open interval. After translations we have in both cases a nonempty open set. Each coefficient is real analytic on $\mathcal C_k$ by the uniform derivative estimates of Section~\ref{sec:regularity} on compact rotation orbits. Connectedness extends the vanishing coefficients to all separated configurations.
+
+\begin{lemma}[Two reflection planes]\label{lem:two-mirrors}
+At a fixed even order $k=2s$, assume all separated moment densities $F$ of labelled configurations have the form
+\begin{equation}\label{eq:band}
+ F(R_\theta P)=\sum_{n=0,\pm4}c_n(P)e^{in\theta}.
+\end{equation}
+Under the symmetries and positivity of Theorem~\ref{thm:sep}, $c_{\pm4}$ vanish identically.
+\end{lemma}
+\begin{proof}
+Let $P,Q$ be arbitrary internally distinct lists of $s$ labelled points in $t>0$. Write $\Theta(t,y,w)=(-t,y,w)$. On a small symmetric interval $I$ about zero, both rotated lists stay on the positive side. For $A,B\in\{P,Q\}$ and $x,y\in I$ the two kernels
+\[
+ K_\alpha(A,x;B,y)=F(R_\alpha\Theta R_x A, R_\alpha R_y B),\qquad \alpha=0,\pi/4,
+\]
+are positive semidefinite. Here $F$ uses the labels of the lists in that entry. Use reflection $R_\alpha\Theta R_{-\alpha}$ and approximate each point by a unit-mass radial test. Each finite Gram matrix converges entrywise since the two lists are separated by the plane and each list is internally separated. This uses only reflected test products.
+
+Take Gram realizations $v_0,v_1$ for the two kernels and define
+\[
+ V_A(x)=2^{-1/2}\big(v_0(A,x),v_1(A,x)\big),\qquad S=\diag(I,-I).
+\]
+Set $b=(x+y)/2$, $d=(y-x)/2$. The configuration in $K_\alpha$ equals $R_{\alpha+d}(\Theta R_b A,R_b B)$. Thus
+\[
+ \ip{V_A(x)}{V_B(y)}=c_0(\Theta R_b A,R_b B),
+\]
+since rotating by $\pi/4$ reverses the sign of both fourth harmonics. This is a smooth function of $x+y$. The Taylor argument of Lemma~\ref{lem:wide} gives a holomorphic vector on $\Re z\in I$ with $\|V_A(iY)\|=\|V_A(0)\|$. Smoothness of the vectors follows already from smoothness of the diagonal-list Gram kernel by taking inner products of difference quotients of each order, which makes them Cauchy.
+
+The half-difference of the kernels at $x=-u,y=u$ reads
+\[
+ \ip{V_P(-u)}{S V_Q(u)}=c_4(\Theta P,Q)e^{4iu}+c_{-4}(\Theta P,Q)e^{-4iu} .
+\]
+The inner product is conjugate linear in the first entry. Continue the left side as $\ip{V_P(-\bar z)}{S V_Q(z)}$. On the imaginary axis both arguments equal $iY$, so the left side stays bounded. Letting $Y$ go to both ends of the real line forces both coefficients to vanish. A translation and a permutation of labelled points put any configuration with a strict middle gap into the required form. Such configurations are dense. Continuity completes the proof.
+\end{proof}
+
+Applying Lemma~\ref{lem:two-mirrors} at the current even order closes the induction (see Figure~\ref{fig:angular} for the slab geometry and two-plane cancellation). Coordinate permutations give the other planar rotations, and the coordinate reflections then give spatial $\OO(3)$. The proof uses both planes for the same joint law.
+
+\input{figures/fig_angular}

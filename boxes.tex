@@ -1,0 +1,87 @@
+\section{A criterion using one block magnetization}\label{sec:boxes}
+
+Some models allow good bounds for sums on cubes without a uniform estimate for arbitrary $\ell^2$ weights. We give a version of the reflection argument adapted to these sums. Write $B_L=(L^3\chi_L)^{1/2}$. In this section $D$ denotes any translate of $\{0,\ldots,L-1\}^3$ with $L$ a power of two. Put $D^+=D+Q_L$ and $\mathcal G_D=\sigma(S_x:x\notin D^+)$. Take a fixed scalar mark $Z_x=v\cdot S_x$ with $|v|=1$ and put
+\[
+ U_D=\sum_{x\in D} Z_x,\qquad T_D=|U_D|/B_L.
+\]
+The conditioning below leaves a buffer of width $L$ around $D$.
+
+\begin{lemma}[One conditional quantile]\label{lem:quantile}
+Assume $g\ge0$ and $|S_x|=1$. The following three conditions are equivalent, with uniform constants for all the cubes just described.
+\begin{enumerate}[label=(\roman*)]
+\item For some finite $K$, $\PP(T_D>K\mid\mathcal G_D)\le 2^{-68}$ almost surely.
+\item $\E[T_D\mid\mathcal G_D]\le C$ almost surely.
+\item For some $c>0$, $\E[\exp(cT_D^2)\mid\mathcal G_D]\le C$ almost surely.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Only (i) to (iii) needs proof. For $s\ge0$ let $F_L(s)$ be the supremum over $D$ of the essential supremum of $\E[\exp(sT_D)\mid\mathcal G_D]$. It is finite since $T_D\le L^{3/2}$. For a power of two $2\le b\le L$ tile $D$ by $b^3$ cubes of side $l=L/b$. Split the indices according to their three parities. In each of the eight classes each child lies entirely outside the enlarged cubes of the other children in that class. Moreover $\mathcal G_D\subset\mathcal G_{D'}$ for every child $D'$. Convexity across classes and successive conditioning within a class give
+\begin{equation}\label{eq:quantilerec}
+ F_L(s)\le F_l(8s b^{-3/2})^{b^3/8} .
+\end{equation}
+Indeed $T_D\le (B_l/B_L)\sum_{D'}T_{D'}$ and $B_l/B_L\le b^{-3/2}$. Each time a factor is removed by conditioning on $\mathcal G_{D'}$, all other factors of the class are measurable there.
+
+Take $s_0>0$ so small that $e^{s_0K}\le3/2$ and $F_L(s_0)\le2$ for $L<8$. By (i), conditional Cauchy--Schwarz and \eqref{eq:quantilerec} with $b=8$,
+\[
+ F_L(s_0)\le 3/2+2^{-34}F_L(2s_0)^{1/2}
+ \le 3/2+2^{-34}F_{L/8}(16s_0/8^{3/2})^{32} .
+\]
+Since $16<8^{3/2}$, induction gives $F_L(s_0)\le2$. For $s\ge s_0$ take the least dyadic $b\ge(8s/s_0)^{2/3}$. If $b\le L$, \eqref{eq:quantilerec} gives $\log F_L(s)\le (b^3/8)\log 2\le C s^2$. Otherwise $sT_D\le s b^{3/2}\le C s^2$. The resulting conditional Gaussian tail by exponential Markov, integrated with a smaller exponent, proves (iii) (see Figure~\ref{fig:buffer} for the buffer and parity decoupling geometry).
+\end{proof}
+
+\input{figures/fig_buffer}
+
+\begin{proposition}[Unweighted cubes]\label{prop:cubes}
+Take either a zero-field ferromagnetic sphere limit as specified in Section~\ref{sec:oblique}, in any finite spin dimension, or a free integer Potts state. Use $v=e_1$ in the first case and $v=Y(1)$ in the second. Assume that for some fixed $0\le\gamma\le1$,
+\begin{equation}\label{eq:unweighted}
+ \|U_D\|_p\le C p^\gamma B_L\qquad (p\ge2)
+\end{equation}
+for all dyadic side lengths. Then all moment, field-law and separated lattice conclusions of Proposition~\ref{prop:transfer} hold. In particular any condition of Lemma~\ref{lem:quantile} suffices.
+\end{proposition}
+\begin{proof}
+Enclose $Q_n$ in a dyadic cube of side $2n+1\le L<2(2n+1)$. The single-mark monomial positivity from Theorem~\ref{thm:endpoint} bounds its even moment on the smaller cube by that on the larger cube. The fixed-factor comparison in Section~\ref{sec:transfer} gives $B_L\le C B_n$. Apply Theorem~\ref{thm:endpoint}. Lemma~\ref{lem:quantile} gives \eqref{eq:unweighted} with $\gamma=1/2$ by integration of the Gaussian tail.
+\end{proof}
+
+\subsection{Two auxiliary spins and a uniform external field}
+We give two tests for the weighted bound. They apply to both classes in Proposition~\ref{prop:cubes}. In the Potts case the two auxiliary spins below are continuous unit vectors in the simplex span when $q>2$.
+
+\begin{proposition}[A two-point formulation]\label{prop:probes}
+Write $d=N$ for sphere spins and $d=q-1$ for Potts spins. Fix $A\ge1$. For each nonzero $w\ge0$ supported in $Q_{\lceil An\rceil}$ put $M=\sum_x w_x S_x$ and $B=\sqrt{\chi_n}\|w\|_2$. Augment the law by two independent reference spins $U,V$ uniform on $\mathbb S^{d-1}$ and reweight the product of the three laws by
+\[
+ \exp\big(a(U+V)\cdot M/B\big) .
+\]
+Then \eqref{eq:blockbound} for this $A$ is equivalent to the existence of $a,\eta>0$ such that $\E_{\rm aug}(U\cdot V)\le 1-\eta$ uniformly in $n,w$. The augmented expectation includes the change in the marginal law of the original spins.
+\end{proposition}
+\begin{proof}
+Let $T=|M|/B$ and $Z_d(t)=\int e^{ts^1}\dd\omega_d(s)$. Given the original spins, the two auxiliary means are both $u_d(aT)M/|M|$, taken as zero when $M=0$. Hence
+\begin{equation}\label{eq:probes}
+ 1-\E_{\rm aug}(U\cdot V)=
+ \frac{\E[Z_d(aT)^2(1-u_d(aT)^2)]}{\E Z_d(aT)^2} .
+\end{equation}
+If the left side is at least $\eta$, take $R$ so large that $1-u_d(R)^2\le\eta/2$. Splitting the numerator at $aT=R$ gives $\E Z_d(aT)^2\le 2 Z_d(R)^2/\eta$. A cap of positive measure gives $Z_d(t)\ge c_d e^{t/2}$ for $t\ge0$. Thus $T$ has a uniform exponential moment. Splitting signed coefficients into their positive and negative parts proves \eqref{eq:blockbound}. Conversely that bound gives $\|T\|_p\le d C_A p$, so the denominator is uniformly bounded for sufficiently small fixed $a>0$ by the exponential series. The second moment puts probability at least $1/2$ on some fixed interval $[0,R']$, where the integrand of the numerator has a strictly positive minimum.
+\end{proof}
+
+\begin{proposition}[A pressure criterion]\label{prop:pressure}
+For the mark $Z_x=v\cdot S_x$ in Proposition~\ref{prop:cubes}, let $P(t)$ be the limiting log partition function per site in uniform field $t v$ minus its zero-field value. If, for some $b>0$,
+\begin{equation}\label{eq:pressure}
+ \sup_{n\ge1} n^3 P(b/B_n)<\infty,
+\end{equation}
+then \eqref{eq:blockbound} holds with $\sqrt p$ in place of $p$. It suffices to check dyadic $n$.
+\end{proposition}
+\begin{proof}
+For any finite real profile $t_x$ we first show
+\begin{equation}\label{eq:chesspressure}
+ \log\E\exp\Big(\sum_x t_x Z_x\Big)\le\sum_x P(t_x).
+\end{equation}
+On an even periodic cube $\Lambda$, denote the log moment on the left by $F_\Lambda(t)$. Maximize $F_\Lambda(t)-|\Lambda|^{-1}\sum_x F_\Lambda(t_x\one)$ over profiles taking values in a fixed finite set. Choose a maximizer with the fewest unequal adjacent values. If an unequal edge exists, reflect both halves separately across the bond cut meeting it. Bond reflection positivity and Cauchy--Schwarz bound $F_\Lambda(t)$ by the average of the two reflected values. The subtracted term is unchanged on average. Both copies are therefore maximizers, yet one has fewer unequal edges, a contradiction. Constant profiles give zero. This proves the periodic estimate.
+
+In the given infinite-volume law enclose the support in a cube. By axial bond reflection positivity the square of the exponential expectation is bounded by the expectation for the doubled profile, reflected across an exterior bond plane. Double along all three axes $l$ times to obtain $8^l$ copies in a larger cube. The Gibbs specification allows replacement of its exterior interactions by periodic bonds at a cost in the log expectation bounded by a constant times the surface area, since only boundary interactions change in the numerator and denominator. Apply the periodic estimate and divide by $8^l$. The surface error tends to zero. The uniform pressure limit exists by tiling large cubes with smaller ones and bounding the cost of the intervening bonds by their number. This proves \eqref{eq:chesspressure} for the selected law.
+
+By the nonnegative mark moments on periodic cubes, $P(-t)\le P(t)$ and $P$ is nondecreasing for $t\ge0$. Put $h_n=b/B_n$. Monotonicity extends the dyadic hypothesis to every $n$. For $|t|\le h_n$, $P(t)\le Cn^{-3}$. For $h_{m+1}\le |t|\le h_m$ with $m<n$,
+\[
+ P(t)\le C m^{-3}\le 8C b^{-2}\chi_{m+1}t^2\le 8C b^{-2}\chi_n t^2.
+\]
+For $|t|>h_1$ use $P(t)\le |t|$. Taking $t_x=t c_x$ on the support in \eqref{eq:blockbound} bounds the log moment by $C_A+C't^2\chi_n\|c\|_2^2$. Exponential Markov for both signs gives the claimed estimate, first for the mark and then for all components by internal symmetries and linear combinations.
+\end{proof}
+
+The scale in \eqref{eq:pressure} also gives a lower bound, with $h_n=b/B_n$ and $d$ as in Proposition~\ref{prop:probes}. Apply \eqref{eq:chesspressure} to $h_n\one_{Q_{2n}}$ and keep the constant and quadratic terms of the exponential, using nonnegative mark moments and the second-moment lower bound of Section~\ref{sec:transfer}. This gives $|Q_{2n}|P(h_n)\ge \log(1+h_n^2|Q_n|\chi_n/(2d))$. The matching upper bound remains a model input. In particular \eqref{eq:pressure} fails if $a_n\to0$ and $P'(0+)>0$.

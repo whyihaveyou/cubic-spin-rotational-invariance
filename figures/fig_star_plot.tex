@@ -1,0 +1,76 @@
+% Curves are computed exactly by check/star_plot_data.py
+\begin{figure}[tbp]
+\centering
+\pgfplotsset{
+  starplot/.style={
+    width=72mm, height=55mm, scale only axis=false,
+    font=\footnotesize,
+    tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    axis line style={slate}, tick style={slate},
+    every axis label/.append style={text=slate},
+    legend style={font=\scriptsize, draw=slate!40, fill=white, inner sep=1.5pt,
+                  row sep=-1pt, cells={anchor=west}},
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill},
+    clip mode=individual,
+  }
+}
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\panel{(a) Star constants against the threshold $6$}
+\begin{tikzpicture}
+\begin{axis}[starplot,
+  xmin=0.99, xmax=1.06, ymin=5.88, ymax=6.21,
+  xtick={0.99,1.01,1.03,1.05},
+  xticklabel style={/pgf/number format/precision=2},
+  ytick={5.9,6.0,6.1,6.2},
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1},
+  xlabel={$\beta$}, ylabel={$D(\beta)$},
+  legend pos=north east]
+  \fill[sagelight] (axis cs:0.99,5.88) rectangle (axis cs:1.042888,6.21);
+  \draw[accent, dashed, thick] (axis cs:0.99,6) -- (axis cs:1.06,6);
+  \addplot[slate, thick, dashed] table[x=beta, y=D6] {figures/data/star_wide.dat};
+  \addplot[ink, very thick] table[x=beta, y=Dstar] {figures/data/star_wide.dat};
+  \legend{$D_6$, $D_*$}
+  \fill[slate] (axis cs:1.029803,6) circle (1.4pt);
+  \fill[ink] (axis cs:1.042888,6) circle (1.6pt);
+  \node[slate, anchor=north east] at (axis cs:1.0292,5.997) {$\beta_5$};
+  \node[ink, anchor=south west] at (axis cs:1.0434,6.003) {$t_*$};
+  \node[sage!80!black, align=center] at (axis cs:1.006,5.925) {\scriptsize $D_*>6$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\panel{(b) Enlargement near the crossings}
+\begin{tikzpicture}
+\begin{axis}[starplot,
+  xmin=1.0416, xmax=1.0432, ymin=-4.5, ymax=5,
+  xtick={1.0416,1.0420,1.0424,1.0428,1.0432},
+  xticklabel style={/pgf/number format/precision=4, rotate=0},
+  ytick={-4,-2,0,2,4},
+  xlabel={$\beta$}, ylabel={$10^3(D-6)$},
+  legend pos=south west]
+  \fill[accentlight] (axis cs:1.042041,-4.5) rectangle (axis cs:1.042888,5);
+  \draw[accent, dashed, thick] (axis cs:1.0416,0) -- (axis cs:1.0432,0);
+  \draw[ink, densely dotted] (axis cs:1.0428,-4.5) -- (axis cs:1.0428,5);
+  \addplot[slate, thick, densely dotted] table[x=beta, y=Dsq] {figures/data/star_zoom.dat};
+  \addplot[sage, thick, dashed] table[x=beta, y=Dplus] {figures/data/star_zoom.dat};
+  \addplot[ink, very thick] table[x=beta, y=Dstar] {figures/data/star_zoom.dat};
+  \legend{$D_{\rm sq}$, $D_+$, $D_*$}
+  \fill[slate] (axis cs:1.041984,0) circle (1.4pt);
+  \fill[sage] (axis cs:1.042041,0) circle (1.4pt);
+  \fill[ink] (axis cs:1.042888,0) circle (1.6pt);
+  \node[slate, anchor=north east] at (axis cs:1.04197,-0.15) {$t_{\rm sq}$};
+  \node[sage!80!black, anchor=south west] at (axis cs:1.04206,0.15) {$t_+$};
+  \node[ink, anchor=south west] at (axis cs:1.04290,0.15) {$t_*$};
+  \node[ink, anchor=north, fill=white, inner sep=1pt] at (axis cs:1.0428,4.7) {\scriptsize Table~\ref{tab:gnstar}};
+  \node[accent, align=center] at (axis cs:1.04246,-3.3) {\scriptsize detour\\[-1pt]\scriptsize gain};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{\textbf{High-temperature thresholds for $N=5$ (Corollary~\ref{cor:gnstarrange} and Table~\ref{tab:gnstar}).}
+(a) Exact values of $D_6$ and $D_*$. On the shaded interval $\beta<t_*$ we have $D_*>6$, which gives the random-walk bound of Proposition~\ref{prop:gnwalk} at all orders. The crossing of $D_6$ is $\beta_5=1.02980$.
+(b) Enlargement of $10^3(D-6)$ near the crossings $t_{\rm sq}=1.041984<t_+=1.042041<t_*=1.042888$. The certified endpoint $1.0428$ of Table~\ref{tab:gnstar} (dotted line) lies above $t_+$ and below $t_*$. The shaded interval is the gain from the three-edge detours.}
+\label{fig:starplot}
+\end{figure}

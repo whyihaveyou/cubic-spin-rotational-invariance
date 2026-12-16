@@ -1,0 +1,55 @@
+\section{Rotations on the collision diagonals}\label{sec:contact}
+
+\begin{theorem}[Full moments and laws]\label{thm:full}
+Under the hypotheses of Theorem~\ref{thm:sep}, all mixed moment distributions, including any diagonal terms, are invariant under spatial $\OO(3)$. If the joint law is determined by its test moments, it is invariant as well.
+\end{theorem}
+
+\begin{proof}
+We prove the moment assertion by induction on the number of slots, simultaneously for all finite families in Theorem~\ref{thm:sep}. A label obtained by merging two slots must satisfy \eqref{eq:mombd} and \eqref{eq:polar} and preserve the joint symmetries and reflection positivity. We require neither a linear bound in the moment order nor moment determinacy for that label. The one-slot assertion follows from stationarity.
+
+\paragraph{A local quadratic observable.}
+Choose a real radial function $\kappa\in C_c^\infty(B(0,1))$ with $\kappa(0)=1$. For any two labels $i,j$, possibly equal, define
+\begin{equation}\label{eq:Y}
+ Y_\epsilon(f)=\langle X_i\otimes X_j, f(u)\kappa((u-v)/\epsilon)\rangle .
+\end{equation}
+There is no volume normalization. Choose a smooth cutoff $0\le\chi\le1$ equal to one on the $\epsilon$-neighbourhood of $\supp f$ and supported in its $2\epsilon$-neighbourhood. Writing $e_\xi(u)=e^{i\xi\cdot u}$, Fourier inversion gives
+\begin{equation}\label{eq:Yfourier}
+ Y_\epsilon(f)=(2\pi)^{-3}\int \widehat\kappa(\xi)
+ X_i(fe_{\xi/\epsilon})X_j(\chi e_{-\xi/\epsilon})\,\dd\xi .
+\end{equation}
+For fixed $\epsilon$ the integral converges in the smooth test topology before evaluation. By \eqref{eq:mombd}, H\"older and integrability of $\widehat\kappa$, it also converges in each finite $L^r(\PP)$, and
+\[
+ \sup_{0<\epsilon<1}\|Y_\epsilon(f)\|_r\le C_{K,r}\|f\|_\infty,\qquad \supp f\subset K.
+\]
+On the canonical space of the fields choose a single sequence $\epsilon\downarrow0$ giving weak $L^2(\PP)$ convergence on countably many real tests, dense in the supremum norm among smooth tests on each box of an exhaustion. The bound extends weak convergence to all tests, giving a linear map $Y$ with \eqref{eq:mombd} by duality against bounded variables. It has a random distribution version. Indeed after localization by a smooth cutoff on a torus, each Fourier mode has uniformly bounded second moment. The weights $(1+|n|^2)^{-2}$ are summable in dimension three, giving an $H^{-2}$ version almost surely. Smooth Fourier expansions identify its evaluations in $L^2(\PP)$. On overlaps where the cutoffs equal one, a countable set dense in the smooth test topology identifies the versions almost surely.
+
+For any fixed composition $g$ of translations and signed coordinate permutations, the measure-preserving action on the canonical space induces a unitary $U_g$ with $U_g X_i(f)=X_i(g f)$. Radiality yields $U_gY_\epsilon(f)=Y_\epsilon(g f)$ and weak convergence gives the same relation for $Y$. This gives joint invariance and includes every allowed reflection $\Theta$.
+
+Let $\mathcal F_+$ be the completed $\sigma$-field of the original family in the corresponding open half-space. For $f$ supported there, both factors in \eqref{eq:Yfourier} are local to that half-space for sufficiently small $\epsilon$. Thus $Y(f)\in L^2(\mathcal F_+)$ by weak closedness. Every bounded positive-side cylinder $A$ of the enlarged family belongs to this same space, and its reflected conjugate is $U_\Theta\overline A$. Hence $\E[(U_\Theta\overline A)A]\ge0$ by Section~\ref{sec:rp}.
+
+Fix $J$ from \eqref{eq:polar} and disjoint tests $f_d$ in $K$ with $\|f_d\|_\infty\le1$. Choose the $\epsilon_d$ individually small enough that the cutoffs $\chi_d$ are pairwise disjoint in a fixed enlarged box $K'$. Applying \eqref{eq:Yfourier} separately and grouping the factors by column gives
+\[
+ \left\|\prod_{d=1}^J Y_{\epsilon_d}(f_d)\right\|_r^{1/J}
+ \le (2\pi)^{-3}\|\widehat\kappa\|_1 A_{i,2r,J}(K')A_{j,2r,J}(K').
+\]
+This uses Minkowski and H\"older, with no separation needed between the two columns, even when $i=j$. Pair the product with a bounded variable of $L^{r/(r-1)}$ norm at most one and take the limits one factor at a time along the chosen sequence. At each step the other $J-1$ factors, including any already replaced by $Y$, have bounded $L^{2(J-1)}$ norms for fixed $J$. Their product times the dual variable lies in $L^2$. Taking the supremum first over these dual variables and then over the tests gives \eqref{eq:polar} for $Y$ along the original sequence of $J$. Only the choice of the $\epsilon_d$ depends on the minimum separation. This argument can be repeated after any finite number of mergers.
+
+\paragraph{Recovering the entire diagonal contribution.}
+Fix $O\in\OO(3)$ and let $T$ be the difference between a $k$-slot moment and its transform by $O$. By Theorem~\ref{thm:sep} its support consists of configurations with at most $k-1$ distinct locations. Suppose inductively the support has at most $l$ locations, and fix a configuration with exactly $l<k$. Choose disjoint small open boxes about these locations, one box for each group of coincident points. In this product neighbourhood no group can split on the support. Choose two slots $u,v$ of one nonsingleton group. Fix the other tests inside their boxes and denote their product of evaluations by $W$, and the rotated product by $W_O$.
+
+Write $B(f,g)=T(f,g,\ldots)$ for the two remaining slots in the common box. Pairing $T$ with $f(u)g(v)\varphi(u-v)$ and the fixed tests defines a distribution in $s=u-v$ supported at zero. If its order is $m$, it depends only on derivatives of $\varphi$ through order $m$ at zero. Indeed, when these vanish, multiplying $\varphi$ by a fixed cutoff equal to one near zero rescaled to radius $d$ leaves the pairing unchanged and gives a $C^m$ norm of $o(1)$ as $d\downarrow0$ by Taylor's formula. Thus its Fourier transform is a polynomial. On real frequencies it is bounded by \eqref{eq:mombd} and H\"older, as opposite phases preserve both supremum norms, also after rotation. Hence the polynomial is constant, giving
+\[
+ B(fe_\xi,ge_{-\xi})=B(f,g)\qquad(\xi\in\R^3).
+\]
+Choose a smooth cutoff $\chi$ in the common box equal to one near $\supp f\cup\supp g$. Substituting $\chi e_\xi$ for the second test gives $B(f,\chi e_\xi)=B(fe_\xi,\chi)$. Integrating against $(2\pi)^{-3}\widehat g(\xi)\dd\xi$ gives the exact identity $B(f,g)=B(fg,\chi)$. Applying the constant-polynomial identity to $fg,\chi$ allows insertion of $\kappa((u-v)/\epsilon)$ without changing this value, since $\kappa(0)=1$. For small $\epsilon$ the cutoff is then redundant. Radiality gives the same kernel in the rotated pairing, so
+\[
+ B(f,g)=\E[Y_\epsilon(fg)W]-\E[Y_\epsilon(O(fg))W_O].
+\]
+Since $W,W_O\in L^2$, along the selected sequence the right side tends to
+\[
+ \E[Y(fg)W]-\E[Y(O(fg))W_O]=0
+\]
+by the full $(k-1)$-slot assertion on the extended family, even if other slots still coincide (see Figure~\ref{fig:collision}). Products of tests determine distributions on product boxes. Descending from $l=k-1$ to $l=1$ proves $T=0$ everywhere. Moment determinacy for the original family gives the law assertion.
+\end{proof}
+
+\input{figures/fig_collision}

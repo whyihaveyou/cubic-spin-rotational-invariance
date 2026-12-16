@@ -1,0 +1,46 @@
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\panel{(a) The buffer $D^+\setminus D$}
+\begin{tikzpicture}[x=1mm, y=1mm]
+  % D^+ with outer vertex boundary T
+  \fill[slatelight] (-18,-18) rectangle (18,18);
+  \draw[accent, very thick, dashed] (-18,-18) rectangle (18,18);
+  \node[accent, above] at (0,18.3) {$T=\partial_{\rm out}D^+$};
+  % The cube D of side L
+  \fill[inklight, draw=ink, very thick] (-6,-6) rectangle (6,6);
+  \node[ink] at (-1.5,-2.5) {$D$};
+  % Buffer width
+  \draw[<->, slate] (6.3,-12) -- (17.7,-12) node[midway, below, text=slate] {$L$};
+  \draw[<->, slate] (-5.7,-12) -- (5.7,-12) node[midway, below, text=slate] {$L$};
+  % An open path from D to T
+  \fill[sage] (1.5,2) circle (0.8);
+  \draw[sage, thick] (1.5,2) .. controls (5,9) and (11,6) .. (18,11);
+  \fill[accent] (18,11) circle (0.8);
+  \node[sage, anchor=south] at (9.5,9.5) {open path};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\panel{(b) One parity class (planar sketch)}
+\begin{tikzpicture}[x=1mm, y=1mm]
+  \def\s{8}
+  \draw[slate!40, very thin] (0,0) grid[step=\s] (4*\s,4*\s);
+  \foreach \i/\j in {0/0, 2/0, 0/2, 2/2}
+    \fill[ink!25, draw=ink, thick] (\i*\s,\j*\s) rectangle ({(\i+1)*\s},{(\j+1)*\s});
+  \draw[ink, very thick] (0,0) rectangle (4*\s,4*\s);
+  \node[ink, anchor=south west] at (4*\s,4*\s) {$D$};
+  % Enlarged buffer of the child D' = cell (0,0): from -l to 2l
+  \draw[accent, thick, dashed] (-\s,-\s) rectangle (2*\s,2*\s);
+  \node[ink] at (0.5*\s,0.5*\s) {$D'$};
+  \node[accent, anchor=east] at (-\s,0.5*\s) {$(D')^+$};
+  % Side length of a child
+  \draw[<->, slate] (2*\s+0.3,-3) -- (3*\s-0.3,-3) node[midway, below, text=slate] {$l$};
+\end{tikzpicture}
+\end{minipage}
+\caption{\textbf{Buffer and parity decoupling (Lemma~\ref{lem:quantile} and Proposition~\ref{prop:arm}).}
+(a) Conditioning on $\mathcal G_D$, the spins outside $D^+=D+Q_L$, leaves a buffer of width $L$ around the cube $D$. For free Potts spins the clusters that reach the outer boundary $T$ of $D^+$ are dominated by the wired law, so their contribution to $\E[|U_D|\mid\mathcal G_D]$ is at most $L^3\alpha(L)$. The unexplored remainder keeps the free law and contributes at most $B_L/\sqrt{q-1}$.
+(b) The cube $D$ is tiled by $b^3$ children of side $l=L/b$, which are grouped by the parities of their indices (shown in two dimensions). The enlarged buffer $(D')^+$ of a child $D'$ contains no other child of the same class, and successive conditioning within the class gives the recursion \eqref{eq:quantilerec}.}
+\label{fig:buffer}
+\end{figure}

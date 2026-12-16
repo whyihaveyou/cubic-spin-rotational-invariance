@@ -1,0 +1,28 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Coverage of the main results.} Each conclusion holds for every subsequential scaling limit of $\Phi_n$, at all orders and including collision diagonals. ``Lattice'' means that the pointwise estimates \eqref{eq:defect} and \eqref{eq:rawdiff} also hold on compact separated sets.}
+\label{tab:coverage}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{50mm}>{\raggedright\arraybackslash}p{27mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{25mm}@{}}
+\toprule
+\textbf{State} & \textbf{Regime} & \textbf{Result} & \textbf{Reference} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Sphere spins with $1\le N\le4$}}\\
+Free Ising and XY, also with $\beta_n\uparrow\beta$ & all finite $\beta$ & \textcolor{sage}{\textbf{unconditional}}; lattice & Thm.~\ref{thm:models}(i) \\
+Aligned exterior, $2\le N\le4$, field $h\ge0$ or $h_n\downarrow0$ & all finite $\beta$ & \textcolor{sage}{\textbf{unconditional}}, odd moments included; lattice & Thm.~\ref{thm:models}(ii) \\
+Periodic cube limits and row-$\ell^1$ ferromagnetic limits & all finite $\beta$ & \textcolor{sage}{\textbf{unconditional}}; lattice & Thm.~\ref{thm:models}(iii), Prop.~\ref{prop:oblique} \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textit{Sphere spins with arbitrary finite $N$, zero-field ferromagnetic limits}}\\
+High temperature & $D_*>6$ or $6c_N<1$ & \textcolor{sage}{\textbf{unconditional}}; white noise; lattice & Thms.~\ref{thm:models}(iv), \ref{thm:generalN}(ii) \\
+Summable correlations & $\chi<\infty$ & \textcolor{sage}{\textbf{unconditional}}; white-noise mixture & Thm.~\ref{thm:generalN}(i) \\
+Macroscopic order, e.g.\ even periodic limits at $\beta>NG(0,0)$ & $\liminf a_n>0$ & \textcolor{sage}{\textbf{unconditional}}; random constant & Thms.~\ref{thm:models}(iv), \ref{thm:generalN}(iii) \\
+General nonsummable case, $N\ge5$ & $\chi=\infty$, $a_n\to0$ & \textcolor{accent}{\textbf{conditional}} on $\chi_n\ge\delta n^2$ or the one-box bound \eqref{eq:endpointbox} & Prop.~\ref{prop:infrared-input}, Thm.~\ref{thm:endpoint} \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textit{Free Potts states}}\\
+$q=2$ (Ising) & all finite $\beta$ & \textcolor{sage}{\textbf{unconditional}}; lattice & Thm.~\ref{thm:models}(i) \\
+$q\ge3$, off criticality or $q$ large & $\chi<\infty$ or $\theta_{\rm f}>0$ & \textcolor{sage}{\textbf{unconditional}}; white noise or random constant & Thm.~\ref{thm:potts}(i),(ii) \\
+$q\ge3$, general critical case & $\theta_{\rm f}=0$, $\chi=\infty$ & \textcolor{accent}{\textbf{conditional}} on the largest cluster \eqref{eq:maxlimsup}, two boxes \eqref{eq:twobox}, the wired arm \eqref{eq:arm} or $\chi_n\ge\delta n^2$ & Thms.~\ref{thm:endpoint}, \ref{thm:twobox}, Props.~\ref{prop:arm}, \ref{prop:infrared-input} \\
+\bottomrule
+\end{tabularx}
+\end{table}

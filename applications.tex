@@ -1,0 +1,393 @@
+\section{Sphere spins and the choice of state}\label{sec:limits}
+\subsection{A finite-graph comparison}
+We present the component comparison of Kunz, Pfister and Vuillermot
+\cite[Props.~2 and~4, Secs.~3.2--3.3]{KPV} in the form needed below, including
+the two circle factors for four-component spins in a longitudinal field. For the link between negative correlations of orthogonal components and Gaussian upper bounds see also Bricmont \cite{Bricmont}. All graphs in this subsection are finite with ferromagnetic couplings $J_{xy}\ge0$ on unordered edges. The zero-field dot correlation is nonnegative by expansion of the bond weights into coordinate monomials. Each one-site integral vanishes for an odd exponent and is nonnegative otherwise.
+
+\begin{lemma}\label{lem:pairing}
+For $1\le N\le4$ at zero field, any list of sites, possibly repeated, and unit directions $b_i$ satisfy
+\begin{equation}\label{eq:pairing}
+ \left|\E\prod_{i=1}^{2k}(b_i\cdot S_{x_i})\right|
+ \le \sum_{\pi}\prod_{ij\in\pi}\frac{\E(S_{x_i}\cdot S_{x_j})}{N},
+\end{equation}
+where $\pi$ ranges over perfect matchings. For $2\le N\le4$ allow the additional weight
+$\exp(\sum_x H_x e\cdot S_x)$ with $H_x\ge0$ and a common unit vector $e$.
+Write $g_{ij}=\E(S_{x_i}\cdot S_{x_j})$ and $m_i=\E(e\cdot S_{x_i})$.
+The even-order assertion then holds with weights $g_{ij}$.
+At odd order the absolute moment is bounded by
+\[
+ \sum_{i\in A}m_i\sum_{\pi\text{ pairing }A\setminus\{i\}}
+      \prod_{\{j,k\}\in\pi}g_{jk},
+\]
+where $A$ is the set of insertion labels. The empty product is one.
+The sites of different labels may coincide.
+\end{lemma}
+\begin{proof}
+For Ising expand the exponential on each edge with integer multiplicity, weight $J_e^{n_e}/n_e!$. Write $Z_A$ for the sum with odd-degree set the odd-multiplicity sites in the list $A$. The spin moment is $Z_A/Z_\varnothing$. In the product $Z_A Z_\varnothing$ each component of the combined multigraph contains an even number of labels. The first connects to some other $j$. At fixed combined multiplicities, distinguish edge copies, so the remaining weight counts two-colour allocations. Swapping colours along a fixed connecting path gives the two odd-degree sets for $\{1,j\}$ and $A\setminus\{1,j\}$. For coincident labels the path may be empty. The union bound and iteration prove \eqref{eq:pairing}.
+
+Choose orthogonal unit vectors $u,w$, taking $u=e$ in a field. Put
+$L_x=u\cdot S_x$ and $U_x=w\cdot S_x$. Take two orthogonal blocks with
+first axes $u,w$ and dimensions $(1,1),(1,2),(2,2)$ for $N=2,3,4$,
+respectively. In dimensions $(d,d')$ write
+\[
+ S_x=(\sqrt{r_x}\,\xi_x,\sqrt{1-r_x}\,\eta_x).
+\]
+Under the single-site reference law, $r_x$ has distribution
+$\mathrm{Beta}(d/2,d'/2)$ and is independent of the two independent
+uniform directions, by Gaussian polar decomposition. Given $r$, the two
+direction fields are independent. In a block with amplitudes $s_x$ the
+exponent is
+\[
+ B(s)=\sum_{x<y}J_{xy}s_xs_y D_{xy}+\sum_x H_x s_x C_x,
+\]
+where $D_{xy}$ is the dot product of the two block directions and $C_x$
+is the first coordinate of the direction at $x$. Use $s_x=\sqrt{r_x}$ in the first block and
+$s_x=\sqrt{1-r_x}$ with zero field in the second.
+
+In each block the bonds $D_{xy}$ and all products of the chosen
+coordinates $C_x$ have nonnegative expectations and pairwise nonnegative
+covariances. For signs these are characters. Expansion gives the first
+claim. In the two-replica covariance formula write the replicas as
+$\sigma,\sigma\tau$. The two differences give
+$\sigma_{A\triangle B}(1-\tau_A)(1-\tau_B)$, with multiplicities reduced
+modulo two. At fixed $\tau$ the effective bonds and fields are nonnegative,
+so expansion gives the second claim.
+
+For a circle on the vertex set $V$ let $c_k(\theta)=\cos(k\cdot\theta)$,
+$k\in\Z^V$.
+Both the bond $\cos(\theta_x-\theta_y)$ and the field observable
+$\cos\theta_x$ are of this form. Products of the $c_k$ are nonnegative
+linear combinations of such functions by the product formula. Expansion
+and Haar integration give nonnegative expectations. For covariances write
+$B=\sum_q K_q c_q$, $K_q\ge0$, and push independent Haar variables
+$a,b$ forward by $(a,b)\mapsto(a+b,a-b)$. This surjective torus
+homomorphism preserves normalized Haar measure. The replica difference
+of $c_k$ is $-2\sin(k\cdot a)\sin(k\cdot b)$ and the sum of the two
+exponents is $2\sum_q K_q c_q(a)c_q(b)$. Consequently, with $Z$ the
+block partition function and $da$ normalized Haar measure,
+\[
+ Z^2\Cov(c_k,c_l)=2\sum_{\nu}\left(\prod_q
+ \frac{(2K_q)^{\nu_q}}{\nu_q!}\right)
+ \left(\int\sin(k\cdot a)\sin(l\cdot a)
+             \prod_q c_q(a)^{\nu_q}\dd a\right)^2\ge0 .
+\]
+The sum runs over multiplicities of the finitely many interaction terms.
+All expansions converge absolutely. This is the replica argument of
+\cite{Ginibre} with the site terms included.
+
+For $i\ne j$ the block partition function satisfies
+\[
+ \partial_{s_i}\partial_{s_j}\log Z
+ =J_{ij}\E_s D_{ij}+\Cov_s(B_i,B_j)\ge0,
+ \qquad B_i=\sum_y J_{iy}s_yD_{iy}+H_i C_i .
+\]
+The density of $r$ relative to product beta measure is proportional to
+the product of the two block partition functions. Its logarithm has
+nonnegative mixed derivatives on the open cube, since the two chain-rule
+factors in each block have the same sign. Integration and continuity give
+the lattice condition on the closed cube. Hence the amplitude law is
+positively associated. Indeed, conditional on the last coordinate the
+lattice condition persists. The ratio of the conditional densities at a
+larger and a smaller value is increasing in the other coordinates.
+Association in one fewer dimension therefore makes conditional means of
+increasing functions increasing in the last coordinate. The one-variable
+covariance inequality completes the induction.
+
+For insertion labels write $L_A=\prod_{i\in A}L_{x_i}$ and likewise for
+$U_B$. The conditional mean of $L_A$ is nonnegative and increasing in $r$.
+Its explicit amplitude factors increase, and differentiating its direction
+expectation with respect to $s_i$ gives a nonnegative covariance with $B_i$.
+The conditional mean of $U_B$ is nonnegative and decreasing in $r$.
+Conditional independence and amplitude association give
+\begin{equation}\label{eq:orth}
+ 0\le\E[L_A U_B]\le\E[L_A]\E[U_B].
+\end{equation}
+Also $\Cov(L_A,L_B)\ge0$ by the conditional covariance formula. The
+conditional covariance is nonnegative by the first-block comparison, and
+the conditional means are both increasing. These arguments allow repeated
+sites and overlaps between the two lists.
+
+We first reduce all insertion directions to $u$. Expand the bond and
+field exponentials in the unnormalized integral. At a site, odd tensors
+vanish. The tensor of degree $2r$ is the sum of the Kronecker contractions
+over pairings, divided by $N(N+2)\cdots(N+2r-2)$, by Gaussian polar
+decomposition. Join the two index slots of each bond copy and pair the
+slots at every site. The resulting closed chains contribute $N$ each.
+Each open chain contributes the scalar product of its endpoint directions,
+which come from insertions or field factors. The remaining coefficients
+are nonnegative. All endpoint products have absolute value at most one,
+and equal one when all insertions point along $u$. This last expansion
+also bounds the series absolutely. Division by the same partition function
+gives
+\[
+ \left|\E\prod_{i\in A}(b_i\cdot S_{x_i})\right|
+ \le M(A),\qquad M(A)=\E L_A,\qquad M(\varnothing)=1 .
+\]
+
+In the full spin integral, rotate all spins simultaneously in the
+$(u,w)$ plane with $U'_x=L_x$, $L'_x=-U_x$. For a fixed label $i\in A$
+put $A_i=A\setminus\{i\}$ and $A_{ij}=A\setminus\{i,j\}$. The integral
+with insertion $U_{x_i}L_{A_i}$ is unchanged by this change of variables.
+The bond exponent is invariant and the field exponent has derivative
+$-\sum_y H_yU_y$. Differentiation gives the exact identity
+\[
+ M(A)=\sum_{j\in A_i}\E[U_{x_i}U_{x_j}L_{A_{ij}}]
+       +\sum_y H_y\E[U_{x_i}U_y L_{A_i}].
+\]
+The first sum differentiates each remaining label once, including labels
+at $x_i$. Write $T_{ij}=\E[U_{x_i}U_{x_j}]\ge0$. The single-label case
+gives $m_i=\E L_{x_i}=\sum_y H_y\E[U_{x_i}U_y]$. Thus \eqref{eq:orth}
+applied to both sums yields
+\[
+ M(A)\le \sum_{j\in A_i}T_{ij}M(A_{ij})+m_iM(A_i).
+\]
+At zero field $m_i=0$ and $T_{ij}=g_{ij}/N$ by internal symmetry.
+Iteration gives \eqref{eq:pairing}, and odd moments vanish.
+
+In the aligned case the full law, after integration over the amplitudes,
+is invariant under the stabilizer $\OO(N-1)$ of $e$. Thus each of the
+$N-1$ transverse axes has the same pair expectation $T_{ij}$, including
+the second axis of the first block when $N=4$. By longitudinal covariance
+positivity,
+\[
+ g_{ij}=\E[L_{x_i}L_{x_j}]+(N-1)T_{ij}\ge m_i m_j+T_{ij}.
+\]
+For an even label set $B$ let $P(B)$ be the perfect matching sum with
+weights $g_{ij}$ and $P(\varnothing)=1$. For odd $B$ put
+$R(B)=\sum_{k\in B}m_k P(B\setminus\{k\})$. We prove the two bounds
+$M\le P$ and $M\le R$ together, starting with the empty set and a
+singleton. For even $A$ the recurrence and the odd bound on $A_i$ give
+\[
+ M(A)\le\sum_{j\in A_i}(T_{ij}+m_i m_j)P(A_{ij})\le P(A).
+\]
+For odd $A$ the recurrence gives
+\[
+ M(A)\le m_i P(A_i)+\sum_{k\in A_i}m_k
+ \sum_{j\in A_i\setminus\{k\}}T_{ij}P(A_{ij}\setminus\{k\})
+ \le R(A).
+\]
+Indeed, for each fixed unmatched $k\ne i$, replacing $T_{ij}$ by $g_{ij}$
+and summing over the partner of $i$ gives $P(A\setminus\{k\})$.
+\end{proof}
+
+\subsection{Common states for all planes}
+We verify the state requirements, including the possibility of odd correlations. For free Ising and XY the character comparisons in the proof of Lemma~\ref{lem:pairing} give monotone limits of all finite character expectations as the volume grows. Add new sites with bonds initially zero, then turn on the bonds. Imaginary parts vanish by reflection of all XY angles. The characters determine every local marginal, so all exhaustions give the same law. This conclusion also holds for free finite volumes at $0\le\beta_n\le\beta$ with $\beta_n\to\beta$. Each character mean is bounded above by its infinite-volume value at $\beta$. Its limit inferior is at least its value at $\beta$ in any fixed smaller volume, by monotonicity and finite-volume continuity. Take the supremum over the smaller volumes. At a temperature of uniqueness every free exhaustion has the same limit by the local Gibbs equations. Any finite-temperature limit of such infinite-volume states retains the symmetries and the inequalities below.
+
+Fix $2\le N\le4$, $\beta\ge0$ finite and a finite window $W\subset D$.
+With exterior spins fixed to $e$, the longitudinal field at $x\in D$ is
+$h+\beta\,\#\{y\notin D:y\sim x\}$. For fixed $a_i,b_{ij}\ge0$ tilt the
+window by $\exp V$ with
+\[
+ V=\sum_{i\in W}a_i L_i+\sum_{i<j\text{ in }W}b_{ij} S_i\cdot S_j .
+\]
+This only adds nonnegative site fields and ferromagnetic bonds. Under
+this tilted law each of
+\[
+ \E L_i,\qquad \E L_iL_j,\qquad -\E U_iU_j
+\]
+is nondecreasing in every longitudinal site field. The derivatives are
+covariances with $L_y$, with a minus sign in the last case. Their signs
+follow from longitudinal covariance positivity and \eqref{eq:orth}.
+
+Denote any one of these signed quantities by $A(D,h)$ at the fixed tilt.
+If $W\subset D\subset D'$, add a field of strength $t$ on $D'\setminus D$.
+As $t\to\infty$ these spins concentrate at $e$, since in fixed volume
+the remaining density is continuous and bounded above and below by
+positive constants. Each edge from $D$ to an added site now contributes
+precisely the missing boundary field. All remaining factors outside $D$
+cancel in normalization. Hence $A(D',h)\le A(D,h)$. For fixed $h$ the
+limit along any exhaustion is $\inf_{D\supset W}A(D,h)$. If $h_n\ge0$
+and $h_n\to0$, then for every fixed $D\supset W$ and $t>0$, eventually
+\[
+ \inf_{E\supset W} A(E,0)\le A(D_n,0)\le A(D_n,h_n)\le A(D,t).
+\]
+Let $t\downarrow0$ in the fixed finite volume and then take the infimum
+over $D$. This proves the same limit as at $h=0$ for every fixed tilt.
+
+To recover the full window law let $Z_D(a,b)=\E_{D,h}\exp V$, with
+expectation in the untilted probability measure, using $h_n$ in the
+varying-field case. The tilted law retains the full stabilizer of $e$.
+With $\E_s$ denoting the tilt by $\exp(sV)$, we have
+\[
+ \log Z_D(a,b)=\int_0^1\left(
+ \sum_i a_i\E_s L_i+\sum_{i<j} b_{ij}
+ \big(\E_s L_i L_j+(N-1)\E_s U_i U_j\big)\right)\dd s .
+\]
+The terms have limits separately and the integrand is uniformly bounded
+for fixed $a,b$. Dominated convergence gives a common limit of the
+transform. The random variables paired with $a,b$ are precisely the
+off-diagonal entries of the Gram matrix of $(e,(S_i)_{i\in W})$.
+On the compact range of these entries, the exponentials with nonnegative
+parameters contain the constants, separate points and are closed under
+multiplication. Their real span is dense by Stone--Weierstrass. Thus all
+subsequential window limits have the same Gram law.
+
+Two lists with the same Gram matrix are related by an isometry of their
+spans fixing $e$, which extends to an orthogonal map fixing $e$. Averaging
+any continuous window function over this compact stabilizer therefore
+gives a continuous function of the Gram matrix, by compactness of the
+window space. Every subsequential limit is invariant under this group,
+so the Gram law determines its entire window law. Compactness now gives
+convergence for every window. Translations and signed coordinate
+permutations carry exhaustions to exhaustions, proving the asserted
+spatial symmetries. The local Gibbs equations pass to the limit by
+continuity of the finite-range conditional kernels.
+
+For each lattice mirror separately take a symmetric exhaustion, using
+zero window tilt and a spatially constant bulk field as appropriate.
+In the aligned case the boundary field is mirror symmetric since the
+numbers of missing neighbours agree at reflected sites. For a site plane
+$b\cdot x=k$, $k\in\Z$, with $b$ a signed coordinate or face-diagonal
+vector, each nearest-neighbour step changes $b\cdot x$ by at most one.
+Conditionally on the spins on the plane the two open halves are independent
+reflected copies. Thus for a bounded observable $F$ on the closed half
+we get $\E[(\Theta\overline F)F]=\E|\E(F\mid S_{\rm plane})|^2\ge0$.
+At an axial bond plane every crossing bond joins reflected sites and
+\[
+ e^{\beta s\cdot t}=\sum_{\ell\in\mathbb N_0^N}
+       \frac{\beta^{|\ell|}}{\ell!}s^\ell t^\ell .
+\]
+The product over such bonds gives a sum of squared half-integrals with
+nonnegative coefficients. The common local limit therefore satisfies all
+these forms, first on continuous cylinders and then by $L^2$ approximation.
+The same passage applies to local weak limits of the unique states in
+Theorem~\ref{thm:models}(iii).
+
+For the free, aligned and uniqueness-limit states just considered, Lemma~\ref{lem:pairing} passes to the selected law
+at every fixed order. In particular $g\ge0$. Expanding an even power,
+using absolute coefficients and summing over the site of every label
+separately gives
+\[
+ \E\left|\sum_x c_x S_x^j\right|^{2l}
+ \le (2l-1)!!\left(\sum_{x,y}|c_xc_y|g(y-x)\right)^l .
+\]
+The row-sum bound above and $((2l-1)!!)^{1/(2l)}\le\sqrt{2l}$ give
+\eqref{eq:blockbound} by taking the next even integer. Apply
+Proposition~\ref{prop:transfer} to these states. For the other alternatives use
+Lemma~\ref{lem:regimes}, with the unique zero-field state obtained from
+symmetric free boxes in the high-temperature case.
+
+\subsection{Full reflection positivity for periodic limits}\label{sec:oblique}
+The following argument addresses the choice of a single state for all cuts. On an ordinary cubic torus a face-diagonal mirror need not separate the two halves. We use adapted tori only in a comparison argument.
+
+\begin{proposition}[Reflection positivity of stationary sphere states]
+\label{prop:oblique}
+For every finite $N$ and $0\le\beta<\infty$, a stationary, cubically
+invariant Gibbs state of the nearest-neighbour zero-field sphere model
+is reflection positive for all half-space observables at coordinate
+site and bond planes and face-diagonal site planes.
+\end{proposition}
+\begin{proof}
+We may take $\beta>0$, since at zero the law is a product. We first
+establish the coordinate site assertion for any stationary Gibbs state
+invariant under the particular reflection in question.
+
+\emph{Two coordinate layers determine a Gibbs state.}
+We give the compact-spin version of the two-layer argument of
+Kuik \cite[Thm.~1(b)]{Kuik}. Suppose the law on a slab of at least
+two consecutive coordinate layers is known. Take a finite set $I$ in
+its top layer and write $I^+=I+e_1$ for the corresponding sites just
+above it, using $e_1$ as normal. Divide the measure by the product of
+the bond weights inside the slab incident to $I$, counting each once,
+and renormalize. Its slab law is still known. By the Gibbs equations,
+conditional on all other sites the spins in $I$ now have the product
+kernel from $I^+$ with density
+\[
+ c_\beta^{-|I|}\exp\Big(\beta\sum_{i\in I}s_i\cdot u_i\Big)
+\]
+relative to product uniform measure. The normalizer per site is constant.
+This kernel is injective on finite signed measures of $u$. Indeed a
+vanishing transform vanishes everywhere by continuity. Integrating it
+against the same signed measure in $s$ and expanding gives a sum of
+squares of all monomial moments with strictly positive coefficients.
+Polynomials are dense. Testing also against functions of the remaining
+slab spins thus recovers their joint law with the spins on $I^+$. Reinsert $I$ by
+the kernel and undo the division. Varying $I$ adds a layer. Iteration
+at both ends determines the full law.
+
+\emph{A comparison.} Write $\tau_z$ for displacement of supports.
+For a stationary Gibbs state $\mu$ invariant under a mirror $\theta$,
+take a real continuous local function $B$ and a fixed integer $q\ge1$.
+On a mirror-adapted torus with period lattice $\mathcal P_L\subset
+q\Z^3$ and volume $V_L\asymp L^3$, tilt the ordinary Gibbs weight by
+$\exp(tW_L)$, where
+\[
+ W_L=\sum_{z\in q\Z^3/\mathcal P_L}\tau_z(B+\theta B).
+\]
+The linear part of $\theta$ preserves both lattices, so $W_L$ is
+invariant under $\theta$ and $q\Z^3$ translations. Suppose no individual
+translate of $B$ or $\theta B$ meets both strict halves. For the tori and cuts used below, the tilted
+law $\pi_t$ is reflection positive. Indeed the extra weight factors into
+reflected half-weights and a positive weight on the fixed sites.
+The original site cut separates the halves given the fixed sites, and
+at a bond cut the crossing kernels are positive definite.
+
+On the fundamental parallelepiped the marginal of $\mu$ has density at most
+$\exp(CL^2)$ relative to $\pi_0$, by the Gibbs equations since only
+boundary bonds change. Only $O_B(L^2)$ terms wrap around the boundary.
+Jensen's inequality and convexity give, for $t>0$,
+\[
+ t\Big(\frac{2V_L}{q^3}\mu(B)-O_B(L^2)\Big)-CL^2
+ \le \log\pi_0(e^{tW_L})
+ \le t\pi_t(W_L)=t\frac{2V_L}{q^3}\pi_t(B).
+\]
+Take $t=L^{-1/2}$ and a local weak limit. It is a $q\Z^3$-invariant,
+$\theta$-invariant, reflection-positive Gibbs state $\nu$ for the
+original interaction, with $\nu(B)\ge\mu(B)$. For each fixed window $\Lambda$, only a bounded number of translates meet it, so the torus conditional log density changes by $O_{B,q,\Lambda}(t)$ uniformly. Test the conditional identity against local exterior functions and then pass to the limit.
+
+\emph{Coordinate site mirrors.} For $\theta$ at $x_1=0$ take the
+ordinary torus of side $2L$, $q=1$, and any $B$ on layers $0,1$.
+Two consecutive layers never meet both open halves. The restrictions
+to these layers of stationary $\theta$-invariant, reflection-positive
+Gibbs states form a compact convex set since the Gibbs equations and continuous local reflection tests are weakly closed. The comparison for every $B$
+puts the restriction of $\mu$ in that set by separation, since local
+continuous functions are uniformly dense. Two-layer determination
+therefore gives reflection positivity of $\mu$ itself.
+
+\emph{Period reduction.} We adapt the argument of Goldstein, Kuik and
+Schlijper \cite[Thm.~7]{GKS90} using reflection positivity. Every
+$q\Z^3$-invariant Gibbs state $\rho$ is invariant under $2e_1$. Indeed,
+average its translates modulo $q$ and their reflections in $x_1=0$ to
+get a stationary reflection-invariant Gibbs state $\lambda$. By the
+preceding step and stationarity it is reflection positive at $x_1=0,1$.
+For either reflection $R$, every $q\Z^3$-invariant $L^2(\lambda)$
+function is approximable by positive-side cylinders. Simply translate
+local approximations by multiples of $qe_1$ without changing the error.
+Thus $R$ is a positive self-adjoint involution on this invariant
+subspace, which it preserves, and hence equals the identity there.
+The bounded density $\mathrm d\rho/\mathrm d\lambda$ belongs to this
+subspace, so the product of the two reflections fixes $\rho$.
+
+\emph{The other mirrors.} For the face diagonal set $h=x_1+x_2$ and
+$\theta x=(-x_2,-x_1,x_3)$. Use periods $L(e_1+e_2),L(e_1-e_2),Le_3$.
+The layers $h=0,L$ modulo $2L$ are fixed pointwise and each bond changes
+$h$ by at most one. For the coordinate bond plane use $h=x_1-1/2$ and
+the torus of side $2L$. In either case let $F$ be a real continuous
+local function on $h\ge0$. Take integers $r,q$ with $2r>H=\max_{\supp F} h$ and $q>2r+H$. Then
+\[
+ B=-\tau_{2r e_1}\big((\theta F)F\big)
+ \quad\text{is supported in }0<h<q.
+\]
+Take $L$ through multiples of $q$. Each translate of $B$ and each translate of $\theta B$ separately lies in an open strip between successive levels of $q\Z$. Neither crosses either cut. The comparison therefore applies. By period
+reduction and reflection positivity of its limit,
+\[
+ -\mu((\theta F)F)=\mu(B)\le\nu(B)=-\nu((\theta F)F)\le0.
+\]
+This proves each test for the original state (see Figure~\ref{fig:torus} for the face-diagonal strip geometry). Symmetry supplies the
+other planes. Polarization and $L^2$ approximation give the full claim.
+\end{proof}
+
+\input{figures/fig_torus}
+
+We call a zero-field law a \emph{ferromagnetic limit} here if it is stationary and cubically invariant and is a local weak limit of finite zero-field sphere ferromagnets. Each fixed window must embed in the finite graphs eventually, and the incident couplings at every fixed site must converge in row $\ell^1$ to the cubic nearest-neighbour couplings. More explicitly, the six local bonds converge to $\beta$ and the sum of all other incident couplings tends to zero. Self-couplings can be discarded. The finite-set conditional kernels then converge uniformly in the exterior spins, so the limiting state obeys the Gibbs equations. Successive limits with these properties are included by diagonal selection.
+
+This covers every zero-field periodic cube limit at any finite inverse temperature. It also covers the sphere states selected in \cite[Thm.~D(iii) and Appendix~A]{Qiu} by taking periodic limits with nonnegative auxiliary couplings and then sending their row norm to zero. No identification of the resulting states is required. Proposition~\ref{prop:oblique} gives all mirror inequalities for each of these laws. The finite-graph moment inequalities pass directly to local limits. In particular for $N\le4$ they give \eqref{eq:blockbound} as above, and hence all the conclusions of Proposition~\ref{prop:transfer}. This finishes the proof of Theorem~\ref{thm:models}.
+
+\begin{remark}[Higher internal dimensions]
+For general $N$ the same proof applies to a common reflection-positive state once \eqref{eq:blockbound} is known. One sufficient finite-graph condition for the block estimate is
+\[
+ \E_t (u\cdot M)^4\le3\big(\E_t (u\cdot M)^2\big)^2,
+ \qquad M=\sum_x c_x S_x,\qquad c_x\ge0,
+\]
+under the zero-field tilts by $\exp(t|M|^2/2)$ for $0\le t\le N/(2\E|M|^2)$, with positive denominator. Indeed internal symmetry gives $\Var_t |M|^2\le(2/N)(\E_t |M|^2)^2$ by spherical integration. Thus $m(t)=\E_t|M|^2$ satisfies $m'\le m^2/N$ and $\E e^{t|M|^2/2}\le(1-tm(0)/N)^{-N/2}$. At the indicated endpoint this gives the required sub-Gaussian bound for fixed $N$. Signed coefficients follow by splitting signs. In the two-block proof the first dimension beyond reach is $N=5$, when at least one block needs more than two dimensions.
+\end{remark}

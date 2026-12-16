@@ -1,0 +1,177 @@
+\subsection{A one-arm estimate at each scale}\label{sec:wired}
+Let $\alpha(r)$ be the probability in the wired box $Q_r$ of connection from its center to the inner vertex boundary. It is nonincreasing by domain comparison. Put $\Lambda_n=1\vee\max_{1\le r\le n}r^{3/2}\alpha(r)$.
+
+\begin{proposition}[Wired boundary and free block]\label{prop:arm}
+For the free Potts state at finite inverse temperature, the three conditions in Lemma~\ref{lem:quantile} with $v=Y(1)$ are equivalent to
+\begin{equation}\label{eq:arm}
+ r^3\alpha(r)^2\le C\chi_r\qquad(r\ge1).
+\end{equation}
+Each gives all conclusions of Proposition~\ref{prop:cubes}.
+\end{proposition}
+\begin{proof}
+Let $T$ be the outer vertex boundary of $D^+$. Given the spins off $D^+$, the spin specification retains the bonds inside $D^+$ and those from $D^+$ to $T$, with the colours on $T$ prescribed. In the bond expansion each cluster missing $T$ has weight $q$, and each cluster meeting $T$ has weight one if the prescribed colours agree and zero otherwise. The conditional probability to open an edge is zero for a conflict. Otherwise it is the usual FK probability computed with $T$ wired, since the change in the number of free clusters is the same. Increasing the comparison configuration can only raise the latter probability. Coupled single-edge updates thus give domination by the fully wired law.
+
+Let $H$ count the sites in $D$ joined to $T$ by open paths. For each $x\in D$, such a path from $x$ first reaches the boundary of $x+Q_L\subset D^+$. Wired comparison gives $\E[H\mid\mathcal G_D]\le L^3\alpha(L)$. Reveal the clusters meeting $T$ and all their incident bonds. The cut edges are closed, so the remaining graph has the free law with independent uniform cluster colours. By free domain comparison and \eqref{eq:colour}, the remaining contribution to $U_D$ has conditional second moment at most
+\[
+ \frac{1}{q-1}\sum_{x,y\in D}g(y-x)\le \frac{B_L^2}{q-1}.
+\]
+The explored contribution has modulus at most $H$. Thus $\E[|U_D|\mid\mathcal G_D]\le L^3\alpha(L)+B_L/\sqrt{q-1}$, giving (ii) under \eqref{eq:arm}.
+
+Conversely, $E=\{\sigma_T\equiv1\}\in\mathcal G_D$ has positive probability at finite inverse temperature. Given $E$, the boundary $T$ is wired and $\E[U_D\mid E]=\E[H\mid E]$. For $x\in D$, a path from $x$ to the boundary of $x+Q_{4L}$ must first hit $T$. The induced boundary partition there is dominated by full wiring of $T$. Hence (ii) gives $L^3\alpha(4L)\le C B_L$. For $r\ge4$ take the dyadic $L$ with $4L\le r<8L$. Then $r^3\alpha(r)^2\le 8^3 C^2\chi_L\le 8^3 C^2\chi_r$. The smaller radii cost a constant.
+\end{proof}
+
+The bound $\sum_{r=1}^n r^2\alpha(r)^2\le C\chi_n$ implies \eqref{eq:arm} by summing from $\lceil n/2\rceil$ to $n$. In turn \eqref{eq:arm} gives $\Lambda_n^2\le C'\chi_n$ by monotonicity of $\chi_n$. The weighted argument below only needs this last bound at the selected scales.
+
+\begin{proposition}[Weighted masses from wired arms]\label{prop:armweights}
+For $w\ge0$ supported in $Q_n$, let $W_C=\sum_{x\in C}w_x$. In finite volume clusters include the identifications prescribed by the boundary partition. Uniformly in the FK boundary partition on $Q_{2n}$, or for the full-lattice free law, for $p\ge4$ one has
+\begin{equation}\label{eq:armweights}
+ \left(\E\sum_C W_C^p\right)^{1/p}\le C p\,\Lambda_n\|w\|_2 .
+\end{equation}
+For indicator weights the factor $p$ can be replaced by $\sqrt p$. The corresponding bounds for the maximum hold for $p\ge2$. Consequently $\Lambda_n^2\le C\chi_n$ along any sequence suffices for \eqref{eq:large} on that sequence and for all conclusions of Proposition~\ref{prop:transfer} in the free spin law.
+\end{proposition}
+\begin{proof}
+Fix $n$ and put $L_*=\Lambda_n$ and $b_r=L_* r^{3/2}$. For $S\subset Q_r$ let $D_r(S)$ count its sites reaching $\partial Q_{2r}$ inside $Q_{2r}$ under wired boundary conditions, and put $D_r=D_r(Q_r)$. We use only $1\le r\le n$.
+
+\emph{An exponential moment.} We first prove $\E\exp(c D_r/b_r)\le C$. Indeed $\E D_r\le |Q_r|\alpha(r)\le 27 b_r$. The argument of Lemma~\ref{lem:quantile} applies with the following changes. Fix a large integer $h$ and let $l=\lfloor r/h\rfloor$ for $r\ge2h$. Cover $Q_r$ by translates of $Q_l$ centered on $l\Z^3$ meeting it. The enlarged boxes of radius $2l$ are inside $Q_{2r}$. There are at most $C_0 h^3$ boxes and $J=6^3$ classes by grid indices modulo six. In each class the enlarged boxes are disjoint. Every counted point reaches the boundary of its enlarged box. Conditional on edges outside a given enlarged box, its internal edges are dominated by the wired law. This gives a product upper bound within each class for increasing nonnegative functions of the internal edges, by successive conditioning. Thus for $F_r(s)=\E\exp(sD_r/b_r)$ we have
+\[
+ F_r(s)\le F_l(Js h^{-3/2})^{C_0 h^3} .
+\]
+Fix $h$ with $2J h^{-3/2}\le1$. Choose $K$ so large that $(27/K)^{1/2}2^{C_0 h^3/2}\le1/2$. Then fix $s_0>0$ with $e^{Ks_0}\le3/2$ and $F_r(s_0)\le2$ for $r<2h$, possible since $L_*\ge1$. Splitting at $D_r/b_r=K$ and using Cauchy--Schwarz on the tail as above proves $F_r(s_0)\le2$ by induction.
+
+\emph{Density of a subset.} For some absolute $c>0$ we claim
+\begin{equation}\label{eq:armdensity}
+ \E\big[\exp(cD_r(S)/b_r)-1\big]\le C |S|/r^3 .
+\end{equation}
+For $r\ge32$ take $a=\lfloor r/4\rfloor$, $V=Q_{r+a}$ and $U=Q_{\lfloor3r/2\rfloor}$. For each $v\in Q_a$, $S+v\subset V\subset U\subset Q_{2r}+v$. Translate the original box and set by $v$, then dominate the count by connections to $\partial U$ in the same wired reference box $U$ for every translate. Write $I_y$ for these indicators and $H=\sum_{y\in V} I_y$. For any increasing convex $f$ with $f(0)=0$,
+\[
+ \E f(D_r(S))\le |Q_a|^{-1}\sum_{v\in Q_a}\E_U^{\rm w} f\left(\sum_{y\in S+v} I_y\right)
+ \le \frac{|S|}{|Q_a|}\E_U^{\rm w}f(H).
+\]
+Indeed $f(t)\le t f(H)/H$ for $0\le t\le H$ when $H>0$, and each $y$ occurs at most $|S|$ times. Cover $V$ by a bounded number of boxes of radius $\lfloor r/32\rfloor$ with their doubles in $U$. The preceding exponential moment and convexity give $\E_U^{\rm w}\exp(cH/b_r)\le C$ with a smaller $c$. This proves \eqref{eq:armdensity}, the bounded radii being immediate.
+
+\emph{A scale chosen from cardinality.} Write $m=|S|>0$. For $p\ge2$ we have
+\begin{equation}\label{eq:armset}
+ \|D_r(S)\|_p\le C\sqrt p\, L_*\sqrt m\min\{1,(m/r^3)^{1/(4p)}\} .
+\end{equation}
+First omit the minimum. For $m\le128^3p$ use the bound $m$. Otherwise choose $l=\lfloor(m/p)^{1/3}/32\rfloor$. Then $l^3\asymp m/p$ and $l\le 3r/32$. Use the same grid and colouring, assigning each point to one covering box to obtain disjoint subsets $S_i$. By conditional domination within classes, convexity across classes and \eqref{eq:armdensity},
+\[
+ \E e^{cD_r(S)/(Jb_l)}\le J^{-1}\sum_g\prod_{i\in g}(1+C|S_i|/l^3)\le e^{C'p} .
+\]
+The bound $t^p\le(p/e)^p e^t$ for $t\ge0$ gives $\|D_r(S)\|_p\le Cp b_l$. Interpolate the resulting $2p$ estimate with $\E D_r(S)\le L_* m/r^{3/2}$. The first moment has interpolation weight $1/(2p-1)$, proving \eqref{eq:armset}.
+
+\emph{Diameters and ranks.} Group clusters by the maximum-norm diameter $d$ of their intersection with $Q_n$. Write $M_{p,j}(w)$ for the left side of \eqref{eq:armweights} restricted to $8r\le d<16r$, $r=2^j$, $j\ge0$. Thus $r\le n/4$. Intersect $Q_n$ with a grid of cubes of side $r$. Each nonempty piece $P_i$ lies in $x_i+Q_r$ for any $x_i\in P_i$, with $x_i+Q_{2r}$ strictly inside $Q_{2n}$. Each contributing cluster meets only a bounded number of cells. At each cell it meets, every one of its sites there reaches the boundary of the doubled box, since that box has diameter $4r$. This also holds for connections using exterior wiring. For $w=\one_S$, $m_i=|S\cap P_i|$ and $m=|S|>0$, apply convexity over the cells of each cluster and bound the sum of powers in one cell by the power of its total count. By wired comparison on each doubled box and \eqref{eq:armset},
+\[
+ M_{p,j}(\one_S)^p\le (C\sqrt p L_*)^p\sum_i m_i^{p/2}\min\{1,(m_i/r^3)^{1/4}\} .
+\]
+For $m\le r^3$ the sum is at most $m^{p/2}(m/r^3)^{1/4}$. For $m>r^3$ it is at most $m(r^3)^{p/2-1}$. Thus for $p\ge4$,
+\[
+ M_{p,j}(\one_S)\le C\sqrt p L_*\sqrt m\, h_p(3j-\log_2 m),\qquad
+ h_p(t)=\min\{2^{-t/(4p)},2^{t/4}\} .
+\]
+Summing the $p$th powers gives the indicator claim since the translates of $h_p$ have uniformly bounded $\ell^p$ norms. The omitted clusters with $d<8$ contain at most $8^3$ sites of $Q_n$ each and contribute at most $8^3\|w\|_2$ in norm.
+
+For general $w$, order its entries decreasingly as $w_i^*$ and pad by zeros. Set $a_k=2^{k/2}w_{2^k}^*$ for $k\ge0$ and zero otherwise. By the preceding rank block, $\sum_k a_k^2\le3\|w\|_2^2$. Bound the entries of ranks $2^k$ through $2^{k+1}-1$ by $w_{2^k}^*$. The preceding bound is nondecreasing in $m$, so it applies with $m=2^k$ even for an incomplete block. Minkowski in the joint measure of configurations and cluster counting yields
+\[
+ M_{p,j}(w)\le C\sqrt p L_* (a*h_p)(3j).
+\]
+For $s=2p/(p+2)$ we have $\|h_p\|_{\ell^s}\le C p^{1/s}\le C'\sqrt p$. Young's convolution inequality on $\Z$ gives \eqref{eq:armweights} by summing over $j$. Taking the fourth norm also controls the maximum for $2\le p<4$. Finally, partition $Q_{\lceil An\rceil}$ into a bounded number of pieces in translates of $Q_n$ and use subadditivity of the maximum. Proposition~\ref{prop:largest} now applies under the stated bound for $\Lambda_n$.
+\end{proof}
+
+\begin{remark}[Dependence on the boundary]
+The scale factor in \eqref{eq:armweights} is necessary up to constants if all smaller boxes and all boundary conditions are included. More precisely, let $V_n$ be the supremum of $\|\max_C W_C\|_p/(p\|w\|_2)$ for $p\ge2$, nonzero $w\ge0$ supported in $Q_r$, $1\le r\le n$, and all boundary partitions on $Q_{2r}$. Then $V_n\asymp\Lambda_n$. For the lower bound, one point gives $V_n\ge1/2$. Under wired conditions all sites counted by $D_r$ belong to one cluster, and $\E D_r\ge |Q_r|\alpha(3r)$ by inclusion in the larger box centered at each site. Take $p=2$, $w=\one_{Q_r}$ and $r=\lfloor t/3\rfloor$ for $3\le t\le n$. The upper bound follows from Proposition~\ref{prop:armweights}.
+\end{remark}
+
+\subsection{Two separated boxes in the free Potts state}\label{sec:twobox}
+We now test the unconditioned magnetization by applying a local field to two boxes. Throughout this subsection $q\ge2$ is an integer, $0\le\beta<\infty$, and $\E$ denotes the zero-field infinite-volume free Potts state. For a finite set $A$ put
+\[
+ Z_x^{(a)}=Y(a)\cdot S_x=\frac{q\one_{\sigma_x=a}-1}{q-1},\qquad
+ U_A^{(a)}=\sum_{x\in A}Z_x^{(a)},\qquad U_A=U_A^{(1)}.
+\]
+For disjoint finite sets $A,B$ add two auxiliary vertices, both fixed to colour one. Join the first to every site of $A$ and the second to every site of $B$, with FK parameter $1-e^{-qh/(q-1)}$ on each added edge, $h\ge0$. Keep the outer boundary free as the underlying graphs exhaust $\Z^3$. Write $d_h(A,B)$ for the limiting probability that no open path joins the two vertices. Paths may leave $A\cup B$. We use the bond law of the augmented graph, which reweights the original bonds. The two vertices are identified only for computing cluster weights. Connectivity is tested before this identification.
+
+\begin{lemma}[Splitting the field]\label{lem:twoboxsplit}
+The disconnection probability is nonincreasing in $h$ and under enlargement of either set. It satisfies
+\begin{align}
+ d_h(A,B)&=\frac{\E\exp\big(h(U_A+U_B^{(2)})\big)}{\E\exp\big(h(U_A+U_B)\big)}>0,\label{eq:twoboxratio}\\
+ \E e^{h(U_A+U_B)}&\le d_h(A,B)^{-1}\,\E e^{hU_A}\,\E e^{hU_B}.\label{eq:twoboxsplit}
+\end{align}
+\end{lemma}
+\begin{proof}
+Work first on a finite free graph. Since
+\[
+ e^{hZ_x^{(a)}}=e^{-h/(q-1)}\big[1+(e^{qh/(q-1)}-1)\one_{\sigma_x=a}\big],
+\]
+the two expectations in \eqref{eq:twoboxratio} are proportional, with the same factor, to the partition functions with prescribed colours $(1,2)$ and $(1,1)$. Passing from $(1,1)$ to $(1,2)$ removes exactly the bond configurations with a path between the auxiliary vertices. Every other configuration keeps its weight, with a factor $q$ for each cluster missing both vertices. This proves the ratio in finite volume.
+
+With colours $(1,1)$ the FK law with the two vertices wired for counting clusters is increasing in the edge parameters. Introduce new edges at parameter zero. Since connection by actual open edges is increasing, this gives both monotonicities and an increasing coupling along the free exhaustion. Every finite path in the union occurs at a finite stage. The local spin expectations converge by Section~\ref{sec:potts}, so the ratio gives the stated infinite-volume probability.
+
+For the numerator we prove the case of Schonmann's different-colour inequality \cite{Schonmann} needed here. For $R\subseteq A$ and $S\subseteq B$, condition on $\sigma_R\equiv1$ in the original finite graph. Reveal the union $V$ of the clusters meeting $R$ and all their incident bonds. If $V$ meets $S$, then $\sigma_S\equiv2$ is impossible. Otherwise all edges from $V$ to its complement are closed and the complement has free law. The probability of $\sigma_S\equiv2$ there is the expectation of $q^{-k_S}$, where $k_S$ counts the clusters meeting $S$. This function is increasing in the open edges, so free domain comparison gives $\PP(\sigma_S\equiv2\mid\sigma_R\equiv1)\le\PP(\sigma_S\equiv2)$. Expanding the brackets on both sets and using colour symmetry gives
+\[
+ \E e^{h(U_A+U_B^{(2)})}\le \E e^{hU_A}\,\E e^{hU_B}.
+\]
+Pass to the free limit and apply \eqref{eq:twoboxratio}.
+\end{proof}
+
+\begin{theorem}[Two-box criterion]\label{thm:twobox}
+For each dyadic $L\ge1$ take $D=\{0,\ldots,L-1\}^3$. For $L\ge8$ put $D'=D+(L+L/8)e_1$, leaving $L/8$ empty layers. The following conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item For some $t,\delta>0$,
+\begin{equation}\label{eq:twobox}
+ \inf_{L\ge8\ \mathrm{dyadic}} d_{t/B_L}(D,D')\ge\delta.
+\end{equation}
+\item For some $a>0$, $\sup_{L\ \mathrm{dyadic}}\E e^{aT_D}<\infty$, where $T_D=|U_D|/B_L$.
+\item $\|U_D\|_p\le Cp B_L$ for all dyadic $L$ and all real $p\ge2$.
+\end{enumerate}
+These are also equivalent to \eqref{eq:potts-expmax} on all positive integer scales. Each gives all conclusions of Proposition~\ref{prop:cubes}.
+\end{theorem}
+\begin{proof}
+Write $\Psi_L(s)=\E e^{sU_D/B_L}$. It is nondecreasing for $s\ge0$ by centering and convexity. Jensen's inequality bounds the numerator of \eqref{eq:twoboxratio} below by one. Cauchy--Schwarz and translation invariance bound the denominator above by $\Psi_L(2t)$ at $h=t/B_L$. Thus (ii) gives (i) with $t=a/2$. The equivalence of (ii) and (iii) follows from $x^p\le(p/e)^p e^x$ for $x\ge0$ and, conversely, the exponential series with $k!\ge(k/e)^k$ and $aeC<1$.
+
+To prove (i) implies (ii), take $L\ge8$ and $l=L/8$. We claim that for every $s\ge0$,
+\begin{equation}\label{eq:twoboxrec}
+ \Psi_L(2s)\le d_{16s/B_L}(D,D')^{-63}\,\Psi_l(16s B_l/B_L)^{64}.
+\end{equation}
+Tile $D$ by $8^3$ cubes of side $l$ and group their grid indices by the three parities. If $A_1,\ldots,A_8$ are the unions in the eight classes, convexity gives
+\[
+ \Psi_L(2s)\le \frac18\sum_{i=1}^8\E e^{hU_{A_i}},\qquad h=16s/B_L.
+\]
+Within each class split the four indices in the first direction into two consecutive pairs, then into singletons. Repeat in each remaining direction. At each split the last layer $b$ of the first group and the first layer of the second differ by at least $l+1$ since the indices have the same parity. Enclose the groups in cubes of side $L$ with respective axial intervals $[b-L+1,b]$ and $[b+l+1,b+l+L]$, keeping the transverse intervals of $D$. These cubes are a common translate and coordinate permutation of the pair $D,D'$. By monotonicity and lattice symmetry, each application of \eqref{eq:twoboxsplit} costs at most $d_h(D,D')^{-1}$. Each class has $4^3=64$ leaves and hence $63$ splits. This proves \eqref{eq:twoboxrec}.
+
+By \eqref{eq:colour}, $\E U_D^2\le B_L^2/(q-1)$, so $\PP(U_D>K B_L)\le K^{-2}$. Split at $U_D=K B_L$ and use Cauchy--Schwarz on the upper tail. By (i) and monotonicity in $h$, for $0\le16s\le t$,
+\[
+ \Psi_L(s)\le e^{sK}+K^{-1}\Psi_L(2s)^{1/2}
+ \le e^{sK}+K^{-1}\delta^{-63/2}\Psi_l(16s B_l/B_L)^{32}.
+\]
+Choose $K$ so that $K^{-1}\delta^{-63/2}2^{32}\le1/2$, then $s>0$ so small that $16s\le t$, $e^{sK}\le3/2$ and $\Psi_L(s)\le2$ for $L<8$, using $T_D\le L^{3/2}$. Since $16B_l/B_L\le16/8^{3/2}<1$, induction gives $\Psi_L(s)\le2$ at every dyadic scale. All odd moments of $U_D$ are nonnegative by \eqref{eq:colour}, so $\Psi_L(-s)\le\Psi_L(s)$ and $\E e^{sT_D}\le4$.
+
+By translation invariance (iii) is \eqref{eq:unweighted} with $\gamma=1$. The proof of Proposition~\ref{prop:cubes} encloses $Q_n$ in a dyadic cube with $B_L\le C B_n$, giving the uniform version of \eqref{eq:endpointbox}. Conversely, enclose $D$ in $Q_L$ and use the same monomial positivity at the next even order. Theorem~\ref{thm:endpoint} gives the equivalence with \eqref{eq:potts-expmax}, using suprema over all scales. See Figure~\ref{fig:twobox} for the augmented graph and the $8^3$ parity splitting.
+\end{proof}
+
+\input{figures/fig_twobox}
+
+\begin{corollary}[Dependence on the field strength]\label{cor:twoboxgrowth}
+The bound \eqref{eq:unweighted} for some $0\le\gamma<1$ is equivalent to the existence of finite $C,m>0$ such that
+\begin{equation}\label{eq:twoboxgrowth}
+ -\log d_{u/B_L}(D,D')\le C(1+u)^m
+ \qquad(u\ge0,\ L\ge8\ \mathrm{dyadic}).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Assume \eqref{eq:twoboxgrowth}. By Theorem~\ref{thm:twobox}, $f_L(s)=\log\Psi_L(s)$ is uniformly bounded on some $[0,s_0]$ with $s_0>0$. By \eqref{eq:twoboxrec} and $8B_{L/8}/B_L\le1/\sqrt8$,
+\[
+ f_L(s)\le63C(1+8s)^m+64 f_{L/8}(s/\sqrt8).
+\]
+For $r>\max\{4,m\}$ this gives $f_L(s)\le K s^r$ for $s\ge s_0$ by induction on $L$. For $L<8$ use $f_L(s)\le s L^{3/2}$. When $s/\sqrt8<s_0$ the last term is bounded, and otherwise the induction bound contributes $64\cdot8^{-r/2}K s^r$ with $64\cdot8^{-r/2}<1$. The first term divided by $s^r$ is bounded on $[s_0,\infty)$. Using $\E e^{sT_D}\le2\Psi_L(s)$ and $x^p\le(p/e)^p e^x$ at $s=s_0 p^{1/r}$ gives \eqref{eq:unweighted} with $\gamma=1-1/r$.
+
+Conversely, if $\|T_D\|_p\le C p^\gamma$ with $\gamma<1$, increase $C$ to include $p=1$. For $u>0$ the $k$th term of $\E e^{2uT_D}$, $k\ge1$, is bounded by
+\[
+ (2eCu/k^{1-\gamma})^k\le 2^{-k}\exp\big(C' u^{1/(1-\gamma)}\big),
+\]
+by maximizing $x\log(4eCu/x^{1-\gamma})$ over $x>0$. Sum and use $-\log d_{u/B_L}(D,D')\le\log\Psi_L(2u)$ from the proof of Theorem~\ref{thm:twobox}.
+\end{proof}
+
+At criticality, Proposition~\ref{prop:infrared-input} below with $c=\one_D$, $e=Y(1)$ and $\langle c,Gc\rangle\le C L^5$ gives
+\[
+ 0\le-\log d_{u/B_L}(D,D')\le\log\Psi_L(2u)\le C_q u^2 L^2/\chi_L .
+\]
+If \eqref{eq:twobox} fails, the infimum is zero for each $t=1/j$. Since each fixed pair has positive disconnection probability, we can choose strictly increasing dyadic sides $L_j$ with $d_{1/(j B_{L_j})}(D,D')\le e^{-j}$ for the corresponding pairs. Then $\chi_{L_j}/L_j^2\le C_q j^{-3}$ and, by monotonicity, $d_{u/B_{L_j}}(D,D')\to0$ for every fixed $u>0$. Establishing \eqref{eq:twobox} for general free critical Potts states with $q\ge3$ remains open.

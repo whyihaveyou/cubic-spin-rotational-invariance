@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,tabularx,array,enumitem,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,fit,backgrounds,shapes.geometric,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
+
+\definecolor{ink}{HTML}{173D55}
+\definecolor{inklight}{HTML}{EBF3F7}
+\definecolor{accent}{HTML}{B45309}
+\definecolor{accentlight}{HTML}{FEF3E7}
+\definecolor{sage}{HTML}{246148}
+\definecolor{sagelight}{HTML}{EAF5EF}
+\definecolor{slate}{HTML}{526575}
+\definecolor{slatelight}{HTML}{F4F6F8}
+
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{
+  pdftitle={Universal rotational invariance of three-dimensional spin models},
+  pdfauthor={Zhongpu Qiu},
+  pdfsubject={Mathematical physics, 16 December 2026}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+
+% Common figure conventions: all labels at \footnotesize, panel titles via \panel
+\newcommand{\panel}[1]{{\footnotesize\bfseries\color{ink}#1}\par\smallskip}
+\tikzset{
+  every picture/.append style={font=\footnotesize, >=Stealth},
+  lbl/.style={font=\footnotesize},
+  slbl/.style={font=\scriptsize},
+}
+
+\title{\color{ink}\textbf{Universal rotational invariance of three-dimensional spin models}}
+\author{Zhongpu Qiu\thanks{Beijing Normal University, Beijing, China; and Shanghai Artificial Intelligence Laboratory, Shanghai, China. Email: \texttt{slszqzp@outlook.com}}}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+
+\input{overview}
+\input{reflection}
+\input{angle}
+\input{contact}
+\input{transfer}
+\input{applications}
+\input{generalN}
+\input{potts}
+\input{endpoint}
+\input{boxes}
+\input{wired}
+\input{infrared}
+\input{bibliography}
+\end{document}

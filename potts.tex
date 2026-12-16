@@ -1,0 +1,97 @@
+\section{Free Potts fields}\label{sec:potts}
+Take unit simplex vectors $Y(1),\ldots,Y(q)$ in $\R^{q-1}$, with mean zero and uniform covariance $\Sigma=I/(q-1)$. Put $S_x=Y(\sigma_x)$. Under the Edwards--Sokal representation \cite{ES} with $p=1-e^{-\beta}$, conditionally on the free random-cluster configuration distinct clusters get independent uniform colours. Thus $g(x)=\phi^{\rm f}(0\leftrightarrow x)$. More generally any list of centered colour functions $Y_i$ satisfies
+\begin{equation}\label{eq:colour}
+ \E\prod_iY_i(\sigma_{x_i})=\E_{\phi^{\rm f}}
+ \prod_{B\in\pi(x)}\left(q^{-1}\sum_{a=1}^q\prod_{i\in B}Y_i(a)\right),
+\end{equation}
+where $\pi(x)$ partitions the labels by connectivity, including repetitions. The third moment of $\one_{\sigma_x=1}-1/q$ equals $(q-1)(q-2)/q^3$.
+
+The free bond laws increase with the domain by the monotone conditional edge probabilities. For finitely many sites, joint requirements that given pairs be connected converge as well. Bound the event from below by connections inside a fixed smaller box and from above by infinite-volume connections, then increase the smaller box. Inclusion-exclusion identifies the law of the partition and gives a common free spin limit. Reflection positivity passes from mirror-symmetric free domains. For site planes use conditional independence as above, and for axial bond planes use the positive crossing matrix $\one\one^{\mathsf T}+(e^\beta-1)I_q$. Thus the transfer argument applies whenever \eqref{eq:blockbound} holds.
+
+\subsection{Two explicit limits}
+The free bond law is mixing, hence ergodic, and has at most one infinite cluster almost surely \cite[Cor.~4.23 and Thm.~4.33(c)]{G}. First let $\chi=\E|C(0)|<\infty$ and take a vector test $F$. Retain only clusters of size $\le L$. Given the bonds these give independent centered contributions to the normalized sum bounded by $C_F L/\sqrt{n^3\chi_n}$. Their conditional variance is
+\[
+ \frac{1}{n^3\chi_n}\sum_x \one_{|C(x)|\le L}\sum_{y\in C(x)} F(x/n)^{\mathsf T}\Sigma F(y/n).
+\]
+At fixed $L$, replacing $F(y/n)$ by $F(x/n)$ costs $O_{F,L}(n^{-1})$. Weighted spatial ergodic averages, first on boxes and then by uniform approximation, give the variance limit
+\[
+ \frac{\E[|C(0)|\one_{|C(0)|\le L}]}{\chi}\int F(x)^{\mathsf T}\Sigma F(x)\dd x .
+\]
+The bounded summands and bounded total variance give Gaussian convergence by the characteristic function expansion. The omitted part has second moment at most $C_F\E[|C(0)|\one_{|C(0)|>L}]$ by counting partners. Let $L$ increase. This proves white noise convergence using the tightness proof of Proposition~\ref{prop:transfer}. If the cluster size has moments of every order, conditional Hoeffding, followed by Cauchy--Schwarz within clusters and Minkowski, gives
+\[
+ \left\|\sum_x b_x\cdot S_x\right\|_r
+ \le C\sqrt r\left\|\sum_C\left|\sum_{x\in C} b_x\right|^2\right\|_{r/2}^{1/2}
+ \le C\sqrt r\,\|b\|_{\ell^2}\,\big\||C(0)|\big\|_{r/2}^{1/2} .
+\]
+This gives moment convergence for each fixed order. For mutually separated sites at distances at least $\rho n$, a nonzero contribution in \eqref{eq:colour} requires the first site to share a cluster of size at least $\rho n$. Arbitrarily high size moments then imply vanishing even after the normalization $a_n^{-k/2}\le n^{3k/2}$.
+
+When $\theta_{\rm f}>0$, denote the colour of the infinite cluster by $U_\infty$. Its contribution to $n^{-3}\sum f(x/n)S_x$ tends to $\theta_{\rm f}Y(U_\infty)\int f$ by ergodicity. Two sites at distance $R$ sharing a finite cluster have probability at most $\phi^{\rm f}(R\le |C(0)|<\infty)$, tending to zero. Splitting the variance into bounded and larger separations shows the finite-cluster contribution tends to zero in $L^2$. Uniform boundedness and Lemma~\ref{lem:regimes} give $a_n\to8\theta_{\rm f}^2$ and
+\[
+ \Phi_n(f)\longrightarrow 8^{-1/2}Y(U_\infty)\int f
+\]
+in every finite $L^p$. These limits include odd moments. There is also a pointwise limit. For labels at pairwise distances at least $\rho n$, a shared finite cluster has probability $o(1)$ by the same tail estimate and a union bound. In its absence the only surviving colour average comes from the event that all sites belong to the infinite cluster. For the increasing indicators $I_i$ of infinite connection,
+\[
+ 0\le\Cov\Big(I_k,\prod_{i<k}I_i\Big)
+     \le\sum_{i<k}\Cov(I_k,I_i).
+\]
+Indeed, both the product and the sum minus the product are increasing, so this follows by positive association. Mixing makes the right side $o(1)$ uniformly at these separations. Induction gives $\E\prod I_i=\theta_{\rm f}^k+o(1)$. Thus $F_n$ converges uniformly there to $8^{-k/2}\E\prod_iY^{j_i}(U_\infty)$, proving \eqref{eq:defect}.
+
+Strictly below the transition in inverse temperature, exponential decay follows from \cite[Thm.~1.2]{DRT}. It gives all cluster-size moments by a radius bound. Strictly above, the free and wired thresholds agree \cite[(5.4)]{G}. For sufficiently large $q$ the large-$q$ theorem \cite[Thm.~7.33(d), (7.81)--(7.83)]{G} gives exponential decay up to the transition on the free side. Uniform subcritical bounds pass first to each fixed finite free box at the transition by continuity and then to the exhaustion limit. These statements make no assumption about continuity of the transition for the remaining $q$.
+
+\subsection{One weighted cluster suffices}
+For nonnegative weights supported in $Q_{\lceil An\rceil}$, write
+$W_C=\sum_{x\in C}w_x$ and $M=\max_C W_C$, with clusters taken in the entire lattice. In particular the paths defining them may leave the support.
+\begin{proposition}\label{prop:largest}
+For the free Potts law the block bound \eqref{eq:blockbound} for all components is equivalent, up to constants depending on $q,A$, to
+\begin{equation}\label{eq:large}
+ \|M\|_p\le C_A p\sqrt{\chi_n}\,\|w\|_2,\qquad p\ge2,
+\end{equation}
+uniformly over the indicated weights. Hence this single-cluster bound gives all mixed moment, field-law and lattice conclusions of Proposition~\ref{prop:transfer}.
+\end{proposition}
+\begin{proof}
+For necessity take the mark $Z=(q\one_{\sigma=1}-1)/\sqrt{q-1}$, a linear functional of the simplex spin. Given the bonds, assign colour one to a largest cluster, breaking ties by a fixed rule. This has probability $1/q$. The other colours are centered and independent. Conditional Jensen therefore bounds the spin norm below by $q^{-1/p}\sqrt{q-1}\,\|M\|_p$.
+
+For the converse scale $w$ so that $\sqrt{\chi_n}\|w\|_2=1$, the zero case being trivial. Put $D=\sum_C W_C^2$ and $S_j=\E\sum_C W_C^j$. Then $S_2=\E D\le C_A$ by the row-sum estimate. For integers $j_i\ge2$ we have
+\begin{equation}\label{eq:deletion}
+ \E\sum_{C_1,\ldots,C_l\ {\rm distinct}}\prod_i W_{C_i}^{j_i}\le\prod_i S_{j_i} .
+\end{equation}
+Indeed, in a finite free graph expand the powers into marked sites and reveal the cluster of the first mark of the first group. Its other marks must belong to it, and all other groups must avoid it. The remaining law is free on the complement. Apply induction there to bound the probability of the remaining requirements by a product of individual group connection probabilities. Each individual event is increasing and its probability is bounded above by that in the original free graph. This argument uses monotonicity only after separating the groups. Sum and pass to the limiting partition of the support.
+
+In fact, for every real $j>2$,
+\begin{equation}\label{eq:singledelete}
+ S_j\le \E M^j+ S_2\,\E M^{j-2} .
+\end{equation}
+Remove one maximum from the sum. Each remaining term is at most $W_C^2(\max_{C'\ne C}W_{C'})^{j-2}$. Sum this upper bound over all clusters, with empty maximum zero. Mark the cluster $C$ by expanding $W_C^2$ as an ordered pair. Given that entire cluster in a finite free graph, the maximum on the complement is increasing under addition of vertices and edges. Its conditional $(j-2)$-moment is bounded by the unconditional one on the original graph by free-domain monotonicity. Sum over the marked pair and pass to the limiting partition as above. This proves \eqref{eq:singledelete}. Hence $S_j\le(Cj)^j$ for integers $j\ge2$ under \eqref{eq:large}.
+For $|c_x|\le w_x$ let $T=\sum_x c_x S_x^a$. Given the partition its contributions are independent, centered and bounded in modulus by $W_C$. In the expansion of an even moment of order $m$, each surviving partition of the labels has no singleton. Assign distinct clusters to its blocks and use \eqref{eq:deletion}. Counting set partitions by block size gives
+\[
+ \frac{\E|T|^m}{m!}\le [z^m]\exp\left(\sum_{j=2}^m S_j\frac{z^j}{j!}\right).
+\]
+At a sufficiently small fixed positive $z$ the exponential is bounded uniformly in $m$, since $j!\ge(j/e)^j$. The coefficients are nonnegative, so $\|T\|_m\le C' m$. Taking the next even order proves \eqref{eq:blockbound}.
+\end{proof}
+
+\subsection{A Gaussian criterion with unweighted boxes}
+There is a related test which needs only a second moment but requires a smallness condition. Set $B_n=(n^3\chi_n)^{1/2}$ and $M_{A,n}=\max_C|C\cap Q_{\lceil An\rceil}|$.
+\begin{proposition}\label{prop:small}
+Suppose that $\E M_{A,n}^2=o(B_n^2)$ for each fixed $A\ge1$ along a sequence of scales. Every field limit along it is a nonzero centered Gaussian field with spatially orthogonally invariant covariance. If also $\|M_{A,n}\|_p=O_{A,p}(B_n)$ for every fixed finite $p\ge2$, all joint test moments converge along each weakly convergent subsequence, and \eqref{eq:defect} and \eqref{eq:rawdiff} hold on the given scales.
+\end{proposition}
+\begin{proof}
+Use the preceding notation with weights $w_x=B_n^{-1}f(x/n)$ for a bounded nonnegative test, so $S_2=O_f(1)$ and $\E M^2=o(1)$. Designate one maximizer $C_*$, breaking ties deterministically, and put $R=D-M^2$. The diagonal terms in $R^2$ satisfy $W_C^4\le W_C^2 W_{C_*}^2$ for $C\ne C_*$. Consequently
+\[
+ R^2\le \sum_{C\ne C'} W_C^2 W_{C'}^2,\qquad
+ \E R^2\le S_2^2
+\]
+by \eqref{eq:deletion} with two ordered blocks. Since $\E R=S_2-\E M^2$, this gives
+\[
+ \E(R-S_2)^2\le 2 S_2\E M^2 .
+\]
+It follows that $D-S_2\to0$ in $L^1$. By polarization of sums of positive and negative parts, the conditional variance of $\Phi_n(F)$ for a real vector test differs from its expectation by $o_{L^1}(1)$. Indeed it is $\sum_C b_C^{\mathsf T}\Sigma b_C$, where $b_C=B_n^{-1}\sum_{x\in C}F(x/n)$. Here $\max_C|b_C|\to0$ in probability and $\sum_C|b_C|^2$ is bounded in probability. In the conditional characteristic function, the logarithmic Taylor remainders at a fixed argument are bounded in total by $C\max_C |b_C|\sum_C|b_C|^2$ once the maximum is small. Averaging the bounded characteristic functions gives Gaussian approximation with the unconditional variance.
+
+The rotation invariance of the limiting covariance follows from the field theorem above, applied to an auxiliary Gaussian field. On each lattice take a centered Gaussian spin field with the same matrix covariance as the Potts field and the same normalization. Its reflection positivity follows from positivity of the reflected covariance matrices. For exponentials of linear tests the reflected Gram matrix is a positive diagonal rescaling of the entrywise exponential of such a matrix, positive by the power series and the Schur product theorem. Linear combinations of the exponentials are dense in each cylinder $L^2$. The Gaussian field satisfies \eqref{eq:blockbound} by the row-sum bound, and the transfer proof uses only these moment estimates and $g(0)=1$. Consequently its subsequential limits are nonzero and rotation invariant. The characteristic-function comparison and tightness give the same conclusions for the Potts limits. With the extra moment bounds, the proof of Proposition~\ref{prop:largest} at each fixed order gives \eqref{eq:fixed} for the original spins, by using $w_x=B_n^{-1}\one_{Q_{\lceil An\rceil}}(x)$. Uniform integrability and Section~\ref{sec:raw} finish the proof.
+\end{proof}
+
+For $q\ge3$ a sufficient test for this smallness is that the normalized third moment of the box sum of $Z$ tends to zero for each $A$. Indeed, conditional colouring gives
+\[
+ \E\left(B_n^{-1}\sum_{x\in Q_{\lceil An\rceil}}Z_x\right)^3
+ =\frac{q-2}{\sqrt{q-1}}\,\E\sum_C\left(\frac{|C\cap Q_{\lceil An\rceil}|}{B_n}\right)^3.
+\]
+The sum dominates the cube of the normalized maximum.

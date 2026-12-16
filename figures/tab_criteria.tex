@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Guide to the conditional and equivalent moment criteria (Sections~\ref{sec:transfer}, \ref{sec:potts}--\ref{sec:infrared}).} Here $B_n=(n^3\chi_n)^{1/2}$, $U_n=\sum_{x\in Q_n} Z_x$, $M_n=B_n^{-1}\max_C|C\cap Q_n|$, and ``Target'' refers to the full spatial $\OO(3)$ field-law invariance and lattice estimates \eqref{eq:defect},\,\eqref{eq:rawdiff}.}
+\label{tab:criteria}
+\renewcommand{\arraystretch}{1.18}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{22mm}>{\raggedright\arraybackslash}p{20mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Criterion} & \textbf{Models} & \textbf{Scales} & \textbf{Relation to the conclusions} \\
+\midrule
+Weighted block bound \eqref{eq:blockbound} (Prop.~\ref{prop:transfer}) & Sphere (any $N$) \& Free Potts & Observed scales $\mathcal N$ & Sufficient for Target; equivalent to weighted max cluster \eqref{eq:large} for Potts (Prop.~\ref{prop:largest}) and to two-auxiliary-spin test (Prop.~\ref{prop:probes}) \\[3pt]
+One-box unweighted \eqref{eq:endpointbox} (Thm.~\ref{thm:endpoint}) & Sphere (any $N$) \& Free Potts & Observed scales $\mathcal N$ & Sufficient for Target; for Potts $\Leftrightarrow$ largest cluster bound \eqref{eq:maxlimsup} \\[3pt]
+Single local field strength (Cor.~\ref{cor:tilt}) & Sphere (any $N$) \& Free Potts & Uniform over $\mathcal N$ & $\Leftrightarrow$ uniform version of \eqref{eq:endpointbox}; for Potts $\Leftrightarrow$ $\sup_n \E e^{aM_n}<\infty$ \eqref{eq:potts-expmax} \\[3pt]
+Two-box disconnection \eqref{eq:twobox} (Thm.~\ref{thm:twobox}) & Free Potts ($q\ge2$) & All dyadic scales & $\Leftrightarrow$ uniform \eqref{eq:endpointbox} $\Leftrightarrow$ $\sup_n \E e^{aM_n}<\infty$ \eqref{eq:potts-expmax} \\[3pt]
+Conditional quantile (Lemma~\ref{lem:quantile}) & Sphere \& Free Potts & All dyadic scales & Sufficient (gives sub-Gaussian $\gamma=1/2$ in Prop.~\ref{prop:cubes}); for Potts $\Leftrightarrow$ wired one-arm bound $r^3\alpha(r)^2\le C\chi_r$ \eqref{eq:arm} (Prop.~\ref{prop:arm}) \\[3pt]
+Uniform pressure \eqref{eq:pressure} (Prop.~\ref{prop:pressure}) & Sphere \& Free Potts & All dyadic scales & Sufficient for \eqref{eq:blockbound} with $\sqrt p$ in place of $p$ \\[3pt]
+Quadratic susceptibility $\chi_n\ge\delta n^2$ (Prop.~\ref{prop:infrared-input}) & Even periodic sphere ($a_n\to0$) \& Free Potts ($\beta\le\beta_c$) & Scales with $\chi_n\ge\delta n^2$ & Sufficient for \eqref{eq:blockbound} via Fr\"ohlich--Simon--Spencer infrared domination \eqref{eq:infrared-input} \\
+\bottomrule
+\end{tabularx}
+\end{table}

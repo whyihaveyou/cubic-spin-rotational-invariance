@@ -1,0 +1,53 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm]
+  % Fundamental domain 0 <= h <= 2L and the strips (-q,0), (0,q)
+  \fill[slatelight] (0,-14) rectangle (64,15);
+  \fill[inklight] (0.4,-14) rectangle (15.6,15);
+  \fill[accentlight] (-15.6,-14) rectangle (-0.4,15);
+
+  % Axes
+  \draw[->, slate] (-24,-14) -- (73,-14) node[right, text=slate] {$h=x_1+x_2$};
+  \draw[->, slate] (-22,-14) -- (-22,19) node[above, text=slate] {$x_1-x_2$};
+
+  % Levels of qZ (dashed) and the two cuts (solid)
+  \foreach \x in {-16,16,48} \draw[slate!70, dashed] (\x,-14) -- (\x,15);
+  \foreach \x in {0,32,64} {
+    \draw[ink, very thick] (\x,-14) -- (\x,16);
+    \node[ink, above] at (\x,16) {\scriptsize cut};
+  }
+  \foreach \x/\l in {-16/{-q},0/0,16/q,32/L,48/{L+q},64/{2L}} {
+    \draw[slate] (\x,-14) -- (\x,-15.2);
+    \node[slate, below] at (\x,-15.2) {$\l$};
+  }
+
+  % F and its mirror image
+  \fill[sage!25, draw=sage, semithick, rounded corners=1.5pt] (0.6,5) rectangle (6,11);
+  \node[sage] at (3.3,8) {$F$};
+  \fill[sage!12, draw=sage, dashed, rounded corners=1.5pt] (-6,5) rectangle (-0.6,11);
+  \node[sage] at (-3.3,8) {$\theta F$};
+
+  % B and theta B
+  \draw[->, ink, thick] (1,4.4) to[out=-60, in=110] (7,-3.4);
+  \node[ink, right] at (5.5,1.5) {$\tau_{2re_1}$};
+  \fill[ink!22, draw=ink, thick, rounded corners=1.5pt] (3,-10) rectangle (13,-4);
+  \node[ink] at (8,-7) {$B$};
+  \fill[accent!22, draw=accent, thick, rounded corners=1.5pt] (-13,-10) rectangle (-3,-4);
+  \node[accent] at (-8,-7) {$\theta B$};
+
+  % Translates of B in the other strips
+  \foreach \dx in {16,32,48} {
+    \fill[ink!8, draw=ink!55, rounded corners=1.5pt] ({3+\dx},-10) rectangle ({13+\dx},-4);
+    \node[ink!70] at ({8+\dx},-7) {$\tau_zB$};
+  }
+
+  % Braces
+  \draw[decorate, decoration={brace, amplitude=3pt}, ink] (0.4,22.5) -- (15.6,22.5)
+    node[midway, above=2pt, text=ink] {$0<h<q$};
+  \draw[decorate, decoration={brace, amplitude=4pt}, slate] (0,30) -- (64,30)
+    node[midway, above=3pt, text=slate] {one period $2L$ in $h$, with $L\in q\Z$};
+\end{tikzpicture}
+\caption{\textbf{Face-diagonal mirror on an adapted torus (Proposition~\ref{prop:oblique}).}
+The mirror is $\theta(x_1,x_2,x_3)=(-x_2,-x_1,x_3)$. The torus with periods $L(e_1+e_2)$, $L(e_1-e_2)$ and $Le_3$ fixes the site layers $h\equiv0$ and $h\equiv L$ modulo $2L$, which serve as the two cuts. Shifting $(\theta F)F$ by $2re_1$, with $2r>H=\max_{\supp F}h$ and $q>2r+H$, places $B=-\tau_{2re_1}((\theta F)F)$ inside the strip $0<h<q$. For $L\in q\Z$ every $q\Z^3$-translate of $B$ or $\theta B$ lies between two consecutive levels of $q\Z$ and crosses neither cut, so the tilted torus law $\pi_t$ stays reflection positive.}
+\label{fig:torus}
+\end{figure}

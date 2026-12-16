@@ -1,0 +1,611 @@
+\section{Sphere spins in arbitrary internal dimension}\label{sec:gnsummable}
+We now prove parts (i) and (ii) of Theorem~\ref{thm:generalN}. Let $N\ge1$ and consider a ferromagnetic limit as in Section~\ref{sec:oblique}. These states retain the internal $\OO(N)$ invariance of the finite graphs. Write $\omega_N$ for uniform probability on $\mathbb S^{N-1}$.
+
+\subsection{A star comparison}
+Write $X_x=S_x^1$, $D_{xy}=S_x\cdot S_y$ and put
+\[
+ Z(t)=\int e^{t s^1}\dd\omega_N(s),\qquad u_N(t)=Z'(t)/Z(t).
+\]
+Write $u=u_N(\beta)$. We have $u_N(0)=0$ and, for $t>0$,
+\[
+ Z(t)=\sum_{l\ge0}\frac{t^{2l}}{2^l l!\,N(N+2)\cdots(N+2l-2)},\qquad
+ u_N(t)=\frac{I_{N/2}(t)}{I_{N/2-1}(t)},
+\]
+with the empty product equal to one and $I_\nu$ the modified Bessel
+function of the first kind. Comparing coefficients in $Z'(t)/t$ and
+$Z(t)/N$ gives $u_N(t)<t/N$ for $t>0$. Thus $5u<1$ holds in particular
+for $0\le\beta\le N/5$.
+
+\begin{lemma}[Star comparison]\label{lem:gnstar}
+In a finite zero-field ferromagnet suppose $x$ has exactly six neighbours
+with all six couplings equal to $\beta>0$. For any product $F$ of first coordinates
+at sites other than $x$, with repetitions allowed,
+\begin{equation}\label{eq:gnstar}
+ D_6\,\E[X_x F]\le\sum_{y\sim x}\E[X_y F],
+ \qquad D_6=1/u+5u .
+\end{equation}
+Label the neighbours $x+j$ by $j\in\mathcal D=\{\pm e_1,\pm e_2,\pm e_3\}$.
+For each perpendicular pair $j,k$ suppose there is a square
+$x,x+k,x+k+j,x+j,x$ whose two sides away from $x$ also have coupling
+$\beta$. Then \eqref{eq:gnstar} holds with
+\begin{equation}\label{eq:sq}
+ D_{\rm sq}=D_6+\frac{20h u^3}{3(u+h)+10u^3},\qquad h=u_N'(\beta)/u .
+\end{equation}
+Under the same square assumption we can use $D_+$, and with a further
+detour on each outer side we can use $D_*$. More precisely, set
+\[
+ r=\frac{u^3}{u+h},\qquad w=u+\frac{hr}{1+r},\qquad
+ R=\frac{uw^2}{u+h},\qquad d(s)=\frac{20s+12s^2}{3+10s+3s^2} .
+\]
+The two improved constants are
+\begin{equation}\label{eq:gnstarplus}
+ D_+=D_6+h\,d(r),\qquad D_*=D_6+h\,d(R).
+\end{equation}
+For $D_*$ assume that each outer side has a simple three-edge path joining
+its endpoints, avoiding that side and $x$, with all three couplings equal to
+$\beta$. The paths may overlap. For $\beta>0$ we have
+$D_*>D_+>D_{\rm sq}>D_6$. All four comparisons hold at every site of
+a ferromagnetic limit (see Figure~\ref{fig:star}).
+\end{lemma}
+
+\input{figures/fig_star}
+
+\begin{proof}
+At a vertex with $2l$ coordinate slots, the uniform sphere integral is
+\[
+ \int\prod_{i=1}^{2l}s^{a_i}\dd\omega_N(s)
+ =\frac{\sum_\pi\prod_{ij\in\pi}\one_{\{a_i=a_j\}}}
+ {N(N+2)\cdots(N+2l-2)},
+\]
+where $\pi$ runs over perfect matchings of the labelled slots. This follows
+by writing a standard Gaussian vector as its independent length and
+direction. Odd integrals vanish. In particular, expanding the bond
+exponentials in coordinates gives nonnegative expectations of coordinate
+monomials and $g\ge0$. The series for $Z$ gives
+\begin{equation}\label{eq:gnode}
+ Z''(t)+\frac{N-1}{t} Z'(t)=Z(t),\qquad
+ h(t):=\frac{u_N'(t)}{u_N(t)}=\frac1{u_N(t)}-\frac{N-1}{t}-u_N(t)>0
+ \quad(t>0).
+\end{equation}
+Indeed $u_N'(t)$ is a tilted variance and $0<u_N(t)<1$ for $t>0$.
+
+We first record a one-edge inequality for an \emph{unnormalized} integral
+$H$ with a product of dot products inserted. Expand the bond exponentials
+in powers of their dot products. We may prescribe the parities of the
+powers on any subset of edges. Each such integral is nonnegative by the
+coordinate expansion. Suppose the power from the exponential on
+$ab$ has parity $\epsilon\in\{0,1\}$ and write $t=J_{ab}>0$. Then
+\begin{equation}\label{eq:gnedge}
+ \partial_t H\ge \big(u_N(t)+\epsilon h(t)\big)H .
+\end{equation}
+To see this, fix the powers on the other edges. Integrate all spins except
+$S_a,S_b$ using the sphere formula. The result, apart from the exponential
+on $ab$ with its parity restriction, is a polynomial in $q=D_{ab}$ with
+nonnegative coefficients. Each closed chain of contracted indices contributes
+$N$, and each chain ending at the retained spins contributes $1$ or $q$.
+The prior law of $q$ is that of $s^1$. A monomial $q^m$ therefore gives
+zero if $m$ and $\epsilon$ have different parity, and $Z^{(m)}(t)$ otherwise.
+All expansions and their first derivatives converge absolutely on bounded
+coupling intervals.
+
+For even $m$ the logarithmic derivative of $Z^{(m)}(t)$ is the mean of
+$\rho\tanh(t\rho)$ under the $\rho^m\cosh(t\rho)$ tilt of the law of $\rho=|s^1|$.
+For odd $m$ it is the mean of $\rho\coth(t\rho)$ under the $\rho^m\sinh(t\rho)$ tilt,
+using the continuous extension at zero. Both functions of $\rho$ are increasing,
+the latter since $\sinh(2t\rho)\ge 2t\rho$.
+Increasing $m$ by two tilts by $\rho^2$, so the one-variable covariance
+inequality gives the minima at $m=0$ and $m=1$, respectively. These minima
+are $Z'/Z=u_N(t)$ and $Z''/Z'=u_N(t)+h(t)$. This proves \eqref{eq:gnedge}.
+
+By internal rotation invariance we may replace the common first direction
+in $X_xF$ by a uniform direction and average. For even total order the
+sphere formula gives a positive multiple of a sum of terms $D_{xz}P$,
+where $z\ne x$ and $P$ is a product of dot products avoiding $x$.
+Replacing the distinguished $x$ by $y$ gives the identical sum with
+$D_{yz}$ in place of $D_{xz}$, even if labels coincide. Odd orders vanish.
+Let $A$ and $B$ be the unnormalized integrals with insertions $D_{xz}P$
+and $\sum_{y\sim x}D_{yz}P$, respectively. Vary only the common coupling
+of the six incident edges. Then
+\begin{equation}\label{eq:gnradial}
+ B=A'+\frac{N-1}{\beta}A .
+\end{equation}
+Indeed, put $L=\sum_{y\sim x}S_y$. Integration at $x$ replaces its part
+of $A$ by $Z'(\beta|L|) L\cdot S_z/|L|$ and that of $B$ by
+$Z(\beta|L|) L\cdot S_z$. Apply \eqref{eq:gnode}, with continuity at $L=0$.
+
+Split $A$ according to the six power parities. Each nonzero term has an
+odd number $b$ of odd powers, since the insertion supplies one slot at
+$x$. For each fixed parity pattern apply \eqref{eq:gnedge} to the six
+couplings separately and add. Its derivative along the common coupling is
+at least $6u+b h(\beta)$ times its nonnegative integral. Thus
+$A'\ge(6u+h(\beta))A$. Equations \eqref{eq:gnode} and \eqref{eq:gnradial}
+give $B\ge(1/u+5u)A$. Dividing both sides by the same partition function
+proves \eqref{eq:gnstar}.
+
+\paragraph{A detour on one edge.}
+Write $h=h(\beta)$. Summing \eqref{eq:gnedge} over the two parities
+gives $\partial_t H\ge u_N(t)H$ for an unrestricted edge.
+For a product $Q$ of dot products and ferromagnetic bond factors, possibly
+with specified power parities, write $I$ for integration under the product
+of the uniform spin measures. We use
+\[
+ I(QD_{ab})\ge I(QD_{ac}D_{cb}).
+\]
+Indeed, by rotation invariance fix $S_c$ to the first coordinate vector.
+The difference inserts $\sum_{l=2}^N S_a^l S_b^l$, and every coordinate
+monomial in the expansion has nonnegative integral. Iteration permits
+replacement of a dot product by the product along any simple path between its
+endpoints. The comparison is made after integration.
+
+Suppose $ab$ and a three-edge detour around it have unrestricted
+exponentials with coupling $\beta$. Keep all other insertions and parity
+restrictions. Split $H=H_0+H_1$ according to the power parity on $ab$
+and let $\partial$ vary only its coupling. Differentiating the odd part
+inserts $D_{ab}$ against the even factor. Replace this dot product by
+the three along the detour and apply the unrestricted one-edge bound
+successively, retaining the other insertions at each step. Thus
+$\partial H_1\ge u^3 H_0$. By \eqref{eq:gnedge},
+\[
+ L=\frac{\partial H_1-uH_1}{h}\ge H_1,\qquad
+ (u+h)L\ge\partial H_1\ge u^3H_0 .
+\]
+It follows that $L\ge\max\{H_1,rH_0\}\ge rH/(1+r)$, so
+\begin{equation}\label{eq:gndetour}
+ \partial H\ge uH+hL\ge wH .
+\end{equation}
+This argument allows additional dot products even on the four edges
+involved. Only the powers from their exponentials must be unrestricted
+before the split.
+
+\paragraph{Odd incident edges.}
+Let $A_T$ be the part of $A$ with odd incident powers exactly in the
+set $T$ of signed directions. Write $A_b=\sum_{|T|=b}A_T$ for
+$b=1,3,5$. Let $\partial_j$ differentiate in the individual coupling in direction $j$ before setting all six couplings equal. For $j\in T$ set
+\[
+ L_{T,j}=\frac{\partial_j A_T-u A_T}{h} .
+\]
+Equation~\eqref{eq:gnedge} gives $L_{T,j}\ge A_T$ and hence
+$(u+h)L_{T,j}\ge\partial_j A_T$. Use $(v,s)=(u,r)$ with the squares
+alone and $(v,s)=(w,R)$ with the additional detours. For perpendicular
+$j,k\in T$ we claim
+\begin{equation}\label{eq:gnremove}
+ \partial_j A_T\ge uv^2 A_{T\setminus\{j,k\}},\qquad
+ L_{T,j},L_{T,k}\ge s A_{T\setminus\{j,k\}} .
+\end{equation}
+In fact differentiating the odd factor on $j$ inserts $D_{x,x+j}$
+and leaves its even factor. Replace this dot product by the three along
+$x,x+k,x+k+j,x+j$. Remove the two outer insertions in succession, using
+the unrestricted bound or \eqref{eq:gndetour} on each, for a factor $v^2$.
+Since the detours avoid $x$, none of their exponentials is restricted.
+Each application leaves the remaining bond factors intact. The inserted
+dot on $k$ times its odd factor is the derivative of its even factor,
+so \eqref{eq:gnedge} gives the last factor $u$. Interchanging $j,k$
+gives the bound for both $L$'s.
+
+\paragraph{Counting triples and five-element sets.}
+The even edges give at least $u A_T$ each. Hence
+\[
+ \Gamma:=\frac{A'-(6u+h)A}{h}
+ \ge\sum_{|T|\in\{1,3,5\}}\left(\sum_{j\in T}L_{T,j}-A_T\right) .
+\]
+The singleton terms are nonnegative. A triple $T$ and its complement
+have the same number $c$ of perpendicular pairs. The twelve triples
+containing an opposite pair have $c=2$, and the other eight have $c=3$.
+Let $B_c$ be the sum of $A_T$ over triples of type $c$.
+Average uniformly over the $c$ pairs in each triple. Use
+\eqref{eq:gnremove} for both members and $L_{T,i}\ge A_T$ for the
+remaining direction $i$. The total weight of each singleton in these
+averages is $a_2=12/6=2$ or $a_3=8/6=4/3$, by signed permutations of the
+directions. Only the incidence counts use symmetry. Together with
+$L_{T,j}\ge A_T$ for all three members, this gives a contribution of at
+least $2\max\{B_c,a_c s A_1\}$ for each type.
+
+In a five-element set $T$ the eight perpendicular pairs have degrees
+$4,3,3,3,3$ at the five directions. Sum \eqref{eq:gnremove} over both
+members of each pair and add the four missing terms, each at least $A_T$.
+Dividing by four gives
+\[
+ \sum_{j\in T}L_{T,j}-A_T
+ \ge \frac{s}{2}\sum_{\{j,k\}\subset T,\ j\perp k} A_{T\setminus\{j,k\}} .
+\]
+Each triple of type $c$ occurs $c$ times, once for each perpendicular
+pair in its complement. The left side is also at least $4A_T$. Thus
+\begin{equation}\label{eq:gnincidence}
+ \Gamma\ge 2\sum_{c=2,3}\max\{B_c,a_c s A_1\}
+     +4\max\left\{A_5,\frac{s}{8}(2B_2+3B_3)\right\} .
+\end{equation}
+For $s=r$, retaining only $4A_5$ in the last term gives the square
+bound. Indeed with $a=10r/3$ we get
+$\Gamma\ge2\max\{A_3,aA_1\}+4A_5\ge 2aA/(1+a)$, yielding
+\eqref{eq:sq} by \eqref{eq:gnradial}.
+
+To use both terms, first note that $0<r<R\le u^2<1$. In fact with
+$q=h/u$ we have
+\[
+ e:=w/u-1=\frac{u^2q}{1+q+u^2}\le\frac{q}{2+q},\qquad
+ (1+e)^2\le1+q,\qquad R=r(1+e)^2 .
+\]
+Put $\eta=d(s)$ and $b_c=\eta-(4-\eta)cs/8$. We have $0<\eta<2$ and
+$\eta/(4-\eta)=s(5+3s)/(3+5s)\ge s$, so $0\le b_c\le2$.
+Bound the last term of \eqref{eq:gnincidence} below by
+$\eta A_5+(4-\eta)s(2B_2+3B_3)/8$. For each other maximum use
+$2\max\{B_c,z\}\ge b_c B_c+(2-b_c)z$. The coefficient of each $B_c$
+is now $\eta$. Since $a_2+a_3=10/3$ and $2a_2+3a_3=8$, we obtain
+\[
+ \Gamma-\eta A\ge\left[-\eta+(2-\eta)\tfrac{10}{3}s+(4-\eta)s^2\right]A_1=0 .
+\]
+Equations \eqref{eq:gnode} and \eqref{eq:gnradial} now give
+$B\ge(D_6+h\,d(s))A$. The function
+$d(s)=2s/(3+s)+6s/(1+3s)$ is strictly increasing and exceeds
+$20s/(3+10s)$ for $s>0$, proving the strict comparisons.
+
+On the cubic lattice translate each outer side by one step along the
+third axis perpendicular to its square and join corresponding endpoints.
+These detours lie in $x+[-1,1]^3$. For passage to the limit correct the
+couplings on the six incident edges, the outer sides and these detours
+at a fixed center. Delete all further couplings incident to the center.
+These changes have vanishing total size by row convergence at the
+finitely many vertices involved. If the total absolute
+change is $\delta$, the normalized density ratio lies between
+$e^{-2\delta}$ and $e^{2\delta}$. As $\delta\to0$ the change in any
+bounded local expectation tends to zero. This proves the assertion for
+each fixed list in the limiting state.
+\end{proof}
+
+\subsection{Explicit high-temperature intervals}
+Set $D_6=D_{\rm sq}=D_+=D_*=+\infty$ at $\beta=0$. The function $u_N$
+increases continuously from zero to one, the latter limit following by
+concentration of the tilted measure on caps about the first axis.
+
+\begin{corollary}\label{cor:sqrange}
+Let $u_N(\beta_N)=1/5$. Then $D_{\rm sq}>6$ throughout $0\le\beta\le\beta_N+N/(20N+400)$.
+\end{corollary}
+\begin{proof}
+For $0<\beta<\beta_N$ use $u(D_6-6)=(1-u)(1-5u)$. It remains to check the interval
+starting at $\beta_N$. Write $t=\beta$, $u=u_N(t)$, $g_0=t u'/u$ and
+$b=(1-u^2)/(1+u^2)$. The one-site differential equation gives
+\[
+ g_0'=\frac{1+u^2}{u}(b-g_0),\qquad b'<0 .
+\]
+Since $g_0$ and $b$ both tend to one at zero, $b<g_0<1$ for $t>0$.
+Indeed the linear equation for $g_0-b$ has positive forcing $-b'$.
+Start at $\epsilon>0$ and let $\epsilon\downarrow0$, using that the
+initial difference is multiplied by a factor at most one. Hence
+$u'\le u/t\le1/N$ and $t(1-u^2)=(N-1+g_0)u\le Nu$. Throughout this
+interval,
+\[
+ 1/5\le u\le 1/5+1/(20N+400)\le17/84,\qquad
+ h>\frac{(1-u^2)^2}{Nu(1+u^2)}>4.3/N .
+\]
+The gain $20hu^3/(3u+3h+10u^3)$ increases in each of $h,u$ separately.
+Consequently
+\[
+ \begin{aligned}
+ D_{\rm sq}-D_6 &\ge\frac{0.688}{0.68N+12.9}>\frac1{N+20},\\
+ 6-D_6 &=\frac{(1-u)(5u-1)}u\le20(u-1/5)\le\frac1{N+20} .
+ \end{aligned}
+\]
+This proves the claim.
+\end{proof}
+
+\begin{corollary}[Extended high-temperature range]\label{cor:gnstarrange}
+For every finite $N\ge1$ the first positive solutions $t_{\rm sq},t_+,t_*$
+of $D_{\rm sq}=6$, $D_+=6$, $D_*=6$, respectively, exist and satisfy
+\begin{equation}\label{eq:gnstarrange}
+ \beta_N+\frac{N}{20N+400}<t_{\rm sq}<t_+<t_*<u_N^{-1}(21/100) .
+\end{equation}
+We have $D_*>6$ on $[0,t_*)$. In particular each row of
+Table~\ref{tab:gnstar} certifies the entire closed interval $[0,t]$
+in that dimension, with $D_{\rm sq}(t)<D_+(t)<6$ at its right endpoint (illustrated for $N=5$ in Figure~\ref{fig:starplot}).
+\end{corollary}
+
+\input{figures/fig_star_plot}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Certified endpoints.} The last three columns bound
+$10^8(D(t)-6)$ for the indicated comparison constants.}\label{tab:gnstar}
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & $t$ & $D_{\rm sq}$ (upper) & $D_+$ (upper) & $D_*$ (lower) \\
+\midrule
+  5 & 1.0428  & $-281628$ & $-262057$ & $30264$ \\
+  6 & 1.2526  & $-273181$ & $-251462$ & $17286$ \\
+ 10 & 2.0912  & $-214954$ & $-187875$ & $10256$ \\
+ 20 & 4.1836  & $-129147$ &  $-99023$ & $9421$ \\
+100 & 20.8685 &  $-26352$ &   $-9935$ & $1624$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+We show that all three constants decrease strictly up to $u=21/100$.
+By the proof of Corollary~\ref{cor:sqrange}, $g_0'<0$, so $h=g_0/t$
+decreases as $u=u_N(t)$ increases. Each gain over $D_6$ is $h f(s)$,
+where $(f,s)$ is $(d_{\rm sq},r)$, $(d,r)$ or $(d,R)$, with
+$d_{\rm sq}(s)=20s/(3+10s)$. Both functions vanish at zero, are increasing
+and concave, and have derivative $20/3$ at zero. For $d$ use the sum of
+two fractions in the proof of Lemma~\ref{lem:gnstar}. In particular
+$s f'(s)\le f(s)$ and $0<f'(s)\le20/3$.
+
+Treat $u,h$ as independent variables. Write $s=r(1+e)^2$ with $e=0$
+for $s=r$ and $e=u^2h/(u+h+u^3)$ for $s=R$. Since $\partial_h e\ge0$,
+\[
+ \partial_h s\ge-\frac{s}{u+h},\qquad
+ \partial_h(h f(s))\ge f(s)-\frac{h}{u+h}s f'(s)\ge0 .
+\]
+Also $e\le u^2$, $\partial_u e\le2u$ and $\partial_u r\le3u^2/(u+h)$.
+Thus $h\partial_u s\le u^2(1+u^2)(3+7u^2)$. Along the curve $h=h(t)$
+each of the three constants satisfies
+\[
+ \frac{\dd D}{\dd u}\le 5-u^{-2}+\frac{20}{3}u^2(1+u^2)(3+7u^2)<0
+ \qquad (0<u\le21/100),
+\]
+as is seen by evaluating the increasing upper bound at $21/100$.
+At that endpoint $hr\le u^3$ gives
+\[
+ D_*\le 1/u+5u+\tfrac{20}{3}u^3(1+u^2)^2<59/10 .
+\]
+Continuity, the strict comparisons and Corollary~\ref{cor:sqrange}
+prove \eqref{eq:gnstarrange}.
+
+To reproduce Table~\ref{tab:gnstar}, take each decimal $t$ as an exact
+rational number. Put $a_0=1$ and
+\[
+ \frac{a_{k+1}}{a_k}=\frac{t^2}{2(k+1)(N+2k)},\qquad
+ S=\sum_{k=0}^{24}a_k,\qquad B=\sum_{k=0}^{24}\frac{a_k}{N+2k},\qquad
+ T=\frac{a_{25}}{1-a_{26}/a_{25}} .
+\]
+The ratios decrease and $a_{26}/a_{25}<1$. Thus $T$ bounds the tail of
+$Z(t)=\sum a_k$, and $T/(N+50)$ bounds that of
+$Z'(t)/t=\sum a_k/(N+2k)$. In each row we obtain
+\[
+ 0<u_-:=\frac{tB}{S+T}\le u\le u_+:=\frac{t(B+T/(N+50))}{S}<21/100 .
+\]
+Set
+\[
+ h_\pm=1/u_\mp-u_\mp-(N-1)/t,\qquad
+ r_\pm=\frac{u_\pm^3}{u_\mp+h_\mp},\qquad
+ R_-=\frac{u_-}{u_++h_+}\left(u_-+\frac{h_-r_-}{1+r_-}\right)^2 .
+\]
+By \eqref{eq:gnode}, $0<h_-\le h\le h_+$ in each row, hence
+$r_-\le r\le r_+$ and $R_-\le R$. Since $D_6$ decreases in this range, upper bounds for
+$D_{\rm sq},D_+$ are $1/u_-+5u_-+h_+f(r_+)$ with $f=d_{\rm sq},d$,
+respectively. A lower bound for $D_*$ is $1/u_++5u_++h_-d(R_-)$. Subtract
+six, multiply by $10^8$ and round upper bounds up and lower bounds down.
+Strict decrease now gives the assertion on each closed interval.
+\end{proof}
+
+\subsection{A walk bound at all orders}
+\begin{proposition}\label{prop:gnwalk}
+In a ferromagnetic limit with $D_*>6$, let $P_{\rm rw}$ be the transition
+matrix of simple random walk on $\Z^3$ and put
+\[
+ \lambda=6/D_*,\qquad K=\sum_{r\ge0}\lambda^r P_{\rm rw}^r .
+\]
+One may also use any of $D_6,D_{\rm sq},D_+$ in place of $D_*$ whenever
+that constant exceeds six.
+For arbitrary unit vectors $b_i$ and possibly repeated sites,
+\begin{equation}\label{eq:gnwalk}
+ \left|\E\prod_{i=1}^{2k}(b_i\cdot S_{x_i})\right|
+ \le\sum_\pi\prod_{ij\in\pi}K(x_i,x_j) .
+\end{equation}
+In particular $g$ decays exponentially and, for any real finitely supported
+coefficients and $p\ge2$,
+\begin{equation}\label{eq:gnblock}
+ \left\|\sum_x c_x S_x^j\right\|_p
+ \le \sqrt{\frac{p+2}{1-\lambda}}\left(\sum_x c_x^2\right)^{1/2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By assumption $0\le\lambda<1$. For a list $A$ let
+$M_A(x)=\E[X_x\prod_{i\in A} X_{x_i}]$. It takes values in $[0,1]$.
+Off the list use Lemma~\ref{lem:gnstar} with \eqref{eq:gnstarplus}.
+At $x=x_j$ remove the factor
+$X_x^2$ for an upper bound, since $1-X_x^2=\sum_{a>1}(S_x^a)^2$ and
+coordinate monomials have nonnegative expectations. Hence
+\[
+ M_A\le\lambda P_{\rm rw}M_A+
+ \sum_{j\in A}\one_{\{x_j\}}\,\E\prod_{i\in A\setminus\{j\}} X_{x_i}.
+\]
+At $\beta=0$ this holds with $\lambda=0$ by deleting the incident
+couplings at the center as in the lemma, which makes its spin independent
+and uniform. Iteration leaves a remainder bounded by $\lambda^r$ after
+$r$ steps. Induction on the list length now gives \eqref{eq:gnwalk}
+for first coordinates. In finite volume, expanding the bonds and pairing
+at vertices expresses a general directional moment as a sum with
+nonnegative coefficients times products of scalar products of paired end
+directions. Replacing these scalar products by one bounds the absolute
+value by the first-coordinate moment. This comparison passes to the limit.
+
+Each row sum of $K$ equals $(1-\lambda)^{-1}$ and for $\lambda>0$,
+$K(x,y)\le\lambda^{|x-y|_1}/(1-\lambda)$. In particular
+$g(z)\le N K(0,z)$. For the $2k$-th moment of a linear combination,
+apply \eqref{eq:gnwalk} with $|c_x|$. Each pair contributes at most
+$(1-\lambda)^{-1}\sum c_x^2$ by the row sum. The number of matchings is
+$(2k-1)!!\le(2k)^k$. Taking the least even integer at least $p$ proves
+\eqref{eq:gnblock}.
+\end{proof}
+
+For $D_*>6$, in particular throughout the ranges of Corollaries~\ref{cor:sqrange}
+and~\ref{cor:gnstarrange}, \eqref{eq:gnblock} implies \eqref{eq:blockbound}
+since $\chi_n\ge1$. It also bounds the normalized box norm in
+\eqref{eq:endpointbox} by $\sqrt{27(p+2)/(1-\lambda)}$, since
+$|Q_n|\le27n^3$. At $D_*=6$ the remainder bound $\lambda^r$ no longer
+tends to zero.
+
+\subsection{Summable correlations}
+The next theorem uses only stationarity and the finite zero-field
+ferromagnetic approximation. The condition on $D_*$ is needed only for
+the application of Proposition~\ref{prop:gnwalk}.
+
+\begin{theorem}[White-noise mixture]\label{thm:gnnoise}
+Let a ferromagnetic limit satisfy $\chi=\sum_{z\in\Z^3} g(z)<\infty$.
+Let $\mathcal I_S$ denote the translation-invariant events of the spin law.
+Then
+\begin{equation}\label{eq:gnnoise}
+ \Phi_n\ \Longrightarrow\ \sqrt V\,(\mathcal W_1,\ldots,\mathcal W_N),
+ \qquad V=\frac1{N\chi}\sum_{z\in\Z^3}
+          \E[S_0\cdot S_z\mid\mathcal I_S],
+\end{equation}
+where the $\mathcal W_j$ are independent standard real white noises on
+$\R^3$, independent of $V$. The series has nonnegative terms almost surely,
+$V\ge1/(N\chi)$ and $\E V=1/N$. The full sequence converges in law as
+random distributions locally, with convergence of all mixed second moments
+of test evaluations. The limit is spatially $\OO(3)$ invariant. In an
+ergodic state $V=1/N$ almost surely.
+
+If $g$ decays faster than every power then all mixed test moments converge.
+In particular this holds for $D_*>6$ by Proposition~\ref{prop:gnwalk}.
+\end{theorem}
+\begin{proof}
+\emph{A stationary representation by signs.}
+In finite volume condition on the amplitudes $w_x^j=|S_x^j|$. The coordinate
+signs for distinct $j$ then form independent Ising models with couplings
+$J_{xy}w_x^j w_y^j$. A sign at zero amplitude can be chosen independently.
+For signs $\sigma,\tau$ and $b\ge0$ use
+\[
+ e^{b\sigma\tau}=e^b\big(e^{-2b}+(1-e^{-2b})\one_{\{\sigma=\tau\}}\big).
+\]
+Expanding the product gives a partition $\pi_j$ into classes of sites
+joined by the chosen equality constraints. Given all amplitudes and
+partitions, each class in each coordinate carries an independent fair sign.
+
+Record the partitions by their pair indicators on all sites. The space of
+equivalence relations is closed in the compact product of the indicator
+spaces. Take a joint subsequential limit of the amplitudes and these
+relations on lattice windows. On each finite set the conditional sign
+average of a continuous spin test is a continuous function of the restricted
+environment. Thus the same representation holds in the limit, including
+when a connection on a fixed window ran outside that window. If necessary
+average the environment law over translations in growing cubes and take a
+further limit. The sign averaging rule commutes with translations, so the
+spin marginal remains the prescribed stationary law. Denote the resulting
+stationary environment by $\mathcal E$ and its invariant events by
+$\mathcal I_{\mathcal E}$. We have
+\begin{equation}\label{eq:gnclass}
+ H_{x,z}^j:=\E[S_x^j S_{x+z}^j\mid\mathcal E]
+   =w_x^j w_{x+z}^j\one_{\{x\sim_{\pi_j}x+z\}},\qquad
+ \E H_{x,z}^j=g(z)/N .
+\end{equation}
+
+\emph{Conditional variances.}
+For real smooth compactly supported tests $f_j$, the variable
+$\sum_j\Phi_n^j(f_j)$ is conditionally a sum of independent signs with
+coefficients
+\[
+ B_{C,j}=\frac1{\sqrt{n^3\chi_n}}\sum_{x\in C} f_j(x/n)w_x^j,
+ \qquad C\in\pi_j .
+\]
+Its conditional variance satisfies
+\begin{align}
+ \sum_{j,C} B_{C,j}^2
+ &=\frac1{n^3\chi_n}\sum_{j,x,z} f_j(x/n)f_j((x+z)/n)H_{x,z}^j
+ \ \xrightarrow{L^1}\ \sum_j V_j\int_{\R^3} f_j^2 ,\label{eq:gnvariance}\\
+ V_j&=\frac1\chi\sum_z\E[H_{0,z}^j\mid\mathcal I_{\mathcal E}].\notag
+\end{align}
+For fixed $z$ the translated test differs from $f_j(x/n)$ by a uniformly
+vanishing error. The mean ergodic theorem on growing rectangles followed
+by step approximation applies to the weights $f_j^2$. By
+\eqref{eq:gnclass} the expected absolute tail over $|z|_\infty>R$ is bounded
+by $C_f\sum_{|z|_\infty>R}g(z)$ uniformly in $n$, since $\chi_n\ge1$.
+This proves \eqref{eq:gnvariance}, gives $\E V_j=1/N$ and proves convergence
+of the second moments, including mixed ones by polarization.
+
+\emph{No large coefficient.}
+Write $A_{C,j}$ for the same coefficient with $|f_j|$ in place of $f_j$.
+The expected sum of their squares is bounded uniformly in $n$ by the same
+row sum. For one class, the part of $A_{C,j}^2$ with
+$|x-y|_\infty\le R$ is at most
+$C_f(2R+1)^3 n^{-3/2} A_{C,j}$, by summing over $y$ first.
+The maximum of $A_{C,j}$ is bounded in $L^2$. The remaining parts,
+\emph{summed} over all classes and coordinates, have expectation at most
+$C_f\sum_{|z|_\infty>R}g(z)$. Sending $n$ and then $R$ to infinity gives
+$\E\max_{C,j}|B_{C,j}|^2\to0$.
+
+The conditional characteristic function at one is $\prod_{C,j}\cos B_{C,j}$.
+On the event $\max|B_{C,j}|\le1/2$ its logarithm differs from
+$-\tfrac12\sum B_{C,j}^2$ by at most
+$C\max|B_{C,j}|^2\sum B_{C,j}^2$, which tends to zero in probability.
+By boundedness and \eqref{eq:gnvariance} the unconditional characteristic
+function thus tends to $\E\exp(-\tfrac12\sum_j V_j\int f_j^2)$.
+This proves convergence of all finite-dimensional laws. For tightness,
+\eqref{eq:gnclass} gives
+$\E|\sum c_x S_x^j|^2\le(\chi/N)\sum |c_x|^2$.
+On each fixed cube multiply the fields by a smooth cutoff supported in
+its interior and test against the Fourier modes of the cube. Their second
+moments are uniformly bounded, hence the expected squared $H^{-s}$ norm
+is bounded for $s>3/2$. Compact embedding into $H^{-t}$ for $t>s$ and
+exhaustion by cubes give local tightness.
+
+\emph{One variance for all components.}
+For distinct $i,j$, take the same spatial test in the internal directions
+$e_i,e_j,(e_i+e_j)/\sqrt2$. Internal symmetry implies equality of the
+Laplace transforms of $V_i,V_j,(V_i+V_j)/2$. Strict convexity of
+$v\mapsto e^{-v}$ forces $V_i=V_j$ almost surely. Denote the common
+variable by $V$, also for $N=1$.
+
+To identify $V$ from the spin law, average
+$S_x^j S_{x+z}^j-H_{x,z}^j$ over a cube $Q$ for fixed $z$. The conditional
+covariance between summands at $x,y$ vanishes unless the classes are
+distinct within each pair and the unordered pairs of classes agree.
+Accounting for both possible orders bounds its absolute value by
+\[
+ w_x^j w_y^j\one_{\{x\sim_{\pi_j}y\}}
+ +w_x^j w_{y+z}^j\one_{\{x\sim_{\pi_j}y+z\}} .
+\]
+Consequently the second moment of the average is at most
+$2\chi/(N|Q|)$ by \eqref{eq:gnclass}. The two cube averages have the
+same ergodic limit, which proves on the joint space that
+\[
+ \E[S_0^j S_z^j\mid\mathcal I_S]
+ =\E[H_{0,z}^j\mid\mathcal I_{\mathcal E}]\ge0 .
+\]
+Summing over $j,z$ proves the formula in \eqref{eq:gnnoise}. The term
+at $z=0$ gives the asserted lower bound. The limiting characteristic
+function now involves only the common variance and the squared $L^2$
+norms of the tests, giving spatial orthogonal invariance.
+
+\emph{Higher moments.}
+For $2k$ labels the conditional sign average can be nonzero only when
+each class in each coordinate carries an even number of labels. In that
+case there is a matching within those classes. After restoring the
+amplitudes, bound the conditional moment by a sum over matchings of
+equal coordinate labels, using the factor $H_{x_i,x_l-x_i}^{j_i}$ for a
+pair $il$. Each such factor lies in $[0,1]$. H\"older with exponent $k$
+and \eqref{eq:gnclass} give
+\begin{equation}\label{eq:gnfixed}
+ \left|\E\prod_{i=1}^{2k}S_{x_i}^{j_i}\right|
+ \le\sum_\pi\prod_{il\in\pi}\big(g(x_i-x_l)/N\big)^{1/k},
+\end{equation}
+where one may restrict to pairings within each coordinate. If
+$\sum_z g(z)^{1/k}<\infty$, the row sum as in the proof of
+Proposition~\ref{prop:gnwalk} bounds the $2k$-th moments of smeared
+fields uniformly in $n$. Under the stated decay assumption this holds
+for every $k$. H\"older's inequality and uniform integrability then give
+convergence of every mixed test moment. For $D_*>6$ one can also use
+\eqref{eq:gnblock} directly.
+\end{proof}
+
+\begin{corollary}\label{cor:gnseparated}
+Under the faster-than-polynomial decay assumption in
+Theorem~\ref{thm:gnnoise}, the normalized separated lattice moments
+converge locally uniformly to zero, with vanishing angular defect
+\eqref{eq:defect}. For $D_*>6$ they also satisfy the factorial bounds
+\eqref{eq:rawdiff} on forward differences.
+\end{corollary}
+\begin{proof}
+Write $a_n=\chi_n/n^3$ and $F_n(X)=a_n^{-k/2}\E\prod_i S_{x_i}^{j_i}$
+for $k$ labels. Odd moments vanish. If the minimum pair distance is at
+least $\delta n$ with $\delta>0$, use \eqref{eq:gnfixed} and
+$a_n^{-1}\le n^3$. This gives uniform convergence to zero, including
+under simultaneous rotations followed by bounded rounding. For $D_*>6$,
+\eqref{eq:gnwalk} gives $|F_n|\le C n^{3k/2}e^{-cn}$ even at minimum
+distance $\delta n/2$. Thus for any forward coordinate difference of
+order $m=|\alpha|\le\delta n/4$,
+\[
+ n^m|\Delta^\alpha F_n(X)|\le C n^{3k/2}e^{-cn}(2n)^m
+ \le C_1^{m+1}m! .
+\]
+The last inequality uses $(cn/2)^m/m!\le e^{cn/2}$.
+\end{proof}

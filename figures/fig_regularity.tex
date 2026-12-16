@@ -1,0 +1,61 @@
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\panel{(a) A separating cut and a suffix shift}
+\begin{tikzpicture}[x=1mm, y=1mm]
+  % Axes
+  \draw[->, slate] (0,0) -- (64,0) node[below left, text=slate] {$b\cdot x$};
+  \draw[->, slate] (0,0) -- (0,36) node[above, text=slate] {transverse};
+
+  % Empty gap and reflection cut
+  \fill[accentlight] (24,0.4) rectangle (36,31);
+  \draw[accent, dashed] (24,0.4) -- (24,31) (36,0.4) -- (36,31);
+  \draw[ink, very thick] (30,0.4) -- (30,32) node[above, text=ink] {cut};
+  \draw[<->, accent] (24.3,-2.5) -- (35.7,-2.5);
+  \node[accent, below] at (30,-3) {gap $\ge g_0$};
+
+  % Lower group
+  \fill[ink] (8,11) circle (0.8) node[below=0.8mm, text=ink] {$x_1$};
+  \fill[ink] (16,24) circle (0.8) node[above=0.8mm, text=ink] {$x_2$};
+
+  % Upper group and its shift
+  \fill[sage] (41,12) circle (0.8) node[below=0.8mm, text=sage] {$x_3$};
+  \fill[sage] (45,25) circle (0.8) node[above=0.8mm, text=sage] {$x_4$};
+  \draw[->, sage, thick] (42.5,12) -- (52,12) node[right, text=sage] {$+zb$};
+  \draw[->, sage, thick] (46.5,25) -- (56,25) node[right, text=sage] {$+zb$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\panel{(b) Propagation from $I_j$ to $s_j=0$}
+\begin{tikzpicture}[x=1mm, y=1mm]
+  % Disk of holomorphy |s_j| <= 8u and contour |s_j| = 4u
+  \fill[slatelight] (0,0) circle (17);
+  \draw[slate] (0,0) circle (17);
+  \draw[ink, thick, dashed] (0,0) circle (9);
+
+  % Axes
+  \draw[slate!70] (-21,0) -- (21,0) node[right, text=slate] {$\Re s_j$};
+  \draw[slate!70] (0,-19) -- (0,20) node[above, text=slate] {$\Im s_j$};
+
+  % Circle labels outside, with leader lines
+  \draw[slate] (45:17) -- (45:21) node[above right=-0.5mm, text=slate] {$|s_j|=8u$};
+  \draw[ink] (-135:9) -- (-135:21) node[below left=-0.5mm, text=ink] {$|s_j|=4u$};
+
+  % Interval I_j and interpolation nodes
+  \draw[sage, line width=2pt] (1.8,0) -- (6.6,0);
+  \foreach \x in {2.2,3.3,4.4,5.5,6.4} \fill[sage!60!black] (\x,0) circle (0.45);
+  \draw[sage] (4.4,-0.8) -- (11,-11) node[below right=-0.6mm, text=sage] {$I_j$, $l$ nodes};
+
+  % Target point 0 and propagation arrow
+  \fill[accent] (0,0) circle (0.75);
+  \node[accent, below left=0.3mm] at (0,0) {$0$};
+  \draw[->, accent, thick] (4.4,1.2) to[bend right=55] (0.7,1.3);
+\end{tikzpicture}
+\end{minipage}
+\caption{\textbf{Regularity away from collisions (Section~\ref{sec:regularity}).}
+(a) Each pair of points of a configuration in $\mathcal C_k$ is separated by an empty gap of width at least $g_0=1/(\sqrt6(k-1))$ across a plane with a coordinate or face-diagonal normal $b$. Translating the upper group by $zb$ inserts $P(c+z)$ across the cut, which continues the moment holomorphically to a disk in $z$.
+(b) Small suffix shifts $x+\sum_j s_jv_j$ break all coordinate ties for $s_j$ in intervals $I_j$, where the Fourier transform decays rapidly. Lagrange interpolation at $l$ nodes in $I_j$, with remainder on the contour $|s_j|=4u$ inside the disk of holomorphy $|s_j|\le8u$, carries this decay back to $s_j=0$.}
+\label{fig:regularity}
+\end{figure}

@@ -1,0 +1,11 @@
+{
+  "title": "Universal rotational invariance of three-dimensional spin models: manuscript sources and verification scripts",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Manuscript sources, compiled PDF, figures and exact verification scripts. A stationary cubically symmetric random field on R^3 that is reflection positive across the coordinate and face-diagonal planes and satisfies a local exponential moment bound is invariant in law under O(3). Applications give O(3) invariance of all correlations in scaling limits of nearest-neighbour ferromagnets on Z^3, including zero-field periodic limits of Ising, XY, Heisenberg and N=4 sphere spins at every finite inverse temperature.",
+  "creators": [
+    {"name": "Qiu, Zhongpu", "affiliation": "Beijing Normal University; Shanghai Artificial Intelligence Laboratory"}
+  ],
+  "license": "MIT",
+  "keywords": ["rotational invariance", "reflection positivity", "scaling limit", "Ising model", "O(N) model", "Potts model", "three dimensions"]
+}

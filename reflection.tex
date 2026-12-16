@@ -1,0 +1,78 @@
+\section{A reflection argument for local fields}\label{sec:rp}
+We use Euclidean coordinates $(t,y,w)$, with rotations in the first two coordinates. All field labels transform as spatial scalars. All test functions below are smooth and compactly supported, and complex tests are allowed by linearity. The moment hypothesis is formulated so that it survives the local products taken in Section~\ref{sec:contact}.
+
+\begin{theorem}[Separated moments]\label{thm:sep}
+Let $X_j$ be finitely many jointly stationary real random distributions on $\R^3$. Assume invariance under signed coordinate permutations and reflection positivity for all translates of the coordinate and face-diagonal planes. For each bounded box $K$, each fixed integer $r\ge2$ and each component assume
+\begin{equation}\label{eq:mombd}
+ \|X_j(f)\|_r\le C_{r,K}\|f\|_\infty,\qquad \supp f\subset K .
+\end{equation}
+For even $J$ put
+\[
+ A_{j,r,J}(K)=\sup\left\|\prod_{d=1}^J X_j(f_d)\right\|_r^{1/J},
+\]
+where $\|f_d\|_\infty\le1$ and the supports are pairwise disjoint in $K$. Suppose there is a common sequence of even $J\to\infty$ such that for every fixed $K,j,r$,
+\begin{equation}\label{eq:polar}
+ A_{j,r,J}(K)\le J^{o(1)} .
+\end{equation}
+This means an eventual bound by $J^\epsilon$ for each $\epsilon>0$. Then every mixed moment distribution on pairwise distinct points has a real analytic density invariant under simultaneous spatial $\OO(3)$ transformations.
+\end{theorem}
+
+For a plane reflection $\Theta$, reflection positivity here means $\E[(\Theta\overline A)A]\ge0$ for bounded cylinder functions of tests supported in the open positive half-space. Approximation in probability followed by bounded convergence in $L^2$ extends this to bounded local random variables measurable in that half-space. Truncation permits $L^2$ variables. Polynomial observables will be used only at fixed finite degree. By H\"older's inequality and \eqref{eq:mombd} all their required moments exist. On a bounded product box a smooth joint test defines a moment by expanding in a Fourier series after inserting separate smooth cutoffs. Integrating by parts more times than the dimension makes the expansion absolutely summable. In particular the moments are distributions of locally finite order, uniformly in separate translations of unit boxes.
+
+\begin{lemma}[A sufficient condition]\label{lem:sparse}
+Let $L_K(p)$ be the largest over the labels of the supremum of $\|X_j(f)\|_p$ on real tests in $K$ of supremum norm at most one. Suppose these numbers are finite at every fixed order. If on a common sequence of integers $p\to\infty$,
+\begin{equation}\label{eq:sparse}
+ L_K(p)\le p^{1+o(1)}\qquad\text{for each fixed } K,
+\end{equation}
+then \eqref{eq:polar} holds. In particular it suffices that $L_K(p)\le C_K b_p$ for positive numbers $b_p$ with $\sum_{m\ge1}1/b_{2m}=\infty$.
+\end{lemma}
+\begin{proof}
+Take $J$ the largest even integer at most $p/\log p$, passing to a subsequence if necessary. For independent uniform signs $\epsilon_i$,
+\[
+ J!\prod_i X_j(f_i)=\E_\epsilon\left[\left(\prod_i\epsilon_i\right)
+              X_j\left(\sum_i\epsilon_i f_i\right)^J\right].
+\]
+By disjointness the signed sum has supremum norm at most one. For fixed $r$, eventually $rJ\le p$, so $A_{j,r,J}\le 2eL_K(p)/J$ by splitting real and imaginary parts. The series hypothesis implies $b_p\le p^{1+o(1)}$ along a sequence of even integers, since an eventual lower bound by $p^{1+\epsilon}$ would imply convergence.
+\end{proof}
+
+\subsection{Reflection space and bounded insertions}
+Form the Hilbert space $\cH$ by quotient and completion for $(A,B)=\E[(\Theta\overline A)B]$ at $t=0$. Write $[A]$ for the vector and $\mathcal B$ for the complex bilinear continuation of the real inner product. In particular $\|[A]\|\le\|A\|_2$. Translations $P(t)$ into the positive half-space give a strongly continuous self-adjoint contraction semigroup. Indeed on local variables the shifts are symmetric and
+$\|P(t)v\|^2\le\|v\|\|P(2t)v\|$. Iteration and the ordinary $L^2$ bound give contraction, including on null vectors. Strong continuity follows first for bounded continuous functions of smooth tests and then by density. Write $P(t)=e^{-tH}$ with $H\ge0$. It extends contractively and holomorphically to $\Re t>0$. Tangential translations $U(y)$ form a commuting group of isometries. These facts hold for each of the stated normals, using coordinates adapted to it.
+
+\begin{lemma}[A slab]\label{lem:slab}
+A bounded observable $B$ supported strictly between the planes $t=0$ and $t=l$ defines an operator $D_l(B)$ of norm at most $\|B\|_\infty$. On real vectors its form is
+\[
+ \mathcal B([A],D_l(B)[C])=\E[(\Theta A)B(\tau_l C)],
+\]
+where $\tau_l$ moves a positive-side variable by $l$ in the normal direction. For either orientation, applying the corresponding operator to a real-side local vector $[C]$ costs at most $\|B\|_4\|C\|_4$ in norm. Adjacent slabs concatenate, with an intervening $P(t)U(y)$ for a free gap $t$ and displacement $y$.
+\end{lemma}
+\begin{proof}
+On representatives use the map $C\mapsto B\tau_l C$. Its formal adjoint is the same map with $B$ replaced by its conjugate reflected in $t=l/2$, by invariance of the law. Thus $\|DC\|^2\le\|[C]\|\|D^*DC\|$, where norms of representatives on the right are reflection seminorms. For $\|B\|_\infty\le1$ every iterated word has ordinary $L^2$ norm at most $\|C\|_2$. Repeating the argument for $D^*D$ and its successive squares proves contraction on the quotient. The $L^4$ bound follows directly from the representative, as does concatenation. For complex functions one uses the adjoint for the Hermitian form and the transpose for $\mathcal B$.
+\end{proof}
+
+\subsection{Regularity away from collisions}\label{sec:regularity}
+Write $M$ for a moment of $k$ labels, $D=3k$ and $\mathcal C_k$ for the open set of pairwise distinct configurations. Near a fixed configuration, cut a strict gap perpendicular to an allowed unit normal $b$. Let $v$ translate just the upper labels along $b$. For tests $\psi$ supported in a sufficiently small product box about this configuration,
+\begin{equation}\label{eq:translate}
+ z\mapsto\langle M(\cdot+zv),\psi\rangle
+\end{equation}
+for real $z$ extends to a fixed disk about zero. For product tests use the two reflected vectors after moving both groups a fixed distance toward the cut, leaving a positive free gap. Inserting $P(c+z)$, with $c>0$ fixed, gives the extension with a bound by a constant times the product of the test supremum norms. The Fourier expansion above gives a uniform bound by $C\|\psi\|_{C^{\ell_0}}$ for some integer $\ell_0$. The assertion holds uniformly in nearby centers. A simultaneous translation is constant.
+
+We give uniform estimates at minimum separation at least one. All constants below may depend on the number $k\ge2$ of points. For a pair of labels and coordinate $i$, take the largest component $j$ of their difference in absolute value. Use $e_i$ if $i=j$, otherwise $(e_i\pm e_j)/\sqrt2$, choosing the sign that adds absolute values. The two projections differ by at least $1/\sqrt6$ and the chosen normal has $i$-component at least $1/\sqrt2$ in absolute value. Somewhere between those projections there is an empty gap of width at least $g_0=1/(\sqrt6(k-1))$. The corresponding suffix translation changes that coordinate difference. Record such a direction for each pair and coordinate, giving $J=3\binom{k}{2}$ directions $v_j$.
+
+Choose $s_j$ independently uniformly on $[-u,u]$, with $u>0$ so small that $Ju<g_0/100$. After any partial shifts the original cuts retain a fixed margin. For each coordinate difference at $x+\sum s_jv_j$, conditioning on the other parameters gives probability at most $\sqrt2\epsilon/u$ of absolute value less than $\epsilon$. Choosing $\epsilon$ small in terms of $k$ yields a product of parameter intervals $I_j$ of uniformly positive lengths on which all coordinate orderings are fixed with gaps at least $\epsilon/2$. Use a product box of offsets small enough to preserve the new coordinate gaps on the final parameter box and the original cuts throughout all partial shifts. The radii of the disks for \eqref{eq:translate} in the original shift parameters can be taken at least $8u$ by reducing $u$ in advance.
+
+Choose $\psi_q$ as a product of one-dimensional smooth cutoffs on this offset box, equal to one on a smaller fixed box. Derivatives of orders $j\le q$ are bounded by $(Cq)^j$ by convolving intermediate interval indicators with $q$ smooth probability kernels of width $c/q$. Write
+\[
+ L(y,\xi)=\langle M(y+\cdot),\psi_q(\cdot)e^{-i\xi\cdot(\cdot)}\rangle .
+\]
+At the final centers $y=x+\sum s_j v_j$, $s_j\in I_j$, suffix translations in the three coordinate orderings, including common translations, span $\R^D$. Differences of adjacent suffix directions give unit vectors. Choose a suffix direction $v$ with $|\xi\cdot v|\ge |\xi|_\infty/2$. In $L(y+tv,\xi)$ replace $\psi_q$ by $\partial_v^j\psi_q$ to obtain $L_j(t)$. The product-test bound in \eqref{eq:translate} and Leibniz's rule give $|L_j(t)|\le C(Cq)^j$ on a disk of fixed radius. The real derivatives satisfy $L_j'=i(\xi\cdot v)L_j-L_{j+1}$. Cauchy's estimate applied to
+\[
+ (i\xi\cdot v)^q L(y,\xi)=\sum_{j=0}^q\binom qj L_j^{(q-j)}(0)
+\]
+yields $|L(y,\xi)|\le C\min\{1,(Cq/|\xi|_\infty)^q\}$.
+
+In each original shift parameter the uniform complex bound is $C$, because the translation carries both the cutoff and the phase. In a disk of radius $8u$, smallness on $I_j\subset[-u,u]$ propagates to zero with a uniform positive power. Indeed use $l$ equally spaced interpolation nodes in $I_j$. The sum of the absolute Lagrange weights at zero is at most $C_0^l$ by the factorial denominators. The contour remainder at radius $4u$ is at most $C3^{-l}$. Balancing the two terms gives the power bound. Applying this step successively in reverse order gives the preceding Fourier estimate at $x$ with exponent $\eta q$ for a fixed $\eta>0$.
+
+For an order $r$ derivative take $q=\lceil(r+D+2)/\eta\rceil$. Fourier inversion, splitting at $2Cq$, bounds the derivatives on the inner box by $C_1^{r+1}r!$, since the integral is at most $C_2^{r+1}q^{r+D}$. The cutoff equals one there for every $q$. Repeating in units of any fixed lower separation proves real analyticity on $\mathcal C_k$ with uniform bounds at that separation, independent of diameter (see Figure~\ref{fig:regularity}). In particular an identity between two analytic densities on a nonempty open set propagates to all of $\mathcal C_k$, which is connected.
+
+\input{figures/fig_regularity}

@@ -1,0 +1,82 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  x=1mm, y=1mm,
+  base/.style={rectangle, rounded corners=2.5pt, semithick, align=center,
+               inner sep=2.5pt, font=\scriptsize},
+  model/.style={base, draw=sage, fill=sagelight, text width=31mm, minimum height=21mm},
+  cond/.style={base, draw=accent, fill=accentlight, text width=31mm, minimum height=21mm},
+  engbox/.style={base, draw=ink, fill=inklight},
+  final/.style={base, draw=ink, fill=ink, text=white, very thick},
+  arr/.style={-{Stealth[length=2.2mm]}, semithick, draw=ink},
+  tag/.style={font=\scriptsize, text=slate, fill=white, inner sep=1pt},
+  group/.style={font=\scriptsize\bfseries, text=slate, anchor=south west},
+]
+% ---------------- Row 1: model inputs ----------------
+\node[group] at (0,1) {Model inputs (Sections~\ref{sec:limits}--\ref{sec:infrared})};
+\node[model, anchor=north west] (m1) at (0,0)
+  {{\footnotesize\bfseries Sphere, \mbox{$1\le N\le4$}}\\[2pt]
+   Gaussian bound\\(Lemma~\ref{lem:pairing})\\
+   RP in all planes\\(Prop.~\ref{prop:oblique})};
+\node[model, anchor=north west] (m2) at (39.5,0)
+  {{\footnotesize\bfseries Sphere, any $N$}\\[2pt]
+   star bound \mbox{$D_*>6$}\\(Prop.~\ref{prop:gnwalk})\\
+   summable $\chi$\\(Thm.~\ref{thm:gnnoise})};
+\node[model, anchor=north west] (m3) at (79,0)
+  {{\footnotesize\bfseries Free Potts, $q\ge2$}\\[2pt]
+   noncritical or large $q$\\(Sec.~\ref{sec:potts})\\
+   one weighted cluster\\(Prop.~\ref{prop:largest})};
+\node[cond, anchor=north west] (m4) at (118.5,0)
+  {{\footnotesize\bfseries Conditional}\\[2pt]
+   one box \eqref{eq:endpointbox}\\
+   largest cluster \eqref{eq:maxlimsup}\\
+   two boxes \eqref{eq:twobox}\\
+   \mbox{$\chi_n\ge\delta n^2$} (Sec.~\ref{sec:infrared})};
+
+% ---------------- Row 2: lattice bridge ----------------
+\node[engbox, anchor=north, text width=133mm, minimum height=9mm] (block) at (77,-27)
+  {{\footnotesize\bfseries Lattice block moment bound \eqref{eq:blockbound} or one-box bound \eqref{eq:endpointbox}}\\[1pt]
+   together with reflection positivity in site planes and axial bond planes};
+
+\foreach \m in {m1,m2,m3} \draw[arr, draw=sage] (\m.south) -- (\m.south |- block.north);
+\draw[arr, draw=accent] (m4.south) -- (m4.south |- block.north);
+
+% ---------------- Row 3: continuum engine + lattice estimates ----------------
+\node[engbox, anchor=north west, text width=28mm, minimum height=17mm] (reg) at (2,-49)
+  {{\footnotesize\bfseries Regularity}\\[2pt]
+   analytic densities\\off collisions\\(Sec.~\ref{sec:regularity})};
+\node[engbox, anchor=north west, text width=33mm, minimum height=17mm] (ind) at (39,-49)
+  {{\footnotesize\bfseries Angular induction}\\[2pt]
+   odd order: \mbox{$2\mu<4$}\\even order: \mbox{$4\mu<8$}\\and two planes (Sec.~\ref{sec:ang})};
+\node[engbox, anchor=north west, text width=27mm, minimum height=17mm] (diag) at (81,-49)
+  {{\footnotesize\bfseries Collisions}\\[2pt]
+   local quadratic\\observable\\(Sec.~\ref{sec:contact})};
+\node[engbox, anchor=north west, text width=30mm, minimum height=17mm] (raw) at (119,-49)
+  {{\footnotesize\bfseries Pointwise lattice}\\[2pt]
+   angular defect \eqref{eq:defect}\\
+   differences \eqref{eq:rawdiff}\\(Sec.~\ref{sec:raw})};
+
+\begin{scope}[on background layer]
+  \node[rounded corners=4pt, draw=ink!35, dashed, fill=inklight!35, inner sep=2.5mm,
+        fit=(reg)(ind)(diag)] (engine) {};
+\end{scope}
+\node[group, anchor=south west] at (engine.north west) {Continuum engine (Sections~\ref{sec:rp}--\ref{sec:contact})};
+
+\draw[arr] (reg.east) -- (ind.west);
+\draw[arr] (ind.east) -- (diag.west);
+\draw[arr] (block.south -| ind.north) -- node[tag, right=1mm, pos=0.42] {Prop.~\ref{prop:transfer}} (engine.north -| ind.north);
+\draw[arr] (block.south -| raw.north) -- (raw.north);
+
+% ---------------- Row 4: main theorem ----------------
+\node[final, anchor=north, text width=107mm, minimum height=10mm] (main) at ($(engine.south)+(0,-7)$)
+  {\hypersetup{hidelinks}{\footnotesize\bfseries Theorems~\ref{thm:intro} and~\ref{thm:full}: spatial $\OO(3)$ invariance}\\[1pt]
+   of the field law and of all mixed moments, odd and even, including collisions};
+\draw[arr] (engine.south) -- (main.north);
+
+\draw[arr, dashed, draw=slate] (main.east) -| node[tag, pos=0.75, right=0.5mm, align=left]
+  {identifies\\the limit} (raw.south);
+\end{tikzpicture}
+\caption{\textbf{Structure of the proof.}
+Green boxes are unconditional model inputs. The amber box collects the conditional criteria for critical Potts states with $q\ge3$ and sphere spins with $N\ge5$. Each input yields the block bound in the second row. Proposition~\ref{prop:transfer} then produces limit fields that satisfy the hypotheses of the continuum engine, which uses no pointwise spin pairing inequality. The dashed arrow indicates that the identified limit is used again in Section~\ref{sec:raw} for the pointwise lattice estimates. The white-noise and constant limits of Sections~\ref{sec:gnsummable} and~\ref{sec:potts} are also identified directly.}
+\label{fig:architecture}
+\end{figure}

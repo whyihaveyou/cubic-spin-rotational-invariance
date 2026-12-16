@@ -1,0 +1,58 @@
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\panel{(a) The star and a perpendicular square}
+\begin{tikzpicture}[x=1mm, y=1mm,
+  vtx/.style={circle, fill=ink, inner sep=1.4pt},
+  nbr/.style={circle, fill=sage, inner sep=1.3pt},
+  far/.style={circle, fill=slate!60, inner sep=1.3pt}]
+  % Oblique basis: e1 = (15,0), e2 = (7,6), e3 = (0,13)
+  \coordinate (x)   at (0,0);
+  \coordinate (xj)  at (15,0);
+  \coordinate (xk)  at (7,6);
+  \coordinate (xjk) at (22,6);
+  \fill[sagelight] (x) -- (xj) -- (xjk) -- (xk) -- cycle;
+  \draw[slate!60, semithick] (x) -- (-15,0) (x) -- (-7,-6) (x) -- (0,13) (x) -- (0,-13);
+  \draw[ink, very thick] (x) -- (xj) (x) -- (xk);
+  \draw[sage, very thick] (xj) -- (xjk) -- (xk);
+  \node[far] at (-15,0) {}; \node[far] at (-7,-6) {};
+  \node[far] at (0,13) {};  \node[far] at (0,-13) {};
+  \node[vtx, label={[ink]above left:$x$}] at (x) {};
+  \node[nbr, label={[ink]below:$x{+}j$}] at (xj) {};
+  \node[nbr, label={[ink]above:$x{+}k$}] at (xk) {};
+  \node[nbr, label={[sage]right:$x{+}j{+}k$}] at (xjk) {};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\panel{(b) A three-edge detour around $ab$}
+\begin{tikzpicture}[x=1mm, y=1mm,
+  vtx/.style={circle, fill=ink, inner sep=1.4pt},
+  nbr/.style={circle, fill=sage, inner sep=1.3pt},
+  outv/.style={circle, fill=accent, inner sep=1.3pt}]
+  \coordinate (x)   at (0,0);
+  \coordinate (a)   at (15,0);
+  \coordinate (xk)  at (7,6);
+  \coordinate (b)   at (22,6);
+  \coordinate (au)  at (15,13);
+  \coordinate (bu)  at (22,19);
+  \fill[inklight] (x) -- (a) -- (b) -- (xk) -- cycle;
+  \draw[ink, thick] (x) -- (a) (x) -- (xk);
+  \draw[sage, thick] (xk) -- (b);
+  \fill[accentlight, opacity=0.8] (a) -- (b) -- (bu) -- (au) -- cycle;
+  \draw[sage, very thick] (a) -- (b);
+  \draw[accent, very thick] (a) -- (au) -- (bu) -- (b);
+  \node[vtx, label={[ink]below left:$x$}] at (x) {};
+  \node[nbr, label={[ink]below:$a=x{+}j$}] at (a) {};
+  \node[nbr, label={[ink]above left:$x{+}k$}] at (xk) {};
+  \node[nbr, label={[sage]right:$b=x{+}j{+}k$}] at (b) {};
+  \node[outv, label={[accent]left:$a{+}e_3$}] at (au) {};
+  \node[outv, label={[accent]right:$b{+}e_3$}] at (bu) {};
+\end{tikzpicture}
+\end{minipage}
+\caption{\textbf{Star comparison for arbitrary $N$ (Lemma~\ref{lem:gnstar}).}
+(a) The six incident bonds at $x$ give $D_6=1/u+5u$. Differentiating an odd power on an incident edge $x\sim x+j$ inserts $D_{x,x+j}$, which is bounded below by the product of dot products along the other three edges of the perpendicular square $x,x+k,x+k+j,x+j$. This improves $D_6$ to $D_{\rm sq}$ and $D_+$.
+(b) Translating an outer side $ab$ by one step along the third axis gives a three-edge detour that avoids $ab$ and $x$. It improves the bound for the unrestricted edge $ab$ from $u$ to $w$ in \eqref{eq:gndetour} and yields $D_*$.}
+\label{fig:star}
+\end{figure}
