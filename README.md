@@ -1,5 +1,7 @@
 # Universal rotational invariance of three-dimensional spin models
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25292567.svg)](https://doi.org/10.5281/zenodo.25292567)
+
 **Manuscript dated 16 December 2026.** Author: Zhongpu Qiu (Beijing Normal University; Shanghai Artificial Intelligence Laboratory).
 
 The compiled manuscript is [`main.pdf`](main.pdf).
