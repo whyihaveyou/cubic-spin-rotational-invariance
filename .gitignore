@@ -11,3 +11,6 @@
 .backup_draft3/
 __pycache__/
 .DS_Store
+
+# arXiv upload package (local only)
+arxiv_upload/
